@@ -298,6 +298,22 @@
     .opacity-75 { opacity: 0.75; }
     /* Configurator titlebar & theme selector */
     .opacity-75 { opacity: 0.75; }
+    /* Compact mobile / Telegram Desktop Mini App HUD */
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:flex { display: flex; }
+      .sm\:w-auto { width: auto; }
+      .sm\:gap-2 { gap: 8px; }
+      .sm\:gap-2\.5 { gap: 10px; }
+      .sm\:gap-3 { gap: 12px; }
+      .sm\:px-2\.5 { padding-left: 10px; padding-right: 10px; }
+      .sm\:px-3 { padding-left: 12px; padding-right: 12px; }
+      .sm\:px-3\.5 { padding-left: 14px; padding-right: 14px; }
+      .sm\:py-2 { padding-top: 8px; padding-bottom: 8px; }
+      .sm\:space-y-4 > * + * { margin-top: 16px; }
+      .sm\:text-lg { font-size: 18px; line-height: 1.35; }
+    }
   </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
@@ -306,7 +322,16 @@
         var tg = window.Telegram && window.Telegram.WebApp;
         if (!tg) return;
         tg.ready();
-        tg.expand();
+        if (typeof tg.expand === "function") tg.expand();
+        if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes();
+        if (typeof tg.requestFullscreen === "function") {
+          try { tg.requestFullscreen(); } catch (e) {}
+        }
+        if (typeof tg.onEvent === "function") {
+          tg.onEvent("viewportChanged", function () {
+            window.dispatchEvent(new Event("resize"));
+          });
+        }
         if (!localStorage.getItem("tower1c_theme")) {
           localStorage.setItem("tower1c_theme", tg.colorScheme === "dark" ? "1c-dark" : "1c-light");
         }
@@ -378,10 +403,10 @@
         </div>
         <span class="font-mono opacity-75 shrink-0">v2.0</span>
       </div>
-      <div class="p-4 sm:p-5 space-y-4">
-      <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="p-3 sm:p-5 space-y-2.5 sm:space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2 sm:gap-3">
         <div class="space-y-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="hidden sm:flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
               1С:Предприятие 8.3 / 8.5
             </span>
@@ -392,19 +417,19 @@
               +25к грейд
             </span>
           </div>
-          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+          <h1 class="text-base sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
             Башня 1С: Карьерная лестница
           </h1>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          <p class="hidden sm:block text-xs sm:text-sm text-[var(--muted-foreground)]">
             Выше этаж — выше зарплата. Тянешь с ответом — <strong class="text-[var(--warning)]">утонешь сквозь пол</strong>. Ошибка сбрасывает по рубежам <strong class="text-[var(--error)]">17 → 13 → 9 → 5 → 1 (до дна)!</strong>
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
           <select
             id="theme-select"
             aria-label="Выбор темы оформления"
-            class="px-2.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer"
+            class="px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer"
           >
             <option value="1c-light">🌞 1С Светлая</option>
             <option value="1c-dark">🌙 1С Тёмная</option>
@@ -414,16 +439,25 @@
           <button
             id="btn-sound"
             type="button"
-            class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 cursor-pointer"
+            class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 cursor-pointer"
             title="Включить или выключить звуковые эффекты Web Audio API"
           >
             🔊 Звук: вкл
           </button>
           <button
+            id="btn-fullscreen"
+            type="button"
+            class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer"
+            title="Развернуть на весь экран"
+            aria-label="Развернуть на весь экран"
+          >
+            ⛶
+          </button>
+          <button
             id="btn-upgrade-grade"
             type="button"
             disabled
-            class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--success)] bg-[var(--background)] text-[var(--success)] hover:opacity-85 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-semibold border border-[var(--success)] bg-[var(--background)] text-[var(--success)] hover:opacity-85 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             title="Списать 300 очков: +25 000 ₽ к ЗП навсегда и +1 этаж вверх"
           >
             ⚡ Прокачать грейд (−300)
@@ -432,16 +466,16 @@
             href="https://github.com/antoshik86/1c-tower-quiz/issues/new/choose"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] inline-flex items-center"
+            class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] inline-flex items-center"
             style="text-decoration: none;"
             title="Предложить вопрос, босса, мем или фичу на GitHub"
           >
-            💡 Идеи (GitHub)
+            💡 Идеи
           </a>
           <button
             id="btn-reset"
             type="button"
-            class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 cursor-pointer"
+            class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 cursor-pointer"
           >
             С 1 этажа
           </button>
@@ -449,26 +483,26 @@
       </div>
 
       <!-- 5 Stats -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3.5 py-2">
+      <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2.5">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2">
           <div class="text-xs text-[var(--muted-foreground)]">Этаж</div>
-          <div id="stat-floor" class="text-lg font-semibold tabular-nums text-[var(--foreground)]">1 / 20</div>
+          <div id="stat-floor" class="text-sm sm:text-lg font-semibold tabular-nums text-[var(--foreground)]">1 / 20</div>
         </div>
-        <div class="bg-[var(--background)] border border-[var(--primary)] rounded-xl px-3.5 py-2">
+        <div class="col-span-2 sm:col-span-1 bg-[var(--background)] border border-[var(--primary)] rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2">
           <div class="text-xs text-[var(--muted-foreground)]">Зарплата (на руки)</div>
-          <div id="stat-salary" class="text-lg font-semibold tabular-nums text-[var(--primary)]">80 000 ₽</div>
+          <div id="stat-salary" class="text-sm sm:text-lg font-semibold tabular-nums text-[var(--primary)]">80 000 ₽</div>
         </div>
-        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3.5 py-2">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2">
           <div class="text-xs text-[var(--muted-foreground)]">Счёт</div>
-          <div id="stat-score" class="text-lg font-semibold tabular-nums text-[var(--foreground)]">0</div>
+          <div id="stat-score" class="text-sm sm:text-lg font-semibold tabular-nums text-[var(--foreground)]">0</div>
         </div>
-        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3.5 py-2">
-          <div class="text-xs text-[var(--muted-foreground)]">Плюсы / Минусы</div>
-          <div id="stat-pm" class="text-lg font-semibold tabular-nums text-[var(--foreground)]">+0 / −0</div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">+/−</div>
+          <div id="stat-pm" class="text-sm sm:text-lg font-semibold tabular-nums text-[var(--foreground)]">+0 / −0</div>
         </div>
-        <div class="col-span-2 sm:col-span-1 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3.5 py-2">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2">
           <div class="text-xs text-[var(--muted-foreground)]">Комбо</div>
-          <div id="stat-combo" class="text-lg font-semibold tabular-nums text-[var(--warning)]">0 (x1)</div>
+          <div id="stat-combo" class="text-sm sm:text-lg font-semibold tabular-nums text-[var(--warning)]">0 (x1)</div>
         </div>
       </div>
       </div>
@@ -1632,6 +1666,7 @@
       const headerBoostBadge = document.getElementById("header-boost-badge");
       const themeSelect = document.getElementById("theme-select");
       const btnSound = document.getElementById("btn-sound");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
       const btnUpgradeGrade = document.getElementById("btn-upgrade-grade");
       const btnReset = document.getElementById("btn-reset");
 
@@ -4221,6 +4256,30 @@
         applyTheme(themeSelect.value, true);
       });
 
+      btnFullscreen.addEventListener("click", function () {
+        try {
+          const tg = window.Telegram && window.Telegram.WebApp;
+          if (tg) {
+            if (typeof tg.expand === "function") tg.expand();
+            if (typeof tg.requestFullscreen === "function") {
+              if (tg.isFullscreen && typeof tg.exitFullscreen === "function") {
+                tg.exitFullscreen();
+              } else {
+                tg.requestFullscreen();
+              }
+            }
+            setTimeout(resizeCanvas, 200);
+            return;
+          }
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          } else if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        } catch (e) {}
+        setTimeout(resizeCanvas, 200);
+      });
+
       btnSound.addEventListener("click", function () {
         soundEnabled = !soundEnabled;
         btnSound.textContent = soundEnabled ? "🔊 Звук: вкл" : "🔇 Звук: выкл";
@@ -4257,7 +4316,8 @@
           "Пик: этаж " + peakFloor + " (" + formatRub(currentSalary(peakFloor)) + ")",
           "Спалился на лёгком: " + bustedCount + " раз | Точность: " + pct + "% (" + ok + "/" + total + ")",
           "Проверим, на каком этаже упадёшь ты?",
-          "Играть: https://antoshik86.github.io/1c-tower-quiz/"
+          "Telegram Mini App: https://t.me/tower_1c_bot/tower1c",
+          "Браузер: https://antoshik86.github.io/1c-tower-quiz/"
         ].join("\n");
 
         function markCopied() {
