@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Башня 1С: Карьерная лестница</title>
-  <meta name="description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Цвета Конфигуратора 1С, темы Light/Dark/Solarized, боссы, мемы и сертификаты 1С!" />
+  <meta name="description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Цвета Конфигуратора 1С, темы Light/Dark/Solarized, Таблица героев, боссы, мемы и сертификаты 1С!" />
   <meta property="og:title" content="Башня 1С: Карьерная лестница — квиз по платформе 1С 8.3/8.5" />
-  <meta property="og:description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Цвета Конфигуратора 1С, темы Light/Dark/Solarized, боссы, мемы и сертификаты 1С!" />
+  <meta property="og:description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Цвета Конфигуратора 1С, темы Light/Dark/Solarized, Таблица героев, боссы, мемы и сертификаты 1С!" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://antoshik86.github.io/1c-tower-quiz/" />
   <meta property="og:image" content="https://antoshik86.github.io/1c-tower-quiz/preview.png" />
@@ -501,8 +501,9 @@
           <div id="stat-pm" class="text-sm sm:text-lg font-semibold tabular-nums text-[var(--foreground)]">+0 / −0</div>
         </div>
         <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2">
-          <div class="text-xs text-[var(--muted-foreground)]">Комбо</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Комбо / Нед.</div>
           <div id="stat-combo" class="text-sm sm:text-lg font-semibold tabular-nums text-[var(--warning)]">0 (x1)</div>
+          <div id="stat-attempts-pill" class="text-xs font-mono text-[var(--muted-foreground)] tabular-nums">Поп. 1/5</div>
         </div>
       </div>
       </div>
@@ -710,6 +711,20 @@
           </div>
           <div id="certs-shelf" class="space-y-1.5"></div>
         </div>
+
+        <!-- Heroes Leaderboard -->
+        <div id="heroes-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+          <div class="cfg-titlebar px-4 py-1.5 flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="truncate">🏆 Таблица героев</span>
+            <span id="heroes-attempts-badge" class="px-2 py-0.5 rounded-md text-xs font-mono border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] tabular-nums shrink-0">
+              1 / 5 за 7 дн.
+            </span>
+          </div>
+          <div class="p-4 space-y-2.5">
+            <div id="heroes-list" class="space-y-1.5"></div>
+            <p class="text-xs text-[var(--muted-foreground)]">Топ хранится локально и подтягивает общий рейтинг с GitHub.</p>
+          </div>
+        </div>
       </aside>
     </main>
 
@@ -754,6 +769,63 @@
             <span id="res-certs-count" class="text-xs font-mono text-[var(--warning)]">0 / 5</span>
           </div>
           <div id="res-certs-shelf" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--card-border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">🏆 Запись в Таблицу героев</h3>
+            <span id="res-attempts-label" class="text-xs font-mono text-[var(--muted-foreground)] tabular-nums">Попытка 1 / 5 за 7 дней</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="block space-y-1">
+              <span class="text-xs font-medium text-[var(--foreground)]">✏️ ФИО или ник для рейтинга и сертификатов</span>
+              <input
+                id="res-owner-input"
+                type="text"
+                maxlength="50"
+                placeholder="Нажмите и впишите ФИО (например: Иванов Иван)"
+                class="w-full px-3 py-2 rounded-lg text-sm border border-[var(--primary)] bg-[var(--background)] text-[var(--foreground)]"
+              />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-xs font-medium text-[var(--muted-foreground)]">📞 Телефон, @telegram или email (по желанию)</span>
+              <input
+                id="res-contact-input"
+                type="text"
+                maxlength="80"
+                placeholder="+7 999... / @username / mail@..."
+                class="w-full px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"
+              />
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btn-save-hero"
+              type="button"
+              class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--success)] bg-[var(--background)] text-[var(--success)] hover:opacity-85 cursor-pointer"
+            >
+              🏆 Сохранить в таблицу героев
+            </button>
+            <button
+              id="btn-send-author"
+              type="button"
+              class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] hover:opacity-85 cursor-pointer"
+            >
+              📩 Отправить результат автору (TG)
+            </button>
+            <a
+              href="https://github.com/antoshik86/1c-tower-quiz/issues/new?template=hero-record.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] inline-flex items-center"
+              style="text-decoration: none;"
+            >
+              🌟 Заявка в глобальный топ (GitHub)
+            </a>
+            <span id="hero-save-status" class="hidden text-xs font-medium text-[var(--success)]">Сохранено в таблицу героев!</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Телефон/почта никуда не публикуются автоматически — они хранятся только у вас в браузере и могут уйти в личку автору (@Antoshik86) только по кнопке выше.</p>
+          <div id="res-heroes-list" class="space-y-1.5 pt-1"></div>
         </div>
 
         <div class="pt-4 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2.5">
@@ -812,14 +884,33 @@
 
       <div class="rounded-xl border border-[var(--warning)] bg-[var(--background)] p-4 text-center space-y-2.5">
         <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Настоящим удостоверяется, что</p>
-        <input
-          id="cert-owner-input"
-          type="text"
-          maxlength="40"
-          value="Разработчик 1С"
-          class="w-full text-center text-base font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"
-          aria-label="Имя владельца сертификата"
-        />
+        <div class="text-left space-y-1">
+          <label for="cert-owner-input" class="block text-xs font-semibold text-[var(--primary)]">
+            ✏️ Введите ваше ФИО (печатается на сертификате):
+          </label>
+          <input
+            id="cert-owner-input"
+            type="text"
+            maxlength="50"
+            placeholder="Нажмите сюда и впишите ФИО..."
+            class="w-full text-center text-base font-semibold px-3 py-2 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)]"
+            aria-label="ФИО владельца сертификата"
+          />
+          <p id="cert-owner-hint" class="text-xs text-[var(--muted-foreground)] text-center">Кликните по полю выше, чтобы вписать своё имя или фамилию перед скачиванием PNG.</p>
+        </div>
+        <div class="text-left space-y-1 pt-1">
+          <label for="cert-contact-input" class="block text-xs font-medium text-[var(--muted-foreground)]">
+            📞 Телефон, @telegram или email (по желанию — запомнить сильных игроков):
+          </label>
+          <input
+            id="cert-contact-input"
+            type="text"
+            maxlength="80"
+            placeholder="+7 999... / @username / mail@..."
+            class="w-full text-center text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"
+            aria-label="Контакт для связи (по желанию)"
+          />
+        </div>
         <p class="text-xs text-[var(--muted-foreground)]">успешно подтвердил(а) квалификацию</p>
         <h3 id="cert-modal-title" class="text-xl font-bold text-[var(--warning)]">1С:Профессионал по Платформе</h3>
         <p id="cert-modal-desc" class="text-xs leading-relaxed text-[var(--foreground)]"></p>
@@ -863,6 +954,11 @@
       const INITIAL_FRIEND = 2;
       const INITIAL_STAIRS = 2;
       const CHECKPOINTS = [1, 5, 9, 13, 17];
+      const MAX_WEEKLY_ATTEMPTS = 5;
+      const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+      const PROFILE_STORAGE_KEY = "tower1c_profile";
+      const ATTEMPTS_STORAGE_KEY = "tower1c_weekly_attempts";
+      const HEROES_STORAGE_KEY = "tower1c_heroes";
 
       const THEME_STORAGE_KEY = "tower1c_theme";
       const THEME_PRESETS = {
@@ -1572,7 +1668,13 @@
       let stairsLeft = INITIAL_STAIRS;
       let lastCorrectIndex = -1;
       let earnedCerts = [];
-      let playerCertName = "Разработчик 1С";
+      let playerCertName = "";
+      let playerContact = "";
+      let weeklyAttemptsCount = 1;
+      let isRankedAttempt = true;
+      let globalHeroes = [
+        { name: "Антон Ильясов (@antoshik86)", floor: 20, salary: 550000, certs: 5, accuracy: 95, weeklyAttempts: 1, date: "21.12.2026" }
+      ];
       let activeModalCert = null;
       let certModalOpen = false;
       let eliminated = [];
@@ -1675,6 +1777,7 @@
       const statScoreEl = document.getElementById("stat-score");
       const statPmEl = document.getElementById("stat-pm");
       const statComboEl = document.getElementById("stat-combo");
+      const statAttemptsPillEl = document.getElementById("stat-attempts-pill");
 
       const gameViewEl = document.getElementById("game-view");
       const resultsViewEl = document.getElementById("results-view");
@@ -1733,10 +1836,22 @@
       const resCertsCountEl = document.getElementById("res-certs-count");
       const resCertsShelfEl = document.getElementById("res-certs-shelf");
 
+      const heroesAttemptsBadgeEl = document.getElementById("heroes-attempts-badge");
+      const heroesListEl = document.getElementById("heroes-list");
+      const resAttemptsLabelEl = document.getElementById("res-attempts-label");
+      const resOwnerInputEl = document.getElementById("res-owner-input");
+      const resContactInputEl = document.getElementById("res-contact-input");
+      const btnSaveHero = document.getElementById("btn-save-hero");
+      const btnSendAuthor = document.getElementById("btn-send-author");
+      const heroSaveStatusEl = document.getElementById("hero-save-status");
+      const resHeroesListEl = document.getElementById("res-heroes-list");
+
       const certModalEl = document.getElementById("cert-modal");
       const certModalKickerEl = document.getElementById("cert-modal-kicker");
       const certModalSerialEl = document.getElementById("cert-modal-serial");
       const certOwnerInputEl = document.getElementById("cert-owner-input");
+      const certOwnerHintEl = document.getElementById("cert-owner-hint");
+      const certContactInputEl = document.getElementById("cert-contact-input");
       const certModalTitleEl = document.getElementById("cert-modal-title");
       const certModalDescEl = document.getElementById("cert-modal-desc");
       const certModalFloorEl = document.getElementById("cert-modal-floor");
@@ -3254,8 +3369,205 @@
         }
       }
 
+      function loadProfile() {
+        try {
+          const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p.name === "string") playerCertName = p.name;
+            if (p && typeof p.contact === "string") playerContact = p.contact;
+          }
+        } catch (e) {}
+        // Auto-fill from Telegram WebApp user if still empty
+        try {
+          const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+          if (tgUser) {
+            if (!playerCertName) {
+              playerCertName = [tgUser.first_name || "", tgUser.last_name || ""].join(" ").trim();
+            }
+            if (!playerContact && tgUser.username) {
+              playerContact = "@" + tgUser.username;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveProfile() {
+        try {
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+            name: playerCertName,
+            contact: playerContact
+          }));
+        } catch (e) {}
+      }
+
+      function getWeeklyAttempts() {
+        const now = Date.now();
+        let list = [];
+        try {
+          const raw = localStorage.getItem(ATTEMPTS_STORAGE_KEY);
+          if (raw) list = JSON.parse(raw);
+          if (!Array.isArray(list)) list = [];
+        } catch (e) { list = []; }
+        list = list.filter(function (ts) { return typeof ts === "number" && (now - ts) <= WEEK_MS; });
+        return list;
+      }
+
+      function recordNewAttempt() {
+        const list = getWeeklyAttempts();
+        list.push(Date.now());
+        try { localStorage.setItem(ATTEMPTS_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+        weeklyAttemptsCount = list.length;
+        isRankedAttempt = weeklyAttemptsCount <= MAX_WEEKLY_ATTEMPTS;
+        return weeklyAttemptsCount;
+      }
+
+      function getLocalHeroes() {
+        try {
+          const raw = localStorage.getItem(HEROES_STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return arr;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function loadGlobalHeroes() {
+        if (typeof fetch !== "function") return;
+        try {
+          fetch("heroes.json?v=" + Date.now())
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+              if (Array.isArray(data) && data.length) {
+                globalHeroes = data;
+                renderHeroesTable();
+              }
+            })
+            .catch(function () {});
+        } catch (e) {}
+      }
+
+      function renderHeroesTable() {
+        const merged = globalHeroes.slice().concat(getLocalHeroes());
+        // Sort by floor desc, salary desc, accuracy desc, weeklyAttempts asc
+        merged.sort(function (a, b) {
+          if ((b.floor || 0) !== (a.floor || 0)) return (b.floor || 0) - (a.floor || 0);
+          if ((b.salary || 0) !== (a.salary || 0)) return (b.salary || 0) - (a.salary || 0);
+          if ((b.accuracy || 0) !== (a.accuracy || 0)) return (b.accuracy || 0) - (a.accuracy || 0);
+          return (a.weeklyAttempts || 1) - (b.weeklyAttempts || 1);
+        });
+        const top = merged.slice(0, 10);
+
+        const badgeTxt = isRankedAttempt
+          ? weeklyAttemptsCount + " / " + MAX_WEEKLY_ATTEMPTS + " за 7 дн."
+          : "Тренировка (" + weeklyAttemptsCount + " за 7 дн.)";
+        if (heroesAttemptsBadgeEl) heroesAttemptsBadgeEl.textContent = badgeTxt;
+        if (resAttemptsLabelEl) resAttemptsLabelEl.textContent = "Попыток за 7 дн.: " + weeklyAttemptsCount + (isRankedAttempt ? " (зачётная, лимит " + MAX_WEEKLY_ATTEMPTS + ")" : " (тренировка сверх лимита)");
+
+        function fillList(container) {
+          if (!container) return;
+          container.innerHTML = "";
+          if (!top.length) {
+            const p = document.createElement("p");
+            p.className = "text-xs text-[var(--muted-foreground)]";
+            p.textContent = "Пока пусто — стань первым героем башни!";
+            container.appendChild(p);
+            return;
+          }
+          top.forEach(function (h, idx) {
+            const row = document.createElement("div");
+            row.className = "flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-xs bg-[var(--background)] " + (
+              idx === 0 ? "border-[var(--warning)]" : "border-[var(--card-border)]"
+            );
+
+            const left = document.createElement("div");
+            left.className = "flex items-center gap-2 min-w-0";
+            const rank = document.createElement("span");
+            rank.className = "font-mono font-bold shrink-0 " + (idx === 0 ? "text-[var(--warning)]" : "text-[var(--muted-foreground)]");
+            rank.textContent = idx === 0 ? "👑" : "#" + (idx + 1);
+            const nm = document.createElement("span");
+            nm.className = "truncate text-[var(--foreground)] font-medium";
+            nm.textContent = h.name || "Разработчик 1С";
+            left.appendChild(rank);
+            left.appendChild(nm);
+
+            const right = document.createElement("span");
+            right.className = "font-mono tabular-nums shrink-0 text-[var(--muted-foreground)]";
+            right.textContent = "Эт." + (h.floor || 1) + " · " + formatShortRub(h.salary || 80000) + " · " + (h.weeklyAttempts || 1) + "п.";
+
+            row.appendChild(left);
+            row.appendChild(right);
+            container.appendChild(row);
+          });
+        }
+
+        fillList(heroesListEl);
+        fillList(resHeroesListEl);
+      }
+
+      function saveHeroRecord() {
+        const name = (resOwnerInputEl.value || playerCertName || "").trim() || "Разработчик 1С";
+        const contact = (resContactInputEl.value || playerContact || "").trim();
+        playerCertName = name;
+        playerContact = contact;
+        saveProfile();
+
+        const answered = results.filter(function (r) { return !r.skippedByStairs; });
+        const total = answered.length;
+        const ok = answered.filter(function (r) { return r.isCorrect; }).length;
+        const pct = total ? Math.round((ok / total) * 100) : 0;
+
+        const record = {
+          name: name,
+          floor: peakFloor,
+          salary: currentSalary(peakFloor),
+          certs: earnedCerts.length,
+          accuracy: pct,
+          weeklyAttempts: weeklyAttemptsCount,
+          date: new Date().toLocaleDateString("ru-RU")
+        };
+
+        const locals = getLocalHeroes();
+        locals.push(record);
+        try { localStorage.setItem(HEROES_STORAGE_KEY, JSON.stringify(locals)); } catch (e) {}
+
+        heroSaveStatusEl.classList.remove("hidden");
+        heroSaveStatusEl.textContent = "Сохранено в таблицу героев (" + name + ")!";
+        renderHeroesTable();
+        setTimeout(function () { heroSaveStatusEl.classList.add("hidden"); }, 3500);
+      }
+
+      function sendResultToAuthor() {
+        const name = (resOwnerInputEl.value || playerCertName || "").trim() || "Не указано";
+        const contact = (resContactInputEl.value || playerContact || "").trim() || "не указан";
+        playerCertName = name === "Не указано" ? "" : name;
+        playerContact = contact === "не указан" ? "" : contact;
+        saveProfile();
+
+        const answered = results.filter(function (r) { return !r.skippedByStairs; });
+        const total = answered.length;
+        const ok = answered.filter(function (r) { return r.isCorrect; }).length;
+        const pct = total ? Math.round((ok / total) * 100) : 0;
+        const fMeta = getFloorMeta(currentFloor);
+
+        const msg = [
+          "Привет! Мой результат в «Башне 1С»:",
+          "ФИО / ник: " + name,
+          "Контакт: " + contact,
+          "Финиш: этаж " + currentFloor + " / 20 (" + fMeta.grade + " · " + formatRub(currentSalary(currentFloor)) + ")",
+          "Пик: этаж " + peakFloor + " (" + formatRub(currentSalary(peakFloor)) + ")",
+          "Сертификаты: " + earnedCerts.length + "/5 | Точность: " + pct + "% (" + ok + "/" + total + ")",
+          "Попыток за 7 дней: " + weeklyAttemptsCount
+        ].join("\n");
+
+        const url = "https://t.me/Antoshik86?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
       // --- Game actions ---
       function startGame() {
+        recordNewAttempt();
         currentFloor = 1;
         peakFloor = 1;
         gradeBoostLevel = 0;
@@ -3337,6 +3649,7 @@
         renderFloor();
         renderTowerStack();
         renderCertShelves();
+        renderHeroesTable();
         updateStats();
         updateTimerUI();
       }
@@ -3353,6 +3666,11 @@
         statPmEl.textContent = "+" + plusCount + " / −" + minusCount;
         const mult = Math.min(4, 1 + Math.floor(combo / 2));
         statComboEl.textContent = combo + " (x" + mult + ")";
+        if (statAttemptsPillEl) {
+          statAttemptsPillEl.textContent = isRankedAttempt
+            ? "Поп. " + weeklyAttemptsCount + "/" + MAX_WEEKLY_ATTEMPTS + " нед."
+            : "Тренир. (" + weeklyAttemptsCount + ")";
+        }
 
         headerGradeBadge.textContent = fMeta.grade;
         if (gradeBoostLevel > 0) {
@@ -3444,6 +3762,12 @@
         certModalKickerEl.textContent = isNew ? "🎉 Поздравляем! Выдан новый сертификат 1С!" : "Архив сертификата 1С";
         certModalSerialEl.textContent = cert.serial;
         certOwnerInputEl.value = playerCertName;
+        certContactInputEl.value = playerContact;
+        if (certOwnerHintEl) {
+          certOwnerHintEl.textContent = playerCertName
+            ? "ФИО попадёт на бланк PNG (можно изменить прямо здесь)."
+            : "Кликните по полю выше, чтобы вписать своё ФИО перед скачиванием PNG.";
+        }
         certModalTitleEl.textContent = cert.title;
         certModalDescEl.textContent = cert.desc;
         const fl = cert.unlockFloor > 20 ? 20 : cert.unlockFloor;
@@ -3451,10 +3775,15 @@
         const now = new Date();
         certModalDateEl.textContent = now.toLocaleDateString("ru-RU");
         certModalEl.classList.remove("hidden");
+        setTimeout(function () {
+          if (!playerCertName) certOwnerInputEl.focus();
+        }, 60);
       }
 
       function closeCertModal() {
-        playerCertName = certOwnerInputEl.value.trim() || "Разработчик 1С";
+        playerCertName = certOwnerInputEl.value.trim();
+        playerContact = certContactInputEl.value.trim();
+        saveProfile();
         certModalOpen = false;
         certModalEl.classList.add("hidden");
       }
@@ -3462,7 +3791,9 @@
       function downloadCertPng(cert) {
         if (!cert) return;
         const owner = certOwnerInputEl.value.trim() || playerCertName || "Разработчик 1С";
-        playerCertName = owner;
+        playerCertName = certOwnerInputEl.value.trim();
+        playerContact = certContactInputEl.value.trim();
+        saveProfile();
 
         const c = document.createElement("canvas");
         c.width = 800;
@@ -4110,6 +4441,10 @@
         gameViewEl.classList.add("hidden");
         resultsViewEl.classList.remove("hidden");
         shareStatusEl.classList.add("hidden");
+        heroSaveStatusEl.classList.add("hidden");
+        resOwnerInputEl.value = playerCertName;
+        resContactInputEl.value = playerContact;
+        renderHeroesTable();
 
         const answered = results.filter(function (r) { return !r.skippedByStairs; });
         const total = answered.length;
@@ -4315,6 +4650,7 @@
           "Сертификаты 1С: " + (certTitles.length ? certTitles.join(", ") + " (" + certTitles.length + "/5)" : "пока без корочек (0/5)"),
           "Пик: этаж " + peakFloor + " (" + formatRub(currentSalary(peakFloor)) + ")",
           "Спалился на лёгком: " + bustedCount + " раз | Точность: " + pct + "% (" + ok + "/" + total + ")",
+          "Попыток за 7 дней: " + weeklyAttemptsCount,
           "Проверим, на каком этаже упадёшь ты?",
           "Telegram Mini App: https://t.me/tower_1c_bot/tower1c",
           "Браузер: https://antoshik86.github.io/1c-tower-quiz/"
@@ -4357,7 +4693,22 @@
       btnCertClose.addEventListener("click", closeCertModal);
       certOwnerInputEl.addEventListener("input", function () {
         playerCertName = certOwnerInputEl.value;
+        saveProfile();
       });
+      certContactInputEl.addEventListener("input", function () {
+        playerContact = certContactInputEl.value;
+        saveProfile();
+      });
+      resOwnerInputEl.addEventListener("input", function () {
+        playerCertName = resOwnerInputEl.value;
+        saveProfile();
+      });
+      resContactInputEl.addEventListener("input", function () {
+        playerContact = resContactInputEl.value;
+        saveProfile();
+      });
+      btnSaveHero.addEventListener("click", saveHeroRecord);
+      btnSendAuthor.addEventListener("click", sendResultToAuthor);
       certModalEl.addEventListener("click", function (e) {
         if (e.target === certModalEl) closeCertModal();
       });
@@ -4413,6 +4764,8 @@
         if (saved && THEME_PRESETS[saved]) initialTheme = saved;
       } catch (e) {}
       applyTheme(initialTheme, false);
+      loadProfile();
+      loadGlobalHeroes();
       startGame();
       rafId = requestAnimationFrame(animate);
     })();

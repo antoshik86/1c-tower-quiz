@@ -1,0 +1,34 @@
+name: "🏆 Заявка в глобальную Таблицу Героев"
+description: "Попасть в общий рейтинг игроков на сайте Башня 1С (без публикации личных контактов!)"
+title: "[Герой] "
+labels: ["hero-record"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Внимание:** это публичный Issue! **НЕ указывайте здесь телефон или почту.** Если хотите оставить контакт лично автору игры — используйте кнопку «📩 Отправить результат автору (Telegram)» на экране итогов."
+  - type: input
+    id: hero_name
+    attributes:
+      label: "Имя / ФИО или @telegram-ник для таблицы героев"
+      placeholder: "Например: Иван П. (@ivan_1c)"
+    validations:
+      required: true
+  - type: input
+    id: floor_and_salary
+    attributes:
+      label: "Достигнутый этаж и оффер (₽)"
+      placeholder: "Например: Этаж 17 · 430 000 ₽"
+    validations:
+      required: true
+  - type: input
+    id: stats
+    attributes:
+      label: "Сертификаты (из 5), точность (%) и попыток за 7 дней"
+      placeholder: "Например: 4/5 сертификатов, 88%, попыток за неделю: 2"
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: "Комментарий или ссылка/скриншот сертификата (необязательно)"
+      placeholder: "Можно прикрепить PNG-сертификат, скачанный в конце рубежа"
