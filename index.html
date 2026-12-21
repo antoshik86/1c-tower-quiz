@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Башня 1С: Карьерная лестница</title>
   <meta name="description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Цвета Конфигуратора 1С, темы Light/Dark/Solarized, Таблица героев, боссы, мемы и сертификаты 1С!" />
   <meta property="og:title" content="Башня 1С: Карьерная лестница — квиз по платформе 1С 8.3/8.5" />
@@ -314,6 +314,15 @@
       .sm\:space-y-4 > * + * { margin-top: 16px; }
       .sm\:text-lg { font-size: 18px; line-height: 1.35; }
     }
+    /* Mobile tabs & collapsible menu */
+    .p-1 { padding: 4px; }
+    .sm\:hidden { display: inline-flex; }
+    @media (min-width: 640px) {
+      .sm\:hidden { display: none !important; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:hidden { display: none !important; }
+    }
   </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
@@ -327,10 +336,22 @@
         if (typeof tg.requestFullscreen === "function") {
           try { tg.requestFullscreen(); } catch (e) {}
         }
+        function applySafeInsets() {
+          var ci = tg.contentSafeAreaInset || {};
+          var si = tg.safeAreaInset || {};
+          var topPx = (ci.top || 0) + (si.top || 0);
+          if (topPx > 0) {
+            document.documentElement.style.setProperty("--tg-content-safe-area-inset-top", topPx + "px");
+          }
+        }
+        applySafeInsets();
         if (typeof tg.onEvent === "function") {
           tg.onEvent("viewportChanged", function () {
+            applySafeInsets();
             window.dispatchEvent(new Event("resize"));
           });
+          tg.onEvent("safeAreaChanged", applySafeInsets);
+          tg.onEvent("contentSafeAreaChanged", applySafeInsets);
         }
         if (!localStorage.getItem("tower1c_theme")) {
           localStorage.setItem("tower1c_theme", tg.colorScheme === "dark" ? "1c-dark" : "1c-light");
@@ -389,10 +410,33 @@
     .bsl-dir { color: var(--bsl-dir, var(--primary)); font-weight: 600; }
     .bsl-str { color: var(--bsl-str, var(--success)); }
     .bsl-com { color: var(--bsl-com, var(--muted-foreground)); font-style: italic; }
+    button, a, canvas, select {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-shell {
+      padding-top: max(10px, env(safe-area-inset-top), var(--tg-content-safe-area-inset-top, 0px));
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+    }
+    .cert-modal-card {
+      max-height: 92%;
+      overflow-y: auto;
+    }
+    .mobile-hidden { display: none; }
+    @media (min-width: 1024px) {
+      .mobile-hidden { display: block !important; }
+      .mobile-hidden-flex { display: flex !important; }
+    }
+    @media (max-width: 639px) {
+      input, select { font-size: 16px !important; }
+      .elevator-btn, #btn-5050, #btn-friend, #btn-stairs, #btn-next, #btn-enter-focused {
+        min-height: 44px;
+      }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-6xl mx-auto px-3 py-4 sm:px-6 sm:py-6 space-y-4">
+  <div class="app-shell max-w-6xl mx-auto px-3 py-3 sm:px-6 sm:py-6 space-y-3 sm:space-y-4">
 
     <!-- Header & HUD -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
@@ -417,15 +461,26 @@
               +25к грейд
             </span>
           </div>
-          <h1 class="text-base sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+        <div class="flex items-center justify-between gap-2 w-full sm:w-auto">
+          <h1 class="text-base sm:text-2xl font-semibold tracking-tight text-[var(--foreground)] truncate">
             Башня 1С: Карьерная лестница
           </h1>
-          <p class="hidden sm:block text-xs sm:text-sm text-[var(--muted-foreground)]">
-            Выше этаж — выше зарплата. Тянешь с ответом — <strong class="text-[var(--warning)]">утонешь сквозь пол</strong>. Ошибка сбрасывает по рубежам <strong class="text-[var(--error)]">17 → 13 → 9 → 5 → 1 (до дна)!</strong>
-          </p>
+          <button
+            id="btn-mobile-menu"
+            type="button"
+            class="sm:hidden px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] shrink-0 cursor-pointer"
+            aria-expanded="false"
+            aria-controls="header-controls"
+          >
+            ⚙ Меню
+          </button>
+        </div>
+        <div class="hidden sm:block text-xs sm:text-sm text-[var(--muted-foreground)] w-full">
+          Выше этаж — выше зарплата. Тянешь с ответом — <strong class="text-[var(--warning)]">утонешь сквозь пол</strong>. Ошибка сбрасывает по рубежам <strong class="text-[var(--error)]">17 → 13 → 9 → 5 → 1 (до дна)!</strong>
+        </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
+        <div id="header-controls" class="hidden sm:flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
           <select
             id="theme-select"
             aria-label="Выбор темы оформления"
@@ -509,11 +564,24 @@
       </div>
     </header>
 
+    <!-- Mobile Tabs (<1024px) -->
+    <nav id="mobile-tabs" class="lg:hidden grid grid-cols-3 gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-1" aria-label="Разделы игры">
+      <button id="tab-game" type="button" class="px-2 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">
+        🏢 Игра
+      </button>
+      <button id="tab-tower" type="button" class="px-2 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors bg-transparent text-[var(--muted-foreground)]">
+        📊 Башня
+      </button>
+      <button id="tab-heroes" type="button" class="px-2 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors bg-transparent text-[var(--muted-foreground)]">
+        🏆 Герои
+      </button>
+    </nav>
+
     <!-- Main Game View -->
     <main id="game-view" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
       <!-- Left/Main: Tower Abyss Scene + Nervous Timer + Code + 4 Elevators -->
-      <section class="lg:col-span-8 space-y-4 min-w-0">
+      <section id="pane-game" class="lg:col-span-8 space-y-4 min-w-0">
 
         <!-- Interactive Canvas Scene -->
         <div id="scene-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-2.5">
@@ -678,8 +746,8 @@
       </section>
 
       <!-- Right: 20-Floor Career Tower Stack -->
-      <aside class="lg:col-span-4 space-y-3 min-w-0">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <aside id="pane-side" class="lg:col-span-4 space-y-3 min-w-0 mobile-hidden">
+        <div id="tower-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
           <div class="cfg-titlebar px-4 py-1.5 flex items-center justify-between gap-2 text-xs font-semibold">
             <span class="truncate">📁 Дерево конфигурации башни</span>
             <span id="tower-busted-pill" class="px-2 py-0.5 rounded-md text-xs font-mono border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] tabular-nums shrink-0">
@@ -699,7 +767,7 @@
         </div>
 
         <!-- 1C Certificates Shelf -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div id="certs-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h2 class="text-sm font-semibold text-[var(--foreground)]">Сертификаты 1С</h2>
@@ -869,7 +937,7 @@
 
   <!-- 1C Certificate Modal -->
   <div id="cert-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0, 0, 0, 0.65);" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
-    <div class="w-full max-w-lg rounded-2xl border-2 border-[var(--warning)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+    <div class="cert-modal-card w-full max-w-lg rounded-2xl border-2 border-[var(--warning)] bg-[var(--card)] p-4 sm:p-6 space-y-3 sm:space-y-4">
       <div class="flex items-start justify-between gap-3 border-b border-[var(--card-border)] pb-3">
         <div class="space-y-1">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border border-[var(--error)] bg-[var(--warning)] text-[var(--primary-foreground)]">
@@ -1767,6 +1835,17 @@
       const headerGradeBadge = document.getElementById("header-grade-badge");
       const headerBoostBadge = document.getElementById("header-boost-badge");
       const themeSelect = document.getElementById("theme-select");
+      const btnMobileMenu = document.getElementById("btn-mobile-menu");
+      const headerControlsEl = document.getElementById("header-controls");
+      const mobileTabsEl = document.getElementById("mobile-tabs");
+      const tabGameBtn = document.getElementById("tab-game");
+      const tabTowerBtn = document.getElementById("tab-tower");
+      const tabHeroesBtn = document.getElementById("tab-heroes");
+      const paneGameEl = document.getElementById("pane-game");
+      const paneSideEl = document.getElementById("pane-side");
+      const towerCardEl = document.getElementById("tower-card");
+      const certsCardEl = document.getElementById("certs-card");
+      const heroesCardEl = document.getElementById("heroes-card");
       const btnSound = document.getElementById("btn-sound");
       const btnFullscreen = document.getElementById("btn-fullscreen");
       const btnUpgradeGrade = document.getElementById("btn-upgrade-grade");
@@ -2971,7 +3050,7 @@
         ctx.stroke();
 
         ctx.fillStyle = primary;
-        ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+        ctx.font = "bold 13px ui-monospace, SFMono-Regular, monospace";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("ЭТ." + fMeta.floor + " · " + formatShortRub(currentSalary()), 99, 89);
@@ -3005,7 +3084,7 @@
           ctx.stroke();
 
           ctx.fillStyle = state === "win" ? success : (state === "lose" ? err : (state === "eliminated" ? muted : (isFocused ? primary : fg)));
-          ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+          ctx.font = "bold 13px ui-monospace, SFMono-Regular, monospace";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           const indText = state === "win" ? "▲ +" : (state === "lose" ? "▼ −" : (state === "eliminated" ? "ЗАКРЫТО" : "ЛИФТ " + (i + 1)));
@@ -3074,7 +3153,7 @@
           } else if (doorOpen[i] < 0.35) {
             ctx.globalAlpha = 1 - doorOpen[i] * 2.5;
             ctx.fillStyle = state === "win" ? success : (state === "lose" ? err : (isFocused ? primary : muted));
-            ctx.font = "bold 26px ui-monospace, SFMono-Regular, monospace";
+            ctx.font = "bold 30px ui-monospace, SFMono-Regular, monospace";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             ctx.fillText(String(i + 1), ex + elevW / 2, elevY + elevH / 2);
@@ -3602,7 +3681,9 @@
         initAbyssSparks();
 
         gameViewEl.classList.remove("hidden");
+        mobileTabsEl.classList.remove("hidden");
         resultsViewEl.classList.add("hidden");
+        setMobileTab("game");
 
         loadNextFloorQuestion();
         resizeCanvas();
@@ -4437,8 +4518,45 @@
         });
       }
 
+      function setMobileTab(tab) {
+        const isDesktop = window.innerWidth >= 1024;
+        const activeTabCls = "px-2 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]";
+        const idleTabCls = "px-2 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors bg-transparent text-[var(--muted-foreground)]";
+
+        tabGameBtn.className = tab === "game" ? activeTabCls : idleTabCls;
+        tabTowerBtn.className = tab === "tower" ? activeTabCls : idleTabCls;
+        tabHeroesBtn.className = tab === "heroes" ? activeTabCls : idleTabCls;
+
+        if (isDesktop) {
+          paneGameEl.classList.remove("mobile-hidden");
+          paneSideEl.classList.remove("mobile-hidden");
+          towerCardEl.classList.remove("mobile-hidden");
+          certsCardEl.classList.remove("mobile-hidden");
+          heroesCardEl.classList.remove("mobile-hidden");
+          return;
+        }
+        if (tab === "game") {
+          paneGameEl.classList.remove("mobile-hidden");
+          paneSideEl.classList.add("mobile-hidden");
+          setTimeout(resizeCanvas, 30);
+        } else if (tab === "tower") {
+          paneGameEl.classList.add("mobile-hidden");
+          paneSideEl.classList.remove("mobile-hidden");
+          towerCardEl.classList.remove("mobile-hidden");
+          certsCardEl.classList.add("mobile-hidden");
+          heroesCardEl.classList.add("mobile-hidden");
+        } else {
+          paneGameEl.classList.add("mobile-hidden");
+          paneSideEl.classList.remove("mobile-hidden");
+          towerCardEl.classList.add("mobile-hidden");
+          certsCardEl.classList.remove("mobile-hidden");
+          heroesCardEl.classList.remove("mobile-hidden");
+        }
+      }
+
       function showResults() {
         gameViewEl.classList.add("hidden");
+        mobileTabsEl.classList.add("hidden");
         resultsViewEl.classList.remove("hidden");
         shareStatusEl.classList.add("hidden");
         heroSaveStatusEl.classList.add("hidden");
@@ -4587,6 +4705,17 @@
       });
 
       // --- Bindings ---
+      btnMobileMenu.addEventListener("click", function () {
+        const isHidden = headerControlsEl.classList.contains("hidden");
+        headerControlsEl.classList.toggle("hidden", !isHidden);
+        headerControlsEl.classList.toggle("flex", isHidden);
+        btnMobileMenu.setAttribute("aria-expanded", String(isHidden));
+        btnMobileMenu.textContent = isHidden ? "✕ Закрыть" : "⚙ Меню";
+      });
+      tabGameBtn.addEventListener("click", function () { setMobileTab("game"); });
+      tabTowerBtn.addEventListener("click", function () { setMobileTab("tower"); });
+      tabHeroesBtn.addEventListener("click", function () { setMobileTab("heroes"); });
+
       themeSelect.addEventListener("change", function () {
         applyTheme(themeSelect.value, true);
       });
@@ -4751,7 +4880,16 @@
         }
       });
 
-      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("resize", function () {
+        resizeCanvas();
+        if (window.innerWidth >= 1024) {
+          paneGameEl.classList.remove("mobile-hidden");
+          paneSideEl.classList.remove("mobile-hidden");
+          towerCardEl.classList.remove("mobile-hidden");
+          certsCardEl.classList.remove("mobile-hidden");
+          heroesCardEl.classList.remove("mobile-hidden");
+        }
+      });
       window.addEventListener("themechange", function () {
         buildTextures();
         drawScene();
