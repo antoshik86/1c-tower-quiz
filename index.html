@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Башня 1С: Карьерная лестница</title>
-  <meta name="description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Боссы, код на полу, 4 лифта, падение по рубежам, мемы и сертификаты 1С!" />
+  <meta name="description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Цвета Конфигуратора 1С, темы Light/Dark/Solarized, боссы, мемы и сертификаты 1С!" />
   <meta property="og:title" content="Башня 1С: Карьерная лестница — квиз по платформе 1С 8.3/8.5" />
-  <meta property="og:description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Боссы, код на полу, 4 лифта, падение по рубежам, мемы и сертификаты 1С!" />
+  <meta property="og:description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Цвета Конфигуратора 1С, темы Light/Dark/Solarized, боссы, мемы и сертификаты 1С!" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://antoshik86.github.io/1c-tower-quiz/" />
   <style id="standalone-theme-and-utils">
@@ -289,6 +289,10 @@
     @media (min-width: 1024px) {
       .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+    /* Configurator titlebar & theme selector */
+    .opacity-75 { opacity: 0.75; }
+    /* Configurator titlebar & theme selector */
+    .opacity-75 { opacity: 0.75; }
   </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
@@ -298,27 +302,8 @@
         if (!tg) return;
         tg.ready();
         tg.expand();
-        function applyTgTheme() {
-          var root = document.documentElement;
-          if (tg.colorScheme === "light") {
-            root.classList.add("light");
-            root.classList.remove("dark");
-          } else if (tg.colorScheme === "dark") {
-            root.classList.add("dark");
-            root.classList.remove("light");
-          }
-          var tp = tg.themeParams || {};
-          if (tp.bg_color) root.style.setProperty("--background", tp.bg_color);
-          if (tp.secondary_bg_color) root.style.setProperty("--card", tp.secondary_bg_color);
-          if (tp.text_color) root.style.setProperty("--foreground", tp.text_color);
-          if (tp.hint_color) root.style.setProperty("--muted-foreground", tp.hint_color);
-          if (tp.button_color) root.style.setProperty("--primary", tp.button_color);
-          if (tp.button_text_color) root.style.setProperty("--primary-foreground", tp.button_text_color);
-          window.dispatchEvent(new Event("themechange"));
-        }
-        applyTgTheme();
-        if (typeof tg.onEvent === "function") {
-          tg.onEvent("themeChanged", applyTgTheme);
+        if (!localStorage.getItem("tower1c_theme")) {
+          localStorage.setItem("tower1c_theme", tg.colorScheme === "dark" ? "1c-dark" : "1c-light");
         }
       } catch (e) {}
     })();
@@ -354,13 +339,41 @@
     .timer-urgent {
       animation: pulseUrgent 550ms ease-in-out infinite;
     }
+    body {
+      background-image: radial-gradient(var(--card-border) 0.8px, transparent 0.8px);
+      background-size: 14px 14px;
+    }
+    .cfg-titlebar {
+      background: linear-gradient(90deg, var(--accent-1c-yellow, var(--warning)) 0%, var(--secondary) 100%);
+      border-bottom: 2px solid var(--accent-1c-red, var(--error));
+      color: var(--foreground);
+    }
+    .cfg-badge-1c {
+      background-color: var(--accent-1c-red, var(--error));
+      color: var(--primary-foreground);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .bsl-kw { color: var(--bsl-kw, var(--error)); font-weight: 600; }
+    .bsl-dir { color: var(--bsl-dir, var(--primary)); font-weight: 600; }
+    .bsl-str { color: var(--bsl-str, var(--success)); }
+    .bsl-com { color: var(--bsl-com, var(--muted-foreground)); font-style: italic; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-6xl mx-auto px-3 py-4 sm:px-6 sm:py-6 space-y-4">
 
     <!-- Header & HUD -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <div class="cfg-titlebar px-4 py-1.5 flex items-center justify-between gap-2 text-xs font-semibold">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="cfg-badge-1c px-2 py-0.5 rounded text-xs">1С</span>
+          <span class="truncate">Конфигуратор · Башня 1С:Предприятие 8.3 / 8.5</span>
+        </div>
+        <span class="font-mono opacity-75 shrink-0">v2.0</span>
+      </div>
+      <div class="p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
@@ -383,6 +396,16 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <select
+            id="theme-select"
+            aria-label="Выбор темы оформления"
+            class="px-2.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer"
+          >
+            <option value="1c-light">🌞 1С Светлая</option>
+            <option value="1c-dark">🌙 1С Тёмная</option>
+            <option value="solarized-light">🌅 Solarized Light</option>
+            <option value="solarized-dark">🌌 Solarized Dark</option>
+          </select>
           <button
             id="btn-sound"
             type="button"
@@ -442,6 +465,7 @@
           <div class="text-xs text-[var(--muted-foreground)]">Комбо</div>
           <div id="stat-combo" class="text-lg font-semibold tabular-nums text-[var(--warning)]">0 (x1)</div>
         </div>
+      </div>
       </div>
     </header>
 
@@ -615,18 +639,23 @@
 
       <!-- Right: 20-Floor Career Tower Stack -->
       <aside class="lg:col-span-4 space-y-3 min-w-0">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-semibold text-[var(--foreground)]">Карьерная башня</h2>
-              <p id="tower-peak-label" class="text-xs text-[var(--muted-foreground)] tabular-nums">Пик: Этаж 1 (80 000 ₽)</p>
-            </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+          <div class="cfg-titlebar px-4 py-1.5 flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="truncate">📁 Дерево конфигурации башни</span>
             <span id="tower-busted-pill" class="px-2 py-0.5 rounded-md text-xs font-mono border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] tabular-nums shrink-0">
               Спалился: 0
             </span>
           </div>
+          <div class="p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold text-[var(--foreground)]">Карьерная башня</h2>
+                <p id="tower-peak-label" class="text-xs text-[var(--muted-foreground)] tabular-nums">Пик: Этаж 1 (80 000 ₽)</p>
+              </div>
+            </div>
 
-          <div id="tower-stack" class="space-y-1.5"></div>
+            <div id="tower-stack" class="space-y-1.5"></div>
+          </div>
         </div>
 
         <!-- 1C Certificates Shelf -->
@@ -795,6 +824,133 @@
       const INITIAL_FRIEND = 2;
       const INITIAL_STAIRS = 2;
       const CHECKPOINTS = [1, 5, 9, 13, 17];
+
+      const THEME_STORAGE_KEY = "tower1c_theme";
+      const THEME_PRESETS = {
+        "1c-light": {
+          "--background": "#f5efd8",
+          "--card": "#fffdf4",
+          "--card-border": "#e5d8b2",
+          "--border": "#cbb985",
+          "--foreground": "#262015",
+          "--muted-foreground": "#6e6045",
+          "--primary": "#c62828",
+          "--primary-foreground": "#fffdf4",
+          "--secondary": "#fbe9a6",
+          "--secondary-foreground": "#262015",
+          "--success": "#1f7a3d",
+          "--warning": "#d48806",
+          "--error": "#c62828",
+          "--code-foreground": "#12408a",
+          "--accent-1c-yellow": "#f5c400",
+          "--accent-1c-red": "#c62828",
+          "--bsl-kw": "#b71c1c",
+          "--bsl-dir": "#7c3aed",
+          "--bsl-str": "#0f766e",
+          "--bsl-com": "#15803d",
+          "--chart-1": "#c62828",
+          "--chart-2": "#1f7a3d",
+          "--chart-3": "#d48806",
+          "--chart-4": "#12408a",
+          "--chart-5": "#9333ea",
+          "--chart-6": "#0f766e"
+        },
+        "1c-dark": {
+          "--background": "#17181c",
+          "--card": "#212329",
+          "--card-border": "#2f333d",
+          "--border": "#434857",
+          "--foreground": "#f2ede0",
+          "--muted-foreground": "#a59d8a",
+          "--primary": "#f5c400",
+          "--primary-foreground": "#1b1708",
+          "--secondary": "#2f2a19",
+          "--secondary-foreground": "#fbe9a6",
+          "--success": "#4ade80",
+          "--warning": "#f5c400",
+          "--error": "#f87171",
+          "--code-foreground": "#93c5fd",
+          "--accent-1c-yellow": "#f5c400",
+          "--accent-1c-red": "#e53935",
+          "--bsl-kw": "#f87171",
+          "--bsl-dir": "#c084fc",
+          "--bsl-str": "#5eead4",
+          "--bsl-com": "#4ade80",
+          "--chart-1": "#f5c400",
+          "--chart-2": "#4ade80",
+          "--chart-3": "#fb923c",
+          "--chart-4": "#60a5fa",
+          "--chart-5": "#c084fc",
+          "--chart-6": "#f87171"
+        },
+        "solarized-light": {
+          "--background": "#fdf6e3",
+          "--card": "#eee8d5",
+          "--card-border": "#dfd6be",
+          "--border": "#cbbda1",
+          "--foreground": "#586e75",
+          "--muted-foreground": "#839496",
+          "--primary": "#268bd2",
+          "--primary-foreground": "#fdf6e3",
+          "--secondary": "#e6dec5",
+          "--secondary-foreground": "#073642",
+          "--success": "#859900",
+          "--warning": "#b58900",
+          "--error": "#dc322f",
+          "--code-foreground": "#268bd2",
+          "--accent-1c-yellow": "#b58900",
+          "--accent-1c-red": "#dc322f",
+          "--bsl-kw": "#cb4b16",
+          "--bsl-dir": "#6c71c4",
+          "--bsl-str": "#2aa198",
+          "--bsl-com": "#859900",
+          "--chart-1": "#268bd2",
+          "--chart-2": "#859900",
+          "--chart-3": "#b58900",
+          "--chart-4": "#6c71c4",
+          "--chart-5": "#d33682",
+          "--chart-6": "#2aa198"
+        },
+        "solarized-dark": {
+          "--background": "#002b36",
+          "--card": "#073642",
+          "--card-border": "#124654",
+          "--border": "#235969",
+          "--foreground": "#93a1a1",
+          "--muted-foreground": "#657b83",
+          "--primary": "#268bd2",
+          "--primary-foreground": "#fdf6e3",
+          "--secondary": "#0b414f",
+          "--secondary-foreground": "#eee8d5",
+          "--success": "#859900",
+          "--warning": "#b58900",
+          "--error": "#dc322f",
+          "--code-foreground": "#2aa198",
+          "--accent-1c-yellow": "#b58900",
+          "--accent-1c-red": "#dc322f",
+          "--bsl-kw": "#cb4b16",
+          "--bsl-dir": "#6c71c4",
+          "--bsl-str": "#2aa198",
+          "--bsl-com": "#859900",
+          "--chart-1": "#268bd2",
+          "--chart-2": "#859900",
+          "--chart-3": "#b58900",
+          "--chart-4": "#6c71c4",
+          "--chart-5": "#d33682",
+          "--chart-6": "#2aa198"
+        }
+      };
+
+      const MILESTONE_ICONS = { 1: "📁", 5: "⚙", 9: "⚙", 13: "⚙", 17: "★", 20: "👑" };
+
+      // Cached procedural Canvas textures
+      let cachedTextures = {
+        wallLow: null,
+        wallMid: null,
+        wallHigh: null,
+        floor: null,
+        metal: null
+      };
 
       const CERTIFICATES = [
         { id: "prof", unlockFloor: 5, serial: "ПРФ-83-001", title: "1С:Профессионал по Платформе", shortTitle: "1С:Профессионал", badge: "УР. 5", desc: "Не спалился на &НаСервереБезКонтекста и пережил знакомство с микроволновкой офиса." },
@@ -1469,6 +1625,7 @@
       // DOM refs
       const headerGradeBadge = document.getElementById("header-grade-badge");
       const headerBoostBadge = document.getElementById("header-boost-badge");
+      const themeSelect = document.getElementById("theme-select");
       const btnSound = document.getElementById("btn-sound");
       const btnUpgradeGrade = document.getElementById("btn-upgrade-grade");
       const btnReset = document.getElementById("btn-reset");
@@ -1604,6 +1761,145 @@
       function cssVar(name, fallback) {
         const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
         return v || fallback;
+      }
+
+      function buildTextures() {
+        const card = cssVar("--card", "#fffdf4");
+        const bg = cssVar("--background", "#f5efd8");
+        const border = cssVar("--border", "#cbb985");
+        const cardBorder = cssVar("--card-border", "#e5d8b2");
+        const warn = cssVar("--warning", "#d48806");
+        const fg = cssVar("--foreground", "#262015");
+        const muted = cssVar("--muted-foreground", "#6e6045");
+
+        function mkCanvas(w, h) {
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          return c;
+        }
+
+        // Wall 1-4: rough plaster & brick courses
+        const w1 = mkCanvas(48, 32);
+        const g1 = w1.getContext("2d");
+        g1.fillStyle = card; g1.fillRect(0, 0, 48, 32);
+        g1.strokeStyle = cardBorder; g1.lineWidth = 1;
+        g1.strokeRect(0, 0, 48, 16);
+        g1.strokeRect(-24, 16, 48, 16);
+        g1.strokeRect(24, 16, 48, 16);
+        g1.fillStyle = muted; g1.globalAlpha = 0.08;
+        for (let i = 0; i < 24; i++) {
+          g1.fillRect((i * 19) % 48, (i * 11) % 32, 2, 2);
+        }
+
+        // Wall 5-12: vertical 1C Configurator ribbed office panels + subtle grain
+        const w2 = mkCanvas(32, 32);
+        const g2 = w2.getContext("2d");
+        g2.fillStyle = card; g2.fillRect(0, 0, 32, 32);
+        g2.fillStyle = cardBorder; g2.globalAlpha = 0.45;
+        g2.fillRect(0, 0, 2, 32);
+        g2.fillRect(16, 0, 1, 32);
+        g2.fillStyle = warn; g2.globalAlpha = 0.05;
+        g2.fillRect(2, 0, 14, 32);
+
+        // Wall 13-20: marble diagonal diamond paneling with gold shimmer
+        const w3 = mkCanvas(40, 40);
+        const g3 = w3.getContext("2d");
+        g3.fillStyle = card; g3.fillRect(0, 0, 40, 40);
+        g3.strokeStyle = warn; g3.globalAlpha = 0.22; g3.lineWidth = 1;
+        g3.beginPath();
+        g3.moveTo(20, 0); g3.lineTo(40, 20); g3.lineTo(20, 40); g3.lineTo(0, 20); g3.closePath();
+        g3.stroke();
+        g3.strokeStyle = fg; g3.globalAlpha = 0.07;
+        g3.beginPath(); g3.moveTo(0, 8); g3.quadraticCurveTo(18, 22, 40, 12); g3.stroke();
+
+        // Floor texture: tiled bevel pattern
+        const fl = mkCanvas(36, 24);
+        const gf = fl.getContext("2d");
+        gf.fillStyle = bg; gf.fillRect(0, 0, 36, 24);
+        gf.strokeStyle = cardBorder; gf.lineWidth = 1;
+        gf.strokeRect(0.5, 0.5, 35, 23);
+        gf.fillStyle = fg; gf.globalAlpha = 0.04;
+        gf.fillRect(0, 0, 18, 12);
+        gf.fillRect(18, 12, 18, 12);
+
+        // Elevator brushed metal texture
+        const mt = mkCanvas(24, 32);
+        const gm = mt.getContext("2d");
+        gm.fillStyle = card; gm.fillRect(0, 0, 24, 32);
+        for (let x = 0; x < 24; x += 2) {
+          gm.fillStyle = x % 4 === 0 ? border : fg;
+          gm.globalAlpha = x % 4 === 0 ? 0.14 : 0.04;
+          gm.fillRect(x, 0, 1, 32);
+        }
+
+        cachedTextures = {
+          wallLow: ctx.createPattern(w1, "repeat"),
+          wallMid: ctx.createPattern(w2, "repeat"),
+          wallHigh: ctx.createPattern(w3, "repeat"),
+          floor: ctx.createPattern(fl, "repeat"),
+          metal: ctx.createPattern(mt, "repeat")
+        };
+      }
+
+      function applyTheme(themeId, persist) {
+        const key = THEME_PRESETS[themeId] ? themeId : "1c-light";
+        const preset = THEME_PRESETS[key];
+        const root = document.documentElement;
+        Object.keys(preset).forEach(function (vName) {
+          root.style.setProperty(vName, preset[vName]);
+        });
+        if (key.indexOf("light") !== -1) {
+          root.classList.add("light");
+          root.classList.remove("dark");
+        } else {
+          root.classList.add("dark");
+          root.classList.remove("light");
+        }
+        if (themeSelect && themeSelect.value !== key) {
+          themeSelect.value = key;
+        }
+        if (persist) {
+          try { localStorage.setItem(THEME_STORAGE_KEY, key); } catch (e) {}
+        }
+        buildTextures();
+        if (currentQuestion) {
+          qCodeEl.innerHTML = highlightBslHtml(currentQuestion.code);
+        }
+        drawScene();
+      }
+
+      function escapeHtml(s) {
+        return s
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .split(String.fromCharCode(34))
+          .join("&quot;");
+      }
+
+      function highlightBslHtml(rawCode) {
+        const escaped = escapeHtml(rawCode);
+        const tokenRe = new RegExp(
+          "(//[^\\n]*|&lt;!--[\\s\\S]*?--&gt;|&quot;[^&\\n]*(?:&(?!quot;)[^&\\n]*)*&quot;|&[А-Яа-яЁёA-Za-z_][А-Яа-яЁёA-Za-z0-9_]*)",
+          "g"
+        );
+        const kwRe = /(^|[^А-Яа-яЁёA-Za-z0-9_])(Процедура|Функция|КонецПроцедуры|КонецФункции|Если|Тогда|Иначе|ИначеЕсли|КонецЕсли|Для|Каждого|Из|Цикл|КонецЦикла|Попытка|Исключение|КонецПопытки|Возврат|Новый|Истина|Ложь|Знач|Не|И|Или|Экспорт|ВЫБРАТЬ|ИЗ|ГДЕ|ПОМЕСТИТЬ|ОБЪЕДИНИТЬ|ВСЕ|КАК|ССЫЛКА|ВЫРАЗИТЬ|НАЧАЛОПЕРИОДА|УНИЧТОЖИТЬ)(?=$|[^А-Яа-яЁёA-Za-z0-9_])/g;
+        const parts = escaped.split(tokenRe);
+        return parts.map(function (part, idx) {
+          if (idx % 2 === 1) {
+            if (part.indexOf("//") === 0 || part.indexOf("&lt;!--") === 0) {
+              return '<span class="bsl-com">' + part + "</span>";
+            }
+            if (part.indexOf("&quot;") === 0) {
+              return '<span class="bsl-str">' + part + "</span>";
+            }
+            if (part.charAt(0) === "&") {
+              return '<span class="bsl-dir">' + part + "</span>";
+            }
+            return part;
+          }
+          return part.replace(kwRe, '$1<span class="bsl-kw">$2</span>');
+        }).join("");
       }
 
       function gradeColor(gradeName) {
@@ -2472,17 +2768,28 @@
         // 2. Abyss below floor (look down)
         drawAbyssBelow(bg, card, border, err, fg, muted);
 
-        // 3. Current floor wall
-        ctx.fillStyle = card;
+        // 3. Current floor wall with procedural 1C texture by floor tier
+        if (!cachedTextures.wallLow) buildTextures();
+        const wallPat = fMeta.floor >= 13
+          ? cachedTextures.wallHigh
+          : (fMeta.floor >= 5 ? cachedTextures.wallMid : cachedTextures.wallLow);
+        ctx.fillStyle = wallPat || card;
         ctx.fillRect(0, 68, LOGICAL_W, WALL_BOTTOM - 68);
+        // Classic 1C Configurator yellow-red frieze strip across top of floor
+        const c1Yellow = cssVar("--accent-1c-yellow", warn);
+        const c1Red = cssVar("--accent-1c-red", err);
+        ctx.fillStyle = c1Yellow;
+        ctx.fillRect(0, 68, LOGICAL_W, 5);
+        ctx.fillStyle = c1Red;
+        ctx.fillRect(0, 73, LOGICAL_W, 2);
         ctx.strokeStyle = cardBorder;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, WALL_BOTTOM); ctx.lineTo(LOGICAL_W, WALL_BOTTOM);
         ctx.stroke();
 
-        // Floor plane
-        ctx.fillStyle = bg;
+        // Floor plane with tiled bevel texture
+        ctx.fillStyle = cachedTextures.floor || bg;
         ctx.fillRect(0, WALL_BOTTOM, LOGICAL_W, FLOOR_BOTTOM - WALL_BOTTOM);
         ctx.strokeStyle = cardBorder;
         for (let i = 0; i <= 8; i++) {
@@ -2575,7 +2882,7 @@
 
           const openPx = (elevW / 2 - 6) * doorOpen[i];
           const halfW = elevW / 2;
-          ctx.fillStyle = card;
+          ctx.fillStyle = cachedTextures.metal || card;
           ctx.globalAlpha = state === "eliminated" ? 0.55 : 1;
           ctx.strokeStyle = border;
           ctx.lineWidth = 1.5;
@@ -2583,6 +2890,14 @@
           ctx.strokeRect(ex - openPx, elevY, halfW, elevH);
           ctx.fillRect(ex + halfW + openPx, elevY, halfW, elevH);
           ctx.strokeRect(ex + halfW + openPx, elevY, halfW, elevH);
+          // Brushed metal rivets on elevator door corners
+          ctx.fillStyle = muted;
+          ctx.globalAlpha = state === "eliminated" ? 0.25 : 0.45;
+          ctx.fillRect(ex - openPx + 6, elevY + 8, 3, 3);
+          ctx.fillRect(ex - openPx + 6, elevY + elevH - 11, 3, 3);
+          ctx.fillRect(ex + elevW + openPx - 9, elevY + 8, 3, 3);
+          ctx.fillRect(ex + elevW + openPx - 9, elevY + elevH - 11, 3, 3);
+          ctx.globalAlpha = 1;
           if (fMeta.floor >= 17 && state !== "eliminated") {
             ctx.fillStyle = warn;
             ctx.globalAlpha = 0.22 + 0.14 * Math.sin(elapsed * 2.4 + i);
@@ -3397,7 +3712,7 @@
         qDiffBadgeEl.style.borderColor = diffColor(q.difficulty);
         qDiffBadgeEl.style.color = diffColor(q.difficulty);
         codeLangLabelEl.textContent = q.lang;
-        qCodeEl.textContent = q.code;
+        qCodeEl.innerHTML = highlightBslHtml(q.code);
 
         penaltyPreviewEl.innerHTML = "";
         penaltyPreviewEl.appendChild(document.createTextNode("При ошибке/таймауте: "));
@@ -3692,7 +4007,7 @@
             const sep = document.createElement("div");
             sep.className = "text-xs font-medium text-[var(--muted-foreground)] pt-1 flex items-center justify-between gap-2";
             const sLeft = document.createElement("span");
-            sLeft.textContent = milestone;
+            sLeft.textContent = (MILESTONE_ICONS[fMeta.floor] || "📁") + " " + milestone;
             sep.appendChild(sLeft);
             const sLine = document.createElement("span");
             sLine.className = "h-px flex-1 bg-[var(--card-border)]";
@@ -3897,6 +4212,10 @@
       });
 
       // --- Bindings ---
+      themeSelect.addEventListener("change", function () {
+        applyTheme(themeSelect.value, true);
+      });
+
       btnSound.addEventListener("click", function () {
         soundEnabled = !soundEnabled;
         btnSound.textContent = soundEnabled ? "🔊 Звук: вкл" : "🔇 Звук: выкл";
@@ -4017,9 +4336,18 @@
       });
 
       window.addEventListener("resize", resizeCanvas);
-      window.addEventListener("themechange", drawScene);
+      window.addEventListener("themechange", function () {
+        buildTextures();
+        drawScene();
+      });
 
-      // Boot
+      // Boot with saved theme or classic 1C Configurator Light
+      let initialTheme = "1c-light";
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved && THEME_PRESETS[saved]) initialTheme = saved;
+      } catch (e) {}
+      applyTheme(initialTheme, false);
       startGame();
       rafId = requestAnimationFrame(animate);
     })();
