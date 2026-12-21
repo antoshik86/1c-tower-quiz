@@ -1,0 +1,4028 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Башня 1С: Карьерная лестница</title>
+  <meta name="description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Боссы, код на полу, 4 лифта, падение по рубежам, мемы и сертификаты 1С!" />
+  <meta property="og:title" content="Башня 1С: Карьерная лестница — квиз по платформе 1С 8.3/8.5" />
+  <meta property="og:description" content="20 этажей от подвала с Дошираком (80к ₽) до золотого пентхауса CTO (550к ₽). Боссы, код на полу, 4 лифта, падение по рубежам, мемы и сертификаты 1С!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://antoshik86.github.io/1c-tower-quiz/" />
+  <style id="standalone-theme-and-utils">
+    :root {
+      --background: #0d1117;
+      --card: #161b22;
+      --card-border: #262c36;
+      --border: #30363d;
+      --foreground: #e6edf3;
+      --muted-foreground: #8b949e;
+      --primary: #58a6ff;
+      --primary-foreground: #0d1117;
+      --secondary: #1f2937;
+      --secondary-foreground: #e6edf3;
+      --success: #3fb950;
+      --warning: #d29922;
+      --error: #f85149;
+      --code-foreground: #79c0ff;
+      --chart-1: #58a6ff;
+      --chart-2: #3fb950;
+      --chart-3: #d29922;
+      --chart-4: #a371f7;
+      --chart-5: #f778ba;
+      --chart-6: #39d353;
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not(.dark) {
+        --background: #f6f8fa;
+        --card: #ffffff;
+        --card-border: #e1e4e8;
+        --border: #d0d7de;
+        --foreground: #1f2328;
+        --muted-foreground: #57606a;
+        --primary: #0969da;
+        --primary-foreground: #ffffff;
+        --secondary: #eaf2ff;
+        --secondary-foreground: #1f2328;
+        --success: #1a7f37;
+        --warning: #9a6700;
+        --error: #cf222e;
+        --code-foreground: #0550ae;
+        --chart-1: #0969da;
+        --chart-2: #1a7f37;
+        --chart-3: #9a6700;
+        --chart-4: #8250df;
+        --chart-5: #bf3989;
+        --chart-6: #116329;
+      }
+    }
+    html.light {
+      --background: #f6f8fa;
+      --card: #ffffff;
+      --card-border: #e1e4e8;
+      --border: #d0d7de;
+      --foreground: #1f2328;
+      --muted-foreground: #57606a;
+      --primary: #0969da;
+      --primary-foreground: #ffffff;
+      --secondary: #eaf2ff;
+      --secondary-foreground: #1f2328;
+      --success: #1a7f37;
+      --warning: #9a6700;
+      --error: #cf222e;
+      --code-foreground: #0550ae;
+      --chart-1: #0969da;
+      --chart-2: #1a7f37;
+      --chart-3: #9a6700;
+      --chart-4: #8250df;
+      --chart-5: #bf3989;
+      --chart-6: #116329;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea, select { font-family: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    kbd { font-size: 12px; }
+
+    /* Display & layout */
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none !important; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .ml-auto { margin-left: auto; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .m-0 { margin: 0; }
+    .mt-0\.5 { margin-top: 2px; }
+    .w-full { width: 100%; }
+    .max-w-6xl { max-width: 72rem; }
+    .h-full { height: 100%; }
+    .h-px { height: 1px; }
+    .h-1\.5 { height: 6px; }
+    .h-2\.5 { height: 10px; }
+    .h-5 { height: 20px; }
+    .h-6 { height: 24px; }
+    .w-6 { width: 24px; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Grid columns & spans */
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    /* Spacing */
+    .gap-0\.5 { gap: 2px; }
+    .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-5 > * + * { margin-top: 20px; }
+
+    .p-0 { padding: 0; }
+    .p-0\.5 { padding: 2px; }
+    .p-3 { padding: 12px; }
+    .p-3\.5 { padding: 14px; }
+    .p-4 { padding: 16px; }
+    .p-5 { padding: 20px; }
+    .pt-1 { padding-top: 4px; }
+    .pt-3 { padding-top: 12px; }
+    .pt-4 { padding-top: 16px; }
+    .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+    .py-3 { padding-top: 12px; padding-bottom: 12px; }
+    .py-4 { padding-top: 16px; padding-bottom: 16px; }
+
+    /* Borders & radius */
+    .rounded { border-radius: 4px; }
+    .rounded-md { border-radius: 6px; }
+    .rounded-lg { border-radius: 8px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-2xl { border-radius: 16px; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--card-border); }
+    .border-b { border-bottom: 1px solid var(--card-border); }
+
+    /* Colors (semantic vars) */
+    .bg-transparent { background-color: transparent; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--card-border\)\] { background-color: var(--card-border); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .bg-\[var\(--warning\)\] { background-color: var(--warning); }
+    .bg-\[var\(--error\)\] { background-color: var(--error); }
+
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--code-foreground\)\] { color: var(--code-foreground); }
+
+    /* Typography */
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .line-through { text-decoration: line-through; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-xs { font-size: 12px; line-height: 1.4; }
+    .text-sm { font-size: 14px; line-height: 1.5; }
+    .text-base { font-size: 16px; line-height: 1.5; }
+    .text-lg { font-size: 18px; line-height: 1.35; }
+    .text-xl { font-size: 20px; line-height: 1.3; }
+    .text-2xl { font-size: 24px; line-height: 1.25; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.6; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+
+    /* Effects & interactions */
+    .opacity-45 { opacity: 0.45; }
+    .opacity-55 { opacity: 0.55; }
+    .opacity-75 { opacity: 0.75; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+    .cursor-not-allowed { cursor: not-allowed; }
+    .transition-all { transition: all 150ms ease; }
+    .transition-colors { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+    .duration-100 { transition-duration: 100ms; }
+    .hover\:opacity-80:hover:not(:disabled) { opacity: 0.8; }
+    .hover\:opacity-85:hover:not(:disabled) { opacity: 0.85; }
+    .hover\:opacity-90:hover:not(:disabled) { opacity: 0.9; }
+    .hover\:border-\[var\(--primary\)\]:hover:not(:disabled) { border-color: var(--primary); }
+    .hover\:text-\[var\(--foreground\)\]:hover:not(:disabled) { color: var(--foreground); }
+    .disabled\:opacity-40:disabled { opacity: 0.4; }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+
+    /* Responsive sm (>=640px) */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:p-4 { padding: 16px; }
+      .sm\:p-5 { padding: 20px; }
+      .sm\:p-6 { padding: 24px; }
+      .sm\:px-6 { padding-left: 24px; padding-right: 24px; }
+      .sm\:py-6 { padding-top: 24px; padding-bottom: 24px; }
+      .sm\:text-sm { font-size: 14px; }
+      .sm\:text-lg { font-size: 18px; }
+      .sm\:text-2xl { font-size: 24px; }
+    }
+
+    /* Responsive lg (>=1024px) */
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    /* Certificate modal & shelf additions */
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-50 { z-index: 50; }
+    .max-w-lg { max-width: 32rem; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .pb-3 { padding-bottom: 12px; }
+    .opacity-50 { opacity: 0.5; }
+    .w-16 { width: 64px; }
+    .h-16 { height: 64px; }
+    .gap-1\.5 { gap: 6px; }
+    .space-y-0\.5 > * + * { margin-top: 2px; }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    (function () {
+      try {
+        var tg = window.Telegram && window.Telegram.WebApp;
+        if (!tg) return;
+        tg.ready();
+        tg.expand();
+        function applyTgTheme() {
+          var root = document.documentElement;
+          if (tg.colorScheme === "light") {
+            root.classList.add("light");
+            root.classList.remove("dark");
+          } else if (tg.colorScheme === "dark") {
+            root.classList.add("dark");
+            root.classList.remove("light");
+          }
+          var tp = tg.themeParams || {};
+          if (tp.bg_color) root.style.setProperty("--background", tp.bg_color);
+          if (tp.secondary_bg_color) root.style.setProperty("--card", tp.secondary_bg_color);
+          if (tp.text_color) root.style.setProperty("--foreground", tp.text_color);
+          if (tp.hint_color) root.style.setProperty("--muted-foreground", tp.hint_color);
+          if (tp.button_color) root.style.setProperty("--primary", tp.button_color);
+          if (tp.button_text_color) root.style.setProperty("--primary-foreground", tp.button_text_color);
+          window.dispatchEvent(new Event("themechange"));
+        }
+        applyTgTheme();
+        if (typeof tg.onEvent === "function") {
+          tg.onEvent("themeChanged", applyTgTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .elevator-btn {
+      transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease, transform 80ms ease;
+    }
+    .elevator-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .elevator-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    pre code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-8px); }
+      35% { transform: translateX(8px); }
+      55% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake-scene {
+      animation: shakeX 380ms ease;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(1.04); }
+    }
+    .timer-urgent {
+      animation: pulseUrgent 550ms ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 py-4 sm:px-6 sm:py-6 space-y-4">
+
+    <!-- Header & HUD -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              1С:Предприятие 8.3 / 8.5
+            </span>
+            <span id="header-grade-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--primary)] text-[var(--primary)]">
+              Junior → Middle
+            </span>
+            <span id="header-boost-badge" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--success)] text-[var(--success)]">
+              +25к грейд
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+            Башня 1С: Карьерная лестница
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Выше этаж — выше зарплата. Тянешь с ответом — <strong class="text-[var(--warning)]">утонешь сквозь пол</strong>. Ошибка сбрасывает по рубежам <strong class="text-[var(--error)]">17 → 13 → 9 → 5 → 1 (до дна)!</strong>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            id="btn-sound"
+            type="button"
+            class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 cursor-pointer"
+            title="Включить или выключить звуковые эффекты Web Audio API"
+          >
+            🔊 Звук: вкл
+          </button>
+          <button
+            id="btn-upgrade-grade"
+            type="button"
+            disabled
+            class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--success)] bg-[var(--background)] text-[var(--success)] hover:opacity-85 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            title="Списать 300 очков: +25 000 ₽ к ЗП навсегда и +1 этаж вверх"
+          >
+            ⚡ Прокачать грейд (−300)
+          </button>
+          <a
+            href="https://github.com/antoshik86/1c-tower-quiz/issues/new/choose"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] inline-flex items-center"
+            style="text-decoration: none;"
+            title="Предложить вопрос, босса, мем или фичу на GitHub"
+          >
+            💡 Идеи (GitHub)
+          </a>
+          <button
+            id="btn-reset"
+            type="button"
+            class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 cursor-pointer"
+          >
+            С 1 этажа
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3.5 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Этаж</div>
+          <div id="stat-floor" class="text-lg font-semibold tabular-nums text-[var(--foreground)]">1 / 20</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--primary)] rounded-xl px-3.5 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Зарплата (на руки)</div>
+          <div id="stat-salary" class="text-lg font-semibold tabular-nums text-[var(--primary)]">80 000 ₽</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3.5 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Счёт</div>
+          <div id="stat-score" class="text-lg font-semibold tabular-nums text-[var(--foreground)]">0</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3.5 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Плюсы / Минусы</div>
+          <div id="stat-pm" class="text-lg font-semibold tabular-nums text-[var(--foreground)]">+0 / −0</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3.5 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Комбо</div>
+          <div id="stat-combo" class="text-lg font-semibold tabular-nums text-[var(--warning)]">0 (x1)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Game View -->
+    <main id="game-view" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left/Main: Tower Abyss Scene + Nervous Timer + Code + 4 Elevators -->
+      <section class="lg:col-span-8 space-y-4 min-w-0">
+
+        <!-- Interactive Canvas Scene -->
+        <div id="scene-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span id="scene-boss-tag" class="px-2 py-0.5 rounded-md font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] truncate">
+                Этаж 1 · Тимлид-наставник
+              </span>
+              <span id="scene-decor-tag" class="px-2 py-0.5 rounded-md font-medium border border-[var(--warning)] text-[var(--warning)] truncate">
+                Подвал с Дошираком
+              </span>
+              <span id="scene-diff-tag" class="px-2 py-0.5 rounded-md font-semibold border border-[var(--border)] text-[var(--foreground)] shrink-0">
+                ЛЁГКИЙ ⚠
+              </span>
+              <span id="scene-topic-tag" class="px-2 py-0.5 rounded-md font-mono border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
+                КЛС
+              </span>
+            </div>
+
+            <!-- Camera look controls -->
+            <div class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 gap-0.5 shrink-0" role="group" aria-label="Обзор башни">
+              <button id="cam-up" type="button" class="px-2 py-1 rounded text-xs font-medium cursor-pointer transition-colors" title="Посмотреть вверх к вершине">▲ Вверх</button>
+              <button id="cam-mid" type="button" class="px-2 py-1 rounded text-xs font-medium cursor-pointer transition-colors" title="Вернуться на этаж">● Этаж</button>
+              <button id="cam-down" type="button" class="px-2 py-1 rounded text-xs font-medium cursor-pointer transition-colors" title="Заглянуть в бездну вниз">▼ Вниз</button>
+            </div>
+          </div>
+
+          <!-- Nervous Timer Bar -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span id="timer-status-text" class="text-[var(--muted-foreground)]">Пол твёрдый — выбирай лифт</span>
+              <span id="timer-readout" class="font-mono font-bold text-sm tabular-nums text-[var(--success)]">1:00</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--card-border)] overflow-hidden">
+              <div id="timer-bar" class="h-full bg-[var(--success)] transition-all duration-100" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <canvas id="tower-canvas" class="block w-full cursor-pointer" aria-label="Сцена этажа Башни 1С с видом вверх, бездной вниз, боссом, мемами, стикером на стене, листающимся кодом на полу и четырьмя лифтами"></canvas>
+          </div>
+        </div>
+
+        <!-- Boss Prompt, Static Code Copy, Lifelines & 4 Elevators -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span id="boss-name-label" class="font-semibold text-[var(--primary)]">Тимлид-наставник</span>
+                <span class="text-[var(--muted-foreground)]">·</span>
+                <span id="boss-role-label" class="text-[var(--muted-foreground)]">Страж 1 этажа</span>
+              </div>
+              <h2 id="q-text" class="text-base sm:text-lg font-medium leading-snug text-[var(--foreground)]"></h2>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="q-diff-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)]">
+                Лёгкий · 1:00
+              </span>
+            </div>
+          </div>
+
+          <!-- Static full code panel -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+            <div class="px-3.5 py-1.5 border-b border-[var(--card-border)] flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+              <span>Код на полу этажа (полная копия)</span>
+              <span id="code-lang-label">BSL / 1С</span>
+            </div>
+            <pre class="p-3.5 sm:p-4 overflow-x-auto text-xs sm:text-sm leading-relaxed text-[var(--code-foreground)] m-0"><code id="q-code"></code></pre>
+          </div>
+
+          <!-- Wall hint toast (when clicked or spotted) -->
+          <div id="wall-hint-toast" class="hidden rounded-xl border border-[var(--warning)] bg-[var(--background)] px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+            <span id="wall-hint-toast-text" class="text-[var(--foreground)]"></span>
+            <span class="text-[var(--warning)] font-mono shrink-0">со стены</span>
+          </div>
+
+          <!-- Lifelines row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-5050"
+                type="button"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)] hover:opacity-85 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                50/50 (2)
+              </button>
+              <button
+                id="btn-friend"
+                type="button"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] hover:opacity-85 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                Помощь друга (2)
+              </button>
+              <button
+                id="btn-stairs"
+                type="button"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                title="Пропустить вопрос по пожарной лестнице: откат на −1 этаж (без риска спалиться на 1 этаж и без минуса очков)"
+              >
+                🪜 По лестнице (2)
+              </button>
+            </div>
+            <span id="penalty-preview" class="text-xs text-[var(--muted-foreground)]">
+              При ошибке: <strong class="text-[var(--error)]">спалился → на 1 этаж</strong>
+            </span>
+          </div>
+
+          <!-- Friend hint panel -->
+          <div id="friend-hint-box" class="hidden rounded-xl border border-[var(--primary)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="text-xs font-semibold text-[var(--primary)]">💬 Друг-сеньор (Вадим, 1С Архитектор)</div>
+            <p id="friend-hint-text" class="text-sm leading-relaxed text-[var(--foreground)]"></p>
+          </div>
+
+          <!-- 4 Elevator Option Cards -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+              <span>Выберите лифт (1–4 или клик по карточке / двери на сцене):</span>
+              <span id="selected-elev-hint" class="font-mono text-[var(--foreground)]">Фокус: Лифт 1</span>
+            </div>
+            <div id="elevator-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Boss Verdict / Explanation -->
+          <div id="verdict-box" class="hidden rounded-xl border p-4 space-y-2 bg-[var(--background)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="verdict-title" class="text-sm font-semibold"></div>
+              <span id="verdict-delta" class="text-xs font-mono font-semibold tabular-nums"></span>
+            </div>
+            <p id="verdict-quote" class="text-xs italic text-[var(--muted-foreground)]"></p>
+            <p id="verdict-explanation" class="text-sm leading-relaxed text-[var(--foreground)] pt-1 border-t border-[var(--card-border)]"></p>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2.5">
+            <button
+              id="btn-finish-early"
+              type="button"
+              class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+            >
+              Забрать текущий оффер
+            </button>
+            <div class="flex items-center gap-2 ml-auto">
+              <button
+                id="btn-enter-focused"
+                type="button"
+                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--primary)] text-[var(--primary)] bg-[var(--background)] hover:opacity-85 cursor-pointer"
+              >
+                Войти в лифт 1
+              </button>
+              <button
+                id="btn-next"
+                type="button"
+                disabled
+                class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                Далее
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right: 20-Floor Career Tower Stack -->
+      <aside class="lg:col-span-4 space-y-3 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Карьерная башня</h2>
+              <p id="tower-peak-label" class="text-xs text-[var(--muted-foreground)] tabular-nums">Пик: Этаж 1 (80 000 ₽)</p>
+            </div>
+            <span id="tower-busted-pill" class="px-2 py-0.5 rounded-md text-xs font-mono border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] tabular-nums shrink-0">
+              Спалился: 0
+            </span>
+          </div>
+
+          <div id="tower-stack" class="space-y-1.5"></div>
+        </div>
+
+        <!-- 1C Certificates Shelf -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Сертификаты 1С</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Выдаются на каждом рубеже</p>
+            </div>
+            <span id="certs-count-pill" class="px-2 py-0.5 rounded-md text-xs font-mono border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)] tabular-nums shrink-0">
+              0 / 5
+            </span>
+          </div>
+          <div id="certs-shelf" class="space-y-1.5"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Results View -->
+    <section id="results-view" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p id="res-kicker" class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Подъём завершён</p>
+            <h2 id="res-grade-title" class="text-2xl font-semibold text-[var(--foreground)]">Оффер: 550 000 ₽</h2>
+            <p id="res-summary" class="text-sm text-[var(--muted-foreground)]"></p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[var(--background)] border border-[var(--border)] rounded-xl px-4 py-3 shrink-0 text-center">
+            <div>
+              <div id="res-salary" class="text-lg font-semibold tabular-nums text-[var(--primary)]">80к ₽</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Оффер</div>
+            </div>
+            <div>
+              <div id="res-peak" class="text-lg font-semibold tabular-nums text-[var(--foreground)]">Эт. 1</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Пик</div>
+            </div>
+            <div>
+              <div id="res-busted" class="text-lg font-semibold tabular-nums text-[var(--error)]">0</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Спалился</div>
+            </div>
+            <div>
+              <div id="res-percent" class="text-lg font-semibold tabular-nums text-[var(--success)]">0%</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Точность</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--card-border)] space-y-3">
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">Точность по сложности</h3>
+          <div id="diff-breakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--card-border)] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Полученные сертификаты 1С</h3>
+            <span id="res-certs-count" class="text-xs font-mono text-[var(--warning)]">0 / 5</span>
+          </div>
+          <div id="res-certs-shelf" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2.5">
+          <button
+            id="btn-share"
+            type="button"
+            class="px-4 py-2 rounded-lg text-sm font-semibold border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] hover:opacity-85 cursor-pointer"
+          >
+            📋 Скопировать результат для Telegram
+          </button>
+          <button
+            id="btn-restart"
+            type="button"
+            class="px-4 py-2 rounded-lg text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer"
+          >
+            Начать с 1 этажа
+          </button>
+          <a
+            href="https://github.com/antoshik86/1c-tower-quiz/issues/new/choose"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] inline-flex items-center"
+            style="text-decoration: none;"
+          >
+            💡 Предложить идею / вопрос
+          </a>
+          <span id="share-status" class="hidden text-xs font-medium text-[var(--success)]">Скопировано! Вставь в чат Telegram</span>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">История подъёмов и падений</h3>
+          <span id="review-count" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+        <div id="review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 1C Certificate Modal -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0, 0, 0, 0.65);" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="w-full max-w-lg rounded-2xl border-2 border-[var(--warning)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-[var(--card-border)] pb-3">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border border-[var(--error)] bg-[var(--warning)] text-[var(--primary-foreground)]">
+            СЕРТИФИКАТ 1С:ПРЕДПРИЯТИЕ 8
+          </div>
+          <p id="cert-modal-kicker" class="text-xs font-semibold text-[var(--warning)]">Новый рубеж покорен!</p>
+        </div>
+        <span id="cert-modal-serial" class="px-2 py-0.5 rounded text-xs font-mono border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] shrink-0">
+          ПРФ-83-001
+        </span>
+      </div>
+
+      <div class="rounded-xl border border-[var(--warning)] bg-[var(--background)] p-4 text-center space-y-2.5">
+        <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Настоящим удостоверяется, что</p>
+        <input
+          id="cert-owner-input"
+          type="text"
+          maxlength="40"
+          value="Разработчик 1С"
+          class="w-full text-center text-base font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"
+          aria-label="Имя владельца сертификата"
+        />
+        <p class="text-xs text-[var(--muted-foreground)]">успешно подтвердил(а) квалификацию</p>
+        <h3 id="cert-modal-title" class="text-xl font-bold text-[var(--warning)]">1С:Профессионал по Платформе</h3>
+        <p id="cert-modal-desc" class="text-xs leading-relaxed text-[var(--foreground)]"></p>
+
+        <div class="pt-3 flex items-center justify-between gap-3 text-xs text-[var(--muted-foreground)] border-t border-[var(--card-border)]">
+          <div class="text-left space-y-0.5">
+            <div id="cert-modal-floor" class="font-mono text-[var(--foreground)]">Рубеж: Этаж 5</div>
+            <div id="cert-modal-date" class="font-mono"></div>
+          </div>
+          <div class="w-16 h-16 rounded-full border-2 border-[var(--error)] flex flex-col items-center justify-center text-xs font-bold text-[var(--error)] shrink-0" style="transform: rotate(-10deg);">
+            <span>1С</span>
+            <span class="font-mono">ОК!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <button
+          id="btn-cert-download"
+          type="button"
+          class="px-4 py-2 rounded-lg text-sm font-semibold border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)] hover:opacity-85 cursor-pointer"
+        >
+          💾 Скачать PNG
+        </button>
+        <button
+          id="btn-cert-close"
+          type="button"
+          class="px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer ml-auto"
+        >
+          Забрать и продолжить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const GRADE_BOOST_COST = 300;
+      const GRADE_BOOST_SALARY = 25000;
+      const INITIAL_FIFTY = 2;
+      const INITIAL_FRIEND = 2;
+      const INITIAL_STAIRS = 2;
+      const CHECKPOINTS = [1, 5, 9, 13, 17];
+
+      const CERTIFICATES = [
+        { id: "prof", unlockFloor: 5, serial: "ПРФ-83-001", title: "1С:Профессионал по Платформе", shortTitle: "1С:Профессионал", badge: "УР. 5", desc: "Не спалился на &НаСервереБезКонтекста и пережил знакомство с микроволновкой офиса." },
+        { id: "spec", unlockFloor: 9, serial: "СПЦ-83-002", title: "1С:Специалист по Платформе 8.3", shortTitle: "1С:Специалист", badge: "УР. 9", desc: "Укротил виртуальные таблицы, индексы и ОбменДанными.Загрузка без единого синего экрана." },
+        { id: "cons", unlockFloor: 13, serial: "СКН-85-003", title: "1С:Специалист-Консультант Highload", shortTitle: "1С:Спец-Консульт", badge: "УР. 13", desc: "Уничтожил временные таблицы вовремя, поборол ВЫРАЗИТЬ и не дал tempdb лопнуть." },
+        { id: "expert", unlockFloor: 17, serial: "ЭКП-85-004", title: "1С:Эксперт по технологическим вопросам", shortTitle: "1С:Эксперт", badge: "УР. 17", desc: "Прошёл сквозь капканы транзакций, RLS и &Вместо — допуск к золотым лифтам открыт!" },
+        { id: "guru", unlockFloor: 21, serial: "АРХ-85-777", title: "1С:Гуру Архитектуры и Кластера", shortTitle: "1С:Гуру CTO", badge: "ЭТ. 20 ★", desc: "Покорил Башню 1С: разорвал все TDEADLOCK, настроил ТЖ и забрал пентхаус CTO!" }
+      ];
+
+      function getDropTargetFloor(fromFloor) {
+        let target = 1;
+        for (let i = 0; i < CHECKPOINTS.length; i++) {
+          if (CHECKPOINTS[i] < fromFloor) {
+            target = CHECKPOINTS[i];
+          }
+        }
+        return target;
+      }
+
+      const GRADES = [
+        { name: "Junior → Middle", varName: "--chart-1", style: "tie" },
+        { name: "Middle 1С", varName: "--chart-2", style: "glasses" },
+        { name: "Senior 1С", varName: "--chart-3", style: "visor" },
+        { name: "Tech Lead 1С", varName: "--chart-4", style: "helmet" },
+        { name: "1С Architect", varName: "--chart-5", style: "crown" }
+      ];
+      const GRADE_MAP = {};
+      GRADES.forEach(function (g) { GRADE_MAP[g.name] = g; });
+
+      const DIFF_META = {
+        easy: { label: "Лёгкий", tag: "ЛЁГКИЙ ⚠", varName: "--success", time: 60, points: 100, penaltyScore: -100, dropText: "спалился → на 1 этаж" },
+        medium: { label: "Средний", tag: "СРЕДНИЙ", varName: "--warning", time: 75, points: 150, penaltyScore: -50, dropText: "падение на −2 этажа" },
+        senior: { label: "Сеньорский", tag: "СЕНЬОРСКИЙ ★", varName: "--error", time: 90, points: 250, penaltyScore: -50, dropText: "падение на −1 этаж" }
+      };
+
+      const MILESTONES = {
+        1: "Старт: Junior → Middle",
+        5: "Рубеж: Middle 1С",
+        9: "Рубеж: Senior 1С",
+        13: "Рубеж: Tech Lead 1С",
+        17: "Рубеж: 1С Architect",
+        20: "Вершина башни"
+      };
+
+      const FLOOR_META = [
+        { floor: 1, grade: "Junior → Middle", salary: 80000, decor: "Подвал с Дошираком", boss: { name: "Тимлид-наставник", role: "Страж 1 этажа", taunt: "Добро пожаловать. Не спались на базе!", winQuote: "Отличный старт! Лифт везёт вверх.", loseQuote: "Нужно подтянуть фундамент.", bustedQuote: "Ты уже на первом этаже — учи базу с нуля!" } },
+        { floor: 2, grade: "Junior → Middle", salary: 100000, decor: "Коморка с кулером", boss: { name: "Инспектор Тонкого Клиента", role: "Страж 2 этажа", taunt: "Посмотрим, как ты знаешь границу клиент-сервер.", winQuote: "Чисто! Едем к следующему боссу.", loseQuote: "Лифт ушёл вниз — не расслабляйся.", bustedQuote: "На таком простом вопросе спалился? Вниз на первый!" } },
+        { floor: 3, grade: "Junior → Middle", salary: 120000, decor: "Серый опенспейс", boss: { name: "Счетовод Транзакций", role: "Страж 3 этажа", taunt: "Любая ошибка стоит пары этажей!", winQuote: "Баланс сошёлся, +зарплата!", loseQuote: "Транзакция откатила твой прогресс.", bustedQuote: "Ой-ой, джуниорский провал! Летишь на 1 этаж!" } },
+        { floor: 4, grade: "Junior → Middle", salary: 140000, decor: "Угол с микроволновкой", boss: { name: "Смотритель Проведения", role: "Страж 4 этажа", taunt: "Один шаг до Middle — не споткнись.", winQuote: "Грамотно! Выходишь на уровень Middle.", loseQuote: "Не угадал — откатываемся.", bustedQuote: "Спалился перед самым повышением! В начало башни!" } },
+        { floor: 5, grade: "Middle 1С", salary: 160000, decor: "Офис с кофемашиной", boss: { name: "Охранник ОбменДанными", role: "Страж 5 этажа", taunt: "Уже 160к — проверки стали жёстче.", winQuote: "Точно по стандарту! Вверх!", loseQuote: "Откат по этажам. Подумай внимательнее.", bustedQuote: "На 160к не знать базу?! Спалился — на 1 этаж!" } },
+        { floor: 6, grade: "Middle 1С", salary: 180000, decor: "Кабинет с фикусом", boss: { name: "Страж Виртуальных Таблиц", role: "Страж 6 этажа", taunt: "Не тащи всю базу ради одного фильтра.", winQuote: "План запроса лёгкий — поднимайся!", loseQuote: "Скан таблицы сбросил тебя вниз.", bustedQuote: "Базовый провал на 180к! Прямой рейс на 1 этаж!" } },
+        { floor: 7, grade: "Middle 1С", salary: 200000, decor: "Светлый лофт", boss: { name: "Хранитель Индексов", role: "Страж 7 этажа", taunt: "Двести тысяч ждут — докажи, что знаешь платформу.", winQuote: "Мгновенный Index Seek вверх!", loseQuote: "Ожидания по времени — вниз!", bustedQuote: "Спалился на лёгком прямо у отметки 200к! На 1 этаж!" } },
+        { floor: 8, grade: "Middle 1С", salary: 220000, decor: "Офис класса B+", boss: { name: "Оперативный Диспетчер", role: "Страж 8 этажа", taunt: "Следующий этаж — уже Senior.", winQuote: "Открываю лифт в лигу Senior!", loseQuote: "Провал! Возвращайся и добей.", bustedQuote: "С таким ответом рано к сеньорам! Сброс на 1 этаж!" } },
+        { floor: 9, grade: "Senior 1С", salary: 240000, decor: "Панорамный бизнес-центр", boss: { name: "Аудитор Безопасности", role: "Страж 9 этажа", taunt: "240к на кону. Здесь нет пощады за ошибки.", winQuote: "Ревью пройдено без замечаний!", loseQuote: "Уязвимость! Лифт срывается вниз.", bustedQuote: "Сеньор спалился на лёгком вопросе! Летишь на 1 этаж!" } },
+        { floor: 10, grade: "Senior 1С", salary: 260000, decor: "Этаж сеньоров", boss: { name: "Повелитель Кэша Сеанса", role: "Страж 10 этажа", taunt: "Экватор башни. Держи фокус!", winQuote: "Половина башни позади — мощно!", loseQuote: "Кэш протух, спускайся ниже.", bustedQuote: "Поймали на азах на экваторе! Падение до 1 этажа!" } },
+        { floor: 11, grade: "Senior 1С", salary: 280000, decor: "Лаунж-зона", boss: { name: "Разыменователь Составных Типов", role: "Страж 11 этажа", taunt: "280к! Лишний LEFT JOIN сбросит вниз.", winQuote: "Красиво обрезал план! Вверх!", loseQuote: "Неверный лифт — минус этажи.", bustedQuote: "280к и ошибка на лёгком?! Вниз, на 1 этаж!" } },
+        { floor: 12, grade: "Senior 1С", salary: 300000, decor: "Стеклянный хай-тек", boss: { name: "Пожиратель tempdb", role: "Страж 12 этажа", taunt: "Триста тысяч! Следи за ресурсами.", winQuote: "Память чиста — добро пожаловать в Tech Lead!", loseQuote: "Переполнил tempdb — падаем.", bustedQuote: "Триста тысяч улетели в трубу! Спалился — на 1 этаж!" } },
+        { floor: 13, grade: "Tech Lead 1С", salary: 320000, decor: "Мраморный холл", boss: { name: "Капкан Транзакции", role: "Страж 13 этажа", taunt: "Чёртова дюжина этажей. Не попадись.", winQuote: "Не поймал тебя в капкан! Вверх!", loseQuote: "Щёлк! Капкан сбросил тебя вниз.", bustedQuote: "Спалился на тринадцатом этаже! Прямо на 1 этаж!" } },
+        { floor: 14, grade: "Tech Lead 1С", salary: 350000, decor: "Красная ковровая дорожка", boss: { name: "Призрак &Вместо", role: "Страж 14 этажа", taunt: "350к! Не сломай типовую при обновлении.", winQuote: "Обновление прошло гладко! Едем выше.", loseQuote: "Типовая обиделась — откат вниз.", bustedQuote: "Лид не прошёл лёгкий чек! Обнуление до 1 этажа!" } },
+        { floor: 15, grade: "Tech Lead 1С", salary: 380000, decor: "Хрустальная люстра", boss: { name: "Мастер СКД", role: "Страж 15 этажа", taunt: "380к! Покажи, как считаешь итоги.", winQuote: "Агрегаты точны до копейки!", loseQuote: "Цифры не сошлись — вниз!", bustedQuote: "Упс, лёгкий вопрос поймал тебя на 380к! На 1 этаж!" } },
+        { floor: 16, grade: "Tech Lead 1С", salary: 400000, decor: "Президентский зал", boss: { name: "Страж RLS", role: "Страж 16 этажа", taunt: "400к и вход к Архитекторам.", winQuote: "Безупречный доступ! Вперёд, в элиту!", loseQuote: "Отказ прав — спуск по шахте.", bustedQuote: "Провал на простом у порога Архитектора! На 1 этаж!" } },
+        { floor: 17, grade: "1С Architect", salary: 430000, decor: "Золотой холл", boss: { name: "Демон TDEADLOCK", role: "Страж 17 этажа", taunt: "430к! Не попади во взаимную блокировку.", winQuote: "Разорвал цикл ожидания! Мощь!", loseQuote: "Дедлок выбрал тебя жертвой!", bustedQuote: "Архитектор спалился на лёгком! Сброс на 1 этаж!" } },
+        { floor: 18, grade: "1С Architect", salary: 460000, decor: "Сейф-пентхаус", boss: { name: "Сплиттер Итогов", role: "Страж 18 этажа", taunt: "460к! Справишься с сотней параллельных касс?", winQuote: "Итоги летят без очередей!", loseQuote: "Таймаут блокировки — откат вниз.", bustedQuote: "На 460к провалил лёгкий вопрос! В самый низ!" } },
+        { floor: 19, grade: "1С Architect", salary: 500000, decor: "Облачный дворец", boss: { name: "Брокер 1С:Шины", role: "Страж 19 этажа", taunt: "Полмиллиона! Не задвой сообщения очереди.", winQuote: "Чистая идемпотентность! Впереди финал!", loseQuote: "Повторная доставка унесла этажи.", bustedQuote: "Полмиллиона сгорели на простом вопросе! На 1 этаж!" } },
+        { floor: 20, grade: "1С Architect", salary: 550000, decor: "Золотой пентхаус CTO", boss: { name: "Главный Архитектор Кластера", role: "Финальный босс · 20 этаж", taunt: "550к на крыше башни! Последний лифт.", winQuote: "Башня покорена! Оффер твой!", loseQuote: "Ещё один шаг до крыши — возвращайся.", bustedQuote: "Спалился на самой крыше башни! Полное падение на 1 этаж!" } }
+      ];
+
+      // 24 вопроса (8 easy, 8 medium, 8 senior) + wallHint для стикеров на стенах
+      const QUESTIONS_BANK = [
+        // EASY (8)
+        {
+          id: 1, difficulty: "easy", short: "КЛС", lang: "BSL · Управляемая форма",
+          wallHint: "БезКонтекста ≠ Объект",
+          text: "Разработчик вызвал процедуру с клиента. Что произойдёт при выполнении?",
+          code: "&НаСервереБезКонтекста\nПроцедура ПоказатьКоличествоСтрок()\n    Кол = Объект.Номенклатура.Количество();\n    Сообщить(Кол);\nКонецПроцедуры",
+          options: [
+            "Вернёт количество строк, просто не обновит форму",
+            "Ошибка: в &НаСервереБезКонтекста контекст формы не сериализуется и обращение к Объект/Элементы недоступно",
+            "Автоматически выполнится в фоновом задании",
+            "Очистит табличную часть на клиенте"
+          ],
+          correct: 1,
+          friendHint: "Ставлю на {LIFT}: директива «БезКонтекста» не гоняет форму на сервер, так что к Объект там просто не достучаться.",
+          explanation: "При вызове &НаСервереБезКонтекста клиент не отправляет контекст формы, снижая трафик. Поэтому доступ к Объект, Элементы и реквизитам формы закрыт — передавайте нужные значения параметрами либо используйте &НаСервере."
+        },
+        {
+          id: 2, difficulty: "easy", short: "КЛС", lang: "BSL · Тонкий клиент",
+          wallHint: "ТЗ — только сервер",
+          text: "Что случится при попытке вернуть ТаблицаЗначений из серверной функции на тонкий клиент?",
+          code: "&НаКлиенте\nПроцедура Обновить(Команда)\n    ТЗ = ПолучитьОстатки();\nКонецПроцедуры\n&НаСервереБезКонтекста\nФункция ПолучитьОстатки()\n    Возврат Запрос.Выполнить().Выгрузить();\nКонецФункции",
+          options: [
+            "ТаблицаЗначений вернётся, если в ней меньше 1 000 строк",
+            "Платформа молча преобразует её в ДеревоЗначений",
+            "Ошибка передачи данных: ТаблицаЗначений — серверный тип и не сериализуется на тонкий клиент",
+            "Вернётся пустая Структура"
+          ],
+          correct: 2,
+          friendHint: "Однозначно {LIFT}! ТаблицаЗначений живёт только на сервере (и в толстом клиенте), на тонкий её напрямую не вернуть.",
+          explanation: "ТаблицаЗначений недоступна на тонком клиенте. Передавайте табличные данные через ДанныеФормыКоллекция (ЗначениеВРеквизитФормы), Массив структур или JSON/ХранилищеЗначения."
+        },
+        {
+          id: 3, difficulty: "easy", short: "БЛК", lang: "BSL · Вложенные транзакции",
+          wallHint: "Нет SAVEPOINT в BSL",
+          text: "Что сохранится в базе данных после выполнения этого фрагмента?",
+          code: "НачатьТранзакцию();\nЗаписатьСправочникА();\nНачатьТранзакцию();\n    ЗаписатьСправочникБ();\n    ОтменитьТранзакцию();\nЗафиксироватьТранзакцию();",
+          options: [
+            "Справочник А сохранится, Б откатится",
+            "Сохранятся оба справочника",
+            "Откатится вся внешняя транзакция (не сохранится ни А, ни Б), так как автономных транзакций и SAVEPOINT в BSL нет",
+            "Ошибка случится ещё на первом ЗаписатьСправочникА()"
+          ],
+          correct: 2,
+          friendHint: "Тут классика — {LIFT}. В 1С вложенные транзакции идут по счётчику: любой ОтменитьТранзакцию() валит всю внешнюю.",
+          explanation: "Платформа 1С ведёт счётчик вложенности транзакций. Физическая фиксация происходит только на внешнем уровне (при счётчике = 0), а ОтменитьТранзакцию() на любом уровне помечает к откату всю транзакцию."
+        },
+        {
+          id: 4, difficulty: "easy", short: "ПРВ", lang: "BSL · Проведение документа",
+          wallHint: "Проверка ДО транзакции",
+          text: "В каком порядке вызываются обработчики при штатном проведении документа из формы?",
+          code: "// Пользователь нажимает кнопку «Провести»\n// События: ОбработкаПроверкиЗаполнения,\n//          ПередЗаписью, ПриЗаписи, ОбработкаПроведения",
+          options: [
+            "ПередЗаписью → ОбработкаПроведения → ОбработкаПроверкиЗаполнения → ПриЗаписи",
+            "ОбработкаПроверкиЗаполнения (вне транзакции) → транзакция: ПередЗаписью → ПриЗаписи → ОбработкаПроведения",
+            "ОбработкаПроведения → ПередЗаписью → ПриЗаписи → ОбработкаПроверкиЗаполнения",
+            "ПередЗаписью → ОбработкаПроверкиЗаполнения → ПриЗаписи → ОбработкаПроведения"
+          ],
+          correct: 1,
+          friendHint: "Точно {LIFT}: сначала платформа проверяет заполнение до транзакции, чтобы зря не лочить таблицы, а потом ПередЗаписью → ПриЗаписи → ОбработкаПроведения.",
+          explanation: "Проверка заполнения выполняется до открытия транзакции записи. Далее внутри транзакции: ПередЗаписью → запись объекта → ПриЗаписи → ОбработкаПроведения → запись наборов движений."
+        },
+        {
+          id: 5, difficulty: "easy", short: "ЗПР", lang: "Запрос 1С · Виртуальные таблицы",
+          wallHint: "Фильтр внутрь ВТ",
+          text: "Почему отбор по складу выгоднее писать в параметре виртуальной таблицы Остатки, а не в секции ГДЕ?",
+          code: "ВЫБРАТЬ Ост.Номенклатура, Ост.КоличествоОстаток\nИЗ РегистрНакопления.ТоварыНаСкладах.Остатки() КАК Ост\nГДЕ Ост.Склад = &Склад",
+          options: [
+            "ВТ Остатки без параметров всегда возвращает дубли",
+            "Параметр ВТ отсекает данные внутри расчёта до агрегации таблиц итогов и движений; ГДЕ может считать остатки по всей базе",
+            "Отбор в ГДЕ вообще запрещён для регистров накопления",
+            "С параметром ВТ запрос кэшируется на тонком клиенте"
+          ],
+          correct: 1,
+          friendHint: "Бери {LIFT}: условия из параметров ВТ улетают прямо внутрь подзапроса к итогам и движениям до группировки.",
+          explanation: "Параметры виртуальной таблицы подставляются непосредственно в WHERE подзапросов к таблицам итогов и движений, поэтому лишние склады отбрасываются ещё до суммирования."
+        },
+        {
+          id: 6, difficulty: "easy", short: "ПРВ", lang: "BSL · Режимы проведения",
+          wallHint: "Завтра ≠ Оперативно",
+          text: "Что произойдёт при оперативном проведении документа с завтрашней датой?",
+          code: "Док.Дата = ТекущаяДатаСеанса() + 86400; // завтра\nДок.Записать(\n    РежимЗаписиДокумента.Проведение,\n    РежимПроведенияДокумента.Оперативный\n);",
+          options: [
+            "Документ проведётся и сам пересчитает будущие остатки",
+            "Оперативный режим контролирует остатки на текущий момент и запрещает проведение будущей датой",
+            "Дата документа молча изменится на текущую",
+            "Движения запишутся только в регистры сведений"
+          ],
+          correct: 1,
+          friendHint: "Выбирай {LIFT} — оперативное проведение работает строго на текущий момент и будущей датой не пустит.",
+          explanation: "Оперативное проведение проверяет актуальные остатки на текущий момент и не позволяет проводить документы будущим временем. Для исторического среза используют Неоперативный режим."
+        },
+        {
+          id: 7, difficulty: "easy", short: "ЗПР", lang: "Запрос 1С · Объединения",
+          wallHint: "Склеивай через ВСЕ",
+          text: "Чем отличается ОБЪЕДИНИТЬ от ОБЪЕДИНИТЬ ВСЕ по производительности и результату?",
+          code: "ВЫБРАТЬ Товар ИЗ ТаблицаА\nОБЪЕДИНИТЬ\nВЫБРАТЬ Товар ИЗ ТаблицаБ",
+          options: [
+            "ОБЪЕДИНИТЬ быстрее, так как сразу отбрасывает пустые строки",
+            "ОБЪЕДИНИТЬ выполняет дорогое удаление дублей (DISTINCT/сортировку) по всем полям; ОБЪЕДИНИТЬ ВСЕ просто склеивает наборы быстрее",
+            "ОБЪЕДИНИТЬ ВСЕ запрещено использовать во временных таблицах",
+            "Разницы между ними в SQL нет"
+          ],
+          correct: 1,
+          friendHint: "Я уверен в {LIFT}: простой ОБЪЕДИНИТЬ гоняет сортировку/хеширование для схлопывания дублей, поэтому без нужды всегда ставят ВСЕ.",
+          explanation: "По стандартам 1С всегда используйте ОБЪЕДИНИТЬ ВСЕ, если наборы заведомо не пересекаются или дубли допустимы — это избавляет СУБД от лишней сортировки/DISTINCT."
+        },
+        {
+          id: 8, difficulty: "easy", short: "ПРВ", lang: "BSL · Передача параметров",
+          wallHint: "Структура мутирует",
+          text: "Что изменится в вызывающем коде, если процедура примет Знач Параметр?",
+          code: "Процедура Изменить(Знач Сч, Стр)\n    Сч = 99;\n    Стр.Имя = \"Новое\";\nКонецПроцедуры\n// Вызов: А = 1; С = Новый Структура(\"Имя\", \"Старое\"); Изменить(А, С);",
+          options: [
+            "А станет 99, С.Имя останется «Старое»",
+            "А останется 1 (передача по значению), а С.Имя станет «Новое» (Структура — ссылочный тип, меняется по ссылке)",
+            "Обе переменные останутся без изменений",
+            "Обе переменные вызовут ошибку компиляции"
+          ],
+          correct: 1,
+          friendHint: "Это {LIFT}: Знач защищает только саму переменную-примитив А от перезаписи, а содержимое объекта/структуры С всё равно мутирует.",
+          explanation: "Ключевое слово Знач передаёт копию ссылки/значения: переприсвоение А внутри процедуры наружу не выходит, но изменение свойств ссылочной коллекции (Структура, Массив) видно снаружи."
+        },
+
+        // MEDIUM (8)
+        {
+          id: 9, difficulty: "medium", short: "ПРВ", lang: "BSL · ОбменДанными.Загрузка",
+          wallHint: "ПередЗаписью жива!",
+          text: "Объект записывают из обмена с ОбменДанными.Загрузка = Истина. Что сделает этот обработчик?",
+          code: "Процедура ПередЗаписью(Отказ)\n    Если Не ЗначениеЗаполнено(ИНН) Тогда\n        Отказ = Истина;\n    КонецЕсли;\nКонецПроцедуры\n// Вызов: Об.ОбменДанными.Загрузка = Истина; Об.Записать();",
+          options: [
+            "ПередЗаписью вообще не вызовется при Загрузка = Истина",
+            "Отказ проигнорируется и объект запишется",
+            "ПередЗаписью всё равно вызовется и установит Отказ = Истина, так как в начале нет проверки ОбменДанными.Загрузка",
+            "Обработчик выполнится только на клиенте"
+          ],
+          correct: 2,
+          friendHint: "Почти точно {LIFT}: многие путают, но Загрузка = Истина НЕ отключает ПередЗаписью и ПриЗаписи — проверку надо писать руками.",
+          explanation: "Флаг ОбменДанными.Загрузка = Истина пропускает ОбработкаПроверкиЗаполнения, ОбработкаПроведения и автоконтроль ссылочной целостности, но ПередЗаписью и ПриЗаписи продолжают вызываться."
+        },
+        {
+          id: 10, difficulty: "medium", short: "ЗПР", lang: "Запрос 1С · Индексы (SARGable)",
+          wallHint: "Поле голым: >= и <",
+          text: "По полю Дата создан индекс. Почему этот запрос сканирует таблицу вместо быстрого Index Seek?",
+          code: "ВЫБРАТЬ Док.Ссылка\nИЗ Документ.РеализацияТоваровУслуг КАК Док\nГДЕ НАЧАЛОПЕРИОДА(Док.Дата, ДЕНЬ) = &День",
+          options: [
+            "Функция НАЧАЛОПЕРИОДА не работает с параметрами",
+            "Функция на индексированном поле (не-SARGable) вынуждает СУБД вычислять её для каждой строки; нужен диапазон >= и <",
+            "Индекс по Дата работает только с УПОРЯДОЧИТЬ ПО",
+            "Нужно заменить = на В"
+          ],
+          correct: 1,
+          friendHint: "Смело жми {LIFT}: как только обернул поле индекса в функцию (НАЧАЛОПЕРИОДА, ПОДСТРОКА и т. д.), Index Seek умирает.",
+          explanation: "Оставьте индексируемое поле «голым», а границы вычислите в параметрах: `Док.Дата >= &НачалоДня И Док.Дата < &НачалоСледующегоДня`."
+        },
+        {
+          id: 11, difficulty: "medium", short: "КЛС", lang: "BSL · Безопасность модулей",
+          wallHint: "ВызовСервера = API",
+          text: "Почему опасно оставлять такую экспортную процедуру в общем модуле с флагом «ВызовСервера» = Истина?",
+          code: "// Общий модуль ЗаказыСервер (Сервер, ВызовСервера = Истина)\nПроцедура УдалитьВсеЧерновики(Организация) Экспорт\n    // без проверки прав и параметров\nКонецПроцедуры",
+          options: [
+            "Модуль «ВызовСервера» нельзя вызывать из регламентов",
+            "В таком модуле запрещено удаление объектов",
+            "Любой экспортный метод модуля «ВызовСервера» можно напрямую вызвать с клиента с произвольными параметрами — это расширяет поверхность атаки",
+            "Платформа пишет его код в открытый кэш браузера"
+          ],
+          correct: 2,
+          friendHint: "Я за {LIFT}: ВызовСервера — это по сути публичный API для клиента, служебную логику туда класть нельзя.",
+          explanation: "Держите бизнес-логику в модулях с флагом только «Сервер», а «ВызовСервера» делайте минимальными шлюзами со строгой проверкой прав и входных параметров."
+        },
+        {
+          id: 12, difficulty: "medium", short: "КЛС", lang: "BSL · Кэш повторного использования",
+          wallHint: "Кэш → Фиксированная",
+          text: "Модуль настроен на повторное использование «На время сеанса». Что требует стандарт 1С для возвращаемой коллекции?",
+          code: "// Повт. использование: На время сеанса\nФункция Настройки() Экспорт\n    Возврат Новый Структура(\"Таймаут\", 10);\nКонецФункции",
+          options: [
+            "Обычная Структура всегда идеальна для кэша",
+            "Возвращать иммутабельную коллекцию (ФиксированнаяСтруктура), исключая побочные эффекты при мутации значения из кэша",
+            "Кэш работает только для глобальных переменных клиента",
+            "Перед возвратом нужно вызывать Очистить()"
+          ],
+          correct: 1,
+          friendHint: "Бери {LIFT}. Стандарт 1С требует возвращать ФиксированнаяСтруктура / ФиксированныйМассив из кэшируемых функций.",
+          explanation: "Из функций с повторным использованием возвращают примитивы либо фиксированные коллекции; для сброса кэша явно вызывают ОбновитьПовторноИспользуемыеЗначения()."
+        },
+        {
+          id: 13, difficulty: "medium", short: "ЗПР", lang: "Запрос 1С · Составные типы",
+          wallHint: "Ищи ВЫРАЗИТЬ",
+          text: "У регистра 35 документов-регистраторов. Как вылечить каскад соединений в этом запросе?",
+          code: "ВЫБРАТЬ Дв.Регистратор.Контрагент, Дв.Количество\nИЗ РегистрНакопления.ТоварыНаСкладах КАК Дв\nГДЕ Дв.Регистратор ССЫЛКА Документ.РеализацияТоваровУслуг",
+          options: [
+            "Заменить ГДЕ на ИМЕЮЩИЕ",
+            "Явно привести тип через ВЫРАЗИТЬ(Дв.Регистратор КАК Документ.РеализацияТоваровУслуг).Контрагент (или разделить типы через ВТ)",
+            "Добавить РАЗЛИЧНЫЕ",
+            "Убрать условие ССЫЛКА"
+          ],
+          correct: 1,
+          friendHint: "Здесь работает {LIFT}: точка от составного типа рождает 35 LEFT JOIN в SQL, а ВЫРАЗИТЬ оставляет ровно один join.",
+          explanation: "Разыменование поля составного типа через точку порождает LEFT JOIN ко всем таблицам типа. Явное ВЫРАЗИТЬ ограничивает SQL нужной таблицей документа."
+        },
+        {
+          id: 14, difficulty: "medium", short: "ЗПР", lang: "BSL · МенеджерВременныхТаблиц",
+          wallHint: "УНИЧТОЖИТЬ ВТ!",
+          text: "Цикл создаёт тысячи временных таблиц с общим МенеджерВременныхТаблиц. Как защитить tempdb?",
+          code: "МВТ = Новый МенеджерВременныхТаблиц;\nЗапрос.МенеджерВременныхТаблиц = МВТ;\nДля Каждого Пакет Из Пакеты Цикл\n    Запрос.Текст = \"ВЫБРАТЬ ... ПОМЕСТИТЬ ВТ_\" + Сч;\n    Запрос.Выполнить();\nКонецЦикла;",
+          options: [
+            "tempdb очищается после каждого Выполнить()",
+            "Перенести ВТ на сторону тонкого клиента",
+            "Выполнять явное «УНИЧТОЖИТЬ ВТ_...», как только таблица больше не нужна (или пересоздавать МВТ)",
+            "Отключить индексы на всех ВТ"
+          ],
+          correct: 2,
+          friendHint: "Уверен в {LIFT} — пока жив МВТ, все ВТ висят в tempdb и жрут диск/память.",
+          explanation: "Временные таблицы существуют до закрытия МенеджерВременныхТаблиц. В циклах и длинных пакетах обязательно уничтожайте ненужные ВТ через «УНИЧТОЖИТЬ»."
+        },
+        {
+          id: 15, difficulty: "medium", short: "ПРВ", lang: "BSL · Расширения CFE",
+          wallHint: "Опасно без фиксов",
+          text: "Какой главный риск несёт такое расширение CFE при обновлении типовой конфигурации?",
+          code: "&Вместо(\"ОбработкаПроведения\")\nПроцедура Расш_ОбработкаПроведения(Отказ, Режим)\n    // скопированы 400 строк типового кода\n    // ПродолжитьВызов() не используется\nКонецПроцедуры",
+          options: [
+            "&Вместо выполняется на клиенте",
+            "Исправления и изменения вендора в оригинальном методе не применятся при обновлении — можно молча сломать учёт",
+            "Расширение нельзя поставить в клиент-серверной базе",
+            "В расширении нельзя хранить более 100 строк"
+          ],
+          correct: 1,
+          friendHint: "Смело {LIFT}: копипаст типового метода под &Вместо — главный кошмар обновлений ERP/УТ.",
+          explanation: "Предпочитайте &Перед, &После и &ИзменениеИКонтроль. Директиву &Вместо без ПродолжитьВызов() применяйте лишь в крайних случаях с ручным аудитом каждого релиза."
+        },
+        {
+          id: 16, difficulty: "medium", short: "СКД", lang: "СКД · Ресурсы vs Вычисляемые поля",
+          wallHint: "Дели в ресурсе",
+          text: "Почему процент маржи по итогам групп в отчёте СКД получается неверным?",
+          code: "// Вычисляемое поле СКД:\nПроцентМаржи = Маржа / Выручка * 100\n// Выражение ресурса:\nСреднее(ПроцентМаржи)",
+          options: [
+            "В вычисляемых полях нельзя умножать на 100",
+            "Нельзя усреднять построчные проценты — отношение нужно считать в выражении ресурса: Сумма(Маржа) / Сумма(Выручка) * 100",
+            "Надо заменить Среднее() на Максимум()",
+            "Вычисляемые поля работают только на клиенте"
+          ],
+          correct: 1,
+          friendHint: "Конечно {LIFT}! Среднее от процентов при разных суммах продаж всегда врёт — дели суммы уже на уровне ресурса.",
+          explanation: "Вычисляемое поле считается на детальных записях до группировки. Доли, маржу и среднюю цену нужно вычислять в выражении ресурса поверх агрегатов."
+        },
+
+        // SENIOR (8)
+        {
+          id: 17, difficulty: "senior", short: "БЛК", lang: "BSL · Исключение в транзакции",
+          wallHint: "Отменяй в Исключение!",
+          text: "Что произойдёт в клиент-серверном режиме (PostgreSQL / MS SQL) на строке с запросом после перехваченной ошибки?",
+          code: "НачатьТранзакцию();\nПопытка\n    ЗаписатьСломанныйДокумент();\nИсключение\n    ЗаписьЖурналаРегистрации(\"Ошибка\", ...);\nКонецПопытки;\nВыборка = Запрос.Выполнить().Выбрать();\nЗафиксироватьТранзакцию();",
+          options: [
+            "Запрос отработает штатно, ошибка просто запишется в ЖР",
+            "Транзакция перешла в состояние ошибки (откачена СУБД / помечена к откату) — любые обращения к БД и фиксация упадут; нужен ОтменитьТранзакцию() в Исключение",
+            "Платформа откроет новую автономную транзакцию на запросе",
+            "Выборка молча вернёт 0 строк"
+          ],
+          correct: 1,
+          friendHint: "На 95% это {LIFT}: в PostgreSQL и клиент-сервере после перехваченного исключения транзакция уже «битая» — продолжать запросы в ней нельзя.",
+          explanation: "Перехват исключения не «чинит» транзакцию. В блоке Исключение обязательно вызывайте ОтменитьТранзакцию() и не делайте дальнейших обращений к БД внутри неё."
+        },
+        {
+          id: 18, difficulty: "senior", short: "СКД", lang: "BSL · RLS и привилегированный режим",
+          wallHint: "Привил. модуль",
+          text: "Чем опасен такой код обхода тяжёлых RLS-подзапросов под нагрузкой?",
+          code: "УстановитьПривилегированныйРежим(Истина);\nВыполнитьСложныйРасчет(); // может бросить исключение\nУстановитьПривилегированныйРежим(Ложь);",
+          options: [
+            "Привилегированный режим отключает управляемые блокировки",
+            "При исключении сброс в Ложь не выполнится и сеанс утечёт с полными правами — логику нужно выносить в привилегированный общий модуль",
+            "Метод запрещён на сервере",
+            "Метод работает только в файловом режиме"
+          ],
+          correct: 1,
+          friendHint: "Жми {LIFT}! Классическая дыра безопасности: лучше выносить в общий модуль с флагом «Привилегированный» — платформа сама сбросит права при выходе.",
+          explanation: "RLS добавляет подзапросы EXISTS, но отключать его нужно строго локально. Выход из процедуры привилегированного общего модуля автоматически сбрасывает режим даже при исключении."
+        },
+        {
+          id: 19, difficulty: "senior", short: "БЛК", lang: "BSL · Взаимоблокировки TDEADLOCK",
+          wallHint: "Единый порядок!",
+          text: "Оба документа ловят TDEADLOCK при высокой параллельности. Какое исправление архитектурно верное?",
+          code: "// Документ А:\nБлокировка.Добавить(\"РегистрНакопления.ТоварыНаСкладах\");\nБлокировка.Заблокировать();\n// позже: блокировка РегистрНакопления.Резервы\n// Документ Б — ровно в обратном порядке!",
+          options: [
+            "Перейти обратно на автоматический режим блокировок",
+            "Захватывать все пространства блокировок в едином каноническом порядке и за один вызов Заблокировать() (через ИспользоватьИзИсточникаДанных)",
+            "Разнести блокировки в два разных фоновых задания",
+            "Переименовать регистры в нижний регистр"
+          ],
+          correct: 1,
+          friendHint: "Это точно {LIFT} — разорви цикл ожидания единым порядком захвата пространств и одним Заблокировать().",
+          explanation: "Встречный порядок захвата ресурсов гарантирует deadlock под нагрузкой. Канонический порядок и пакетная блокировка ключей через ИспользоватьИзИсточникаДанных() полностью снимают проблему."
+        },
+        {
+          id: 20, difficulty: "senior", short: "БЛК", lang: "1С · Highload и таблица итогов",
+          wallHint: "Сплиттер итогов",
+          text: "50 касс одновременно списывают популярный товар со склада и упираются в TTIMEOUT на таблице итогов. Что включит архитектор?",
+          code: "// ТЖ TTIMEOUT:\n// WAIT: РегистрНакопления.ТоварыНаСкладах.Итоги\n// 50 параллельных транзакций, один Склад + Номенклатура",
+          options: [
+            "Полностью отключить итоги регистра",
+            "Включить «Разделение итогов» — служебный сплиттер разнесёт параллельные записи по разным строкам таблицы итогов",
+            "Добавить уникальный индекс по полю Количество",
+            "Перевести базу в файловый вариант"
+          ],
+          correct: 1,
+          friendHint: "Смело выбирай {LIFT}: разделение итогов (сплиттер) как раз придумано, чтобы параллельные чеки не дрались за одну строку итогов.",
+          explanation: "Свойство «Разделение итогов» добавляет сплиттер к ключу строки таблицы итогов, кратно снижая ожидания на блокировках ценой небольшого роста таблицы и суммирования при чтении."
+        },
+        {
+          id: 21, difficulty: "senior", short: "ИНТ", lang: "BSL · 1С:Шина / RabbitMQ",
+          wallHint: "Ключ идемпотентности",
+          text: "Сервис читает заказы с гарантией доставки at-least-once. Что случится при обрыве связи до ACK?",
+          code: "Процедура ОбработатьСообщение(Сообщение)\n    Док = Документы.ЗаказКлиента.СоздатьДокумент();\n    ЗаполнитьИзJSON(Док, Сообщение.Тело);\n    Док.Записать(РежимЗаписиДокумента.Проведение);\n    // <--- Обрыв сети до ACK!\nКонецПроцедуры",
+          options: [
+            "Брокер навсегда удалит сообщение",
+            "Сообщение придёт повторно и создаст дубль — обработчик обязан проверять ключ идемпотентности внутри той же транзакции",
+            "Кластер 1С сам откатит зафиксированный документ",
+            "Достаточно увеличить таймаут HTTP"
+          ],
+          correct: 1,
+          friendHint: "Я уверен в {LIFT}: at-least-once всегда может прислать дубль, без ключа идемпотентности в одной транзакции с документом никак.",
+          explanation: "В интеграциях с очередями (1С:Шина, RabbitMQ, Kafka) фиксируйте внешний ID сообщения в регистре сведений (или реквизите с проверкой) внутри той же транзакции, что и запись документа."
+        },
+        {
+          id: 22, difficulty: "senior", short: "ИНТ", lang: "Кластер 1С · Архитектура процессов",
+          wallHint: "rmngr = блокировки",
+          text: "Какой процесс кластера 1С отвечает за менеджер блокировок данных, балансировку сеансов и сервисы кластера?",
+          code: "// Состав процессов кластера 1С:\n// 1) ragent.exe\n// 2) rmngr.exe\n// 3) rphost.exe",
+          options: [
+            "ragent — исполняет весь BSL-код",
+            "rmngr — менеджер кластера (управляемые блокировки, распределение сеансов, кэши и координация rphost)",
+            "rphost — только хранит файлы резервных копий",
+            "Блокировки живут внутри веб-сервера Apache/IIS"
+          ],
+          correct: 1,
+          friendHint: "Это {LIFT}: ragent запускает процессы, rphost крутит прикладной код, а мозг кластера и блокировки — это rmngr.",
+          explanation: "ragent — агент сервера (точка входа), rmngr — менеджер кластера (управляемые блокировки, балансировка, сервисы), rphost — рабочие процессы, исполняющие BSL-код и SQL-запросы."
+        },
+        {
+          id: 23, difficulty: "senior", short: "ИНТ", lang: "Планы обмена · Высокая нагрузка",
+          wallHint: "Пухнет _Changes",
+          text: "К чему приводит «мёртвый» (давно не синхронизируемый) узел в плане обмена с активной регистрацией изменений?",
+          code: "// ПланОбмена.ОбменСУправлением\n// Узел «СтарыйМагазин» не выгружался 14 месяцев,\n// но остался в составе активной регистрации изменений",
+          options: [
+            "Старые записи сами удаляются через 30 дней",
+            "Раздувается таблица регистрации изменений (_Changes), замедляется любая запись регистрируемых объектов и растёт нагрузка на СУБД",
+            "Узел автоматически отключается после 10 000 записей",
+            "Страдают только печатные формы"
+          ],
+          correct: 1,
+          friendHint: "Ставлю на {LIFT}: на каждую запись документа платформа дописывает строку регистрации для мёртвого узла — база начинает пухнуть и тормозить.",
+          explanation: "Мониторьте объём таблиц регистрации изменений планов обмена и своевременно очищайте/отключайте неиспользуемые узлы через УдалитьРегистрациюИзменений."
+        },
+        {
+          id: 24, difficulty: "senior", short: "СКД", lang: "logcfg.xml / СУБД · Диагностика",
+          wallHint: "ТЖ + ANALYZE",
+          text: "После заливки 5 млн строк запросы деградировали и пошли ожидания блокировок. Что даст точную диагностику и лечение?",
+          code: "<!-- logcfg.xml -->\n<log location=\"C:\\tj\\locks\" history=\"24\">\n  <event><eq property=\"name\" value=\"????\"/></event>\n  <property name=\"all\"/>\n</log>",
+          options: [
+            "В ТЖ включить CALL, а в СУБД удалить индексы",
+            "В ТЖ ловить TTIMEOUT / TDEADLOCK / TLOCK (+ DBMSSQL/DBPOSTGRS), а в СУБД обновить статистику (VACUUM ANALYZE / UPDATE STATISTICS)",
+            "Перезагрузить клиентские компьютеры",
+            "Включить только EXCP с фильтром «deadlock»"
+          ],
+          correct: 1,
+          friendHint: "Бери {LIFT}: связка TTIMEOUT/TDEADLOCK/TLOCK + обновление статистики СУБД — золотой стандарт расследования просадок после массовой заливки.",
+          explanation: "ТЖ покажет граф ожиданий, виновников и SQL, а обновление статистики (ANALYZE / UPDATE STATISTICS) даст планировщику СУБД актуальные данные для выбора оптимального плана."
+        }
+      ];
+
+      // --- 1С Memes / Creatures ---
+      const MEME_POOL = [
+        { kind: "cat", phrases: ["Мяу! Где бэкап?!", "ТиИ на проде!", "Закрыл месяц лапкой!", "Кэш 1С почисть!"] },
+        { kind: "devil", phrases: ["TDEADLOCK хи-хи!", "Запрос в цикле!", "Убрал Управляемые!", "Забыл ОтменитьТранзакцию!"] },
+        { kind: "box", phrases: ["8.3.25 в пятницу!", "Локально ок!", "Кто трогал БСП?!", "Обнови платформу!"] }
+      ];
+      const ABYSS_WORDS = ["EXCP", "TDEADLOCK", "TIMEOUT", "NullRef", "SCAN", "LOCK"];
+
+      // --- Web Audio API synthesizer ---
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(type) {
+        if (!soundEnabled) return;
+        const ctxA = ensureAudio();
+        if (!ctxA) return;
+        try {
+          const now = ctxA.currentTime;
+          if (type === "tick") {
+            const osc = ctxA.createOscillator();
+            const g = ctxA.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(920, now);
+            g.gain.setValueAtTime(0.05, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(g); g.connect(ctxA.destination);
+            osc.start(now); osc.stop(now + 0.065);
+          } else if (type === "door") {
+            const osc = ctxA.createOscillator();
+            const g = ctxA.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(340, now + 0.14);
+            g.gain.setValueAtTime(0.04, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.connect(g); g.connect(ctxA.destination);
+            osc.start(now); osc.stop(now + 0.16);
+          } else if (type === "win") {
+            [523.25, 659.25, 783.99].forEach(function (freq, idx) {
+              const osc = ctxA.createOscillator();
+              const g = ctxA.createGain();
+              osc.type = "sine";
+              const st = now + idx * 0.08;
+              osc.frequency.setValueAtTime(freq, st);
+              g.gain.setValueAtTime(0.06, st);
+              g.gain.exponentialRampToValueAtTime(0.001, st + 0.28);
+              osc.connect(g); g.connect(ctxA.destination);
+              osc.start(st); osc.stop(st + 0.3);
+            });
+          } else if (type === "cert") {
+            [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, idx) {
+              const osc = ctxA.createOscillator();
+              const g = ctxA.createGain();
+              osc.type = "triangle";
+              const st = now + idx * 0.095;
+              osc.frequency.setValueAtTime(freq, st);
+              g.gain.setValueAtTime(0.075, st);
+              g.gain.exponentialRampToValueAtTime(0.001, st + 0.42);
+              osc.connect(g); g.connect(ctxA.destination);
+              osc.start(st); osc.stop(st + 0.45);
+            });
+          } else if (type === "lose" || type === "fall") {
+            const osc = ctxA.createOscillator();
+            const g = ctxA.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(type === "fall" ? 320 : 210, now);
+            osc.frequency.exponentialRampToValueAtTime(type === "fall" ? 65 : 85, now + 0.42);
+            g.gain.setValueAtTime(0.055, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+            osc.connect(g); g.connect(ctxA.destination);
+            osc.start(now); osc.stop(now + 0.46);
+          }
+        } catch (e) {
+          // ignore Web Audio failures silently
+        }
+      }
+
+      // --- Helpers ---
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function buildMixedDeck() {
+        const easy = shuffle(QUESTIONS_BANK.filter(function (q) { return q.difficulty === "easy"; }));
+        const medium = shuffle(QUESTIONS_BANK.filter(function (q) { return q.difficulty === "medium"; }));
+        const senior = shuffle(QUESTIONS_BANK.filter(function (q) { return q.difficulty === "senior"; }));
+
+        const patterns = [
+          ["senior", "easy", "medium", "medium"],
+          ["senior", "easy", "medium", "medium"],
+          ["senior", "easy", "easy", "medium"],
+          ["senior", "senior", "easy", "medium"],
+          ["senior", "senior", "easy", "medium"],
+          ["senior", "easy", "easy", "medium"]
+        ];
+        const pools = { easy: easy, medium: medium, senior: senior };
+        const shuffledPatterns = shuffle(patterns);
+        const out = [];
+        shuffledPatterns.forEach(function (pat) {
+          const block = pat.map(function (d) { return pools[d].pop(); });
+          shuffle(block).forEach(function (q) { out.push(q); });
+        });
+        return out;
+      }
+
+      function formatRub(val) {
+        return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+      }
+
+      function formatShortRub(val) {
+        return Math.round(val / 1000) + "к ₽";
+      }
+
+      // --- Game State ---
+      let currentFloor = 1;
+      let peakFloor = 1;
+      let gradeBoostLevel = 0;
+      let fiftyLeft = INITIAL_FIFTY;
+      let friendLeft = INITIAL_FRIEND;
+      let stairsLeft = INITIAL_STAIRS;
+      let lastCorrectIndex = -1;
+      let earnedCerts = [];
+      let playerCertName = "Разработчик 1С";
+      let activeModalCert = null;
+      let certModalOpen = false;
+      let eliminated = [];
+      let fiftyUsedThisQ = false;
+      let friendUsedThisQ = false;
+
+      let deck = [];
+      let deckPos = 0;
+      let currentQuestion = null;
+
+      let focusedElevator = 0;
+      let floorStatuses = {};
+      let results = [];
+
+      let score = 0;
+      let plusCount = 0;
+      let minusCount = 0;
+      let combo = 0;
+      let bustedCount = 0;
+      let phase = "choosing"; // "choosing" | "animating" | "resolved"
+      let gameWon = false;
+      let nextFloorAfterVerdict = 1;
+      let lastOutcomeBusted = false;
+      let lastOutcomeTimeout = false;
+
+      function formatTimer(sec) {
+        const s = Math.max(0, sec);
+        if (s <= 10 && phase === "choosing") {
+          return s.toFixed(1) + " с";
+        }
+        if (s >= 60) {
+          const total = Math.ceil(s);
+          const m = Math.floor(total / 60);
+          const rem = total % 60;
+          return m + ":" + (rem < 10 ? "0" + rem : rem);
+        }
+        return Math.ceil(s) + " с";
+      }
+
+      // Timer & sinking state
+      let maxTime = 60;
+      let timeLeft = 60;
+      let lastTickSec = 999;
+      let sinkProgress = 0; // 0..1
+      let floorBroken = false;
+      let sinkFallOffset = 0;
+
+      // Scrolling code on floor
+      let codeScrollY = 0;
+      let codeScrollPause = 2.0;
+
+      // Camera look state ("up" | "mid" | "down")
+      let cameraMode = "mid";
+      let cameraOffsetY = 0;
+      let cameraTargetOffsetY = 0;
+
+      // Wall hint sticker
+      let showWallSticker = false;
+      let wallStickerHitbox = null;
+
+      // Running memes, abyss sparks & wealth sparkles
+      let memes = [];
+      let nextMemeIn = 2.2;
+      let abyssSparks = [];
+      let wealthSparkles = [];
+
+      // Canvas animation state
+      const LOGICAL_W = 720;
+      const LOGICAL_H = 430;
+      const WALL_BOTTOM = 244;
+      const FLOOR_BOTTOM = 324;
+      let rafId = null;
+      let lastTs = 0;
+      let elapsed = 0;
+      let playerXNorm = 0.35;
+      let playerTargetXNorm = 0.35;
+      let playerYOffset = 0;
+      let playerVisible = true;
+      let doorOpen = [0, 0, 0, 0];
+      let cabinOffsetY = [0, 0, 0, 0];
+      let elevatorState = ["idle", "idle", "idle", "idle"];
+      let animStage = "none"; // "walk"|"enter"|"ride"|"sinkfall"|"done"
+      let animTimer = 0;
+      let animChosen = -1;
+      let animIsCorrect = false;
+      let floatingPopups = [];
+      let elevatorHitboxes = [];
+
+      // DOM refs
+      const headerGradeBadge = document.getElementById("header-grade-badge");
+      const headerBoostBadge = document.getElementById("header-boost-badge");
+      const btnSound = document.getElementById("btn-sound");
+      const btnUpgradeGrade = document.getElementById("btn-upgrade-grade");
+      const btnReset = document.getElementById("btn-reset");
+
+      const statFloorEl = document.getElementById("stat-floor");
+      const statSalaryEl = document.getElementById("stat-salary");
+      const statScoreEl = document.getElementById("stat-score");
+      const statPmEl = document.getElementById("stat-pm");
+      const statComboEl = document.getElementById("stat-combo");
+
+      const gameViewEl = document.getElementById("game-view");
+      const resultsViewEl = document.getElementById("results-view");
+      const sceneCardEl = document.getElementById("scene-card");
+      const canvas = document.getElementById("tower-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const camUpBtn = document.getElementById("cam-up");
+      const camMidBtn = document.getElementById("cam-mid");
+      const camDownBtn = document.getElementById("cam-down");
+
+      const timerStatusTextEl = document.getElementById("timer-status-text");
+      const timerReadoutEl = document.getElementById("timer-readout");
+      const timerBarEl = document.getElementById("timer-bar");
+
+      const sceneBossTagEl = document.getElementById("scene-boss-tag");
+      const sceneDecorTagEl = document.getElementById("scene-decor-tag");
+      const sceneDiffTagEl = document.getElementById("scene-diff-tag");
+      const sceneTopicTagEl = document.getElementById("scene-topic-tag");
+      const bossNameLabelEl = document.getElementById("boss-name-label");
+      const bossRoleLabelEl = document.getElementById("boss-role-label");
+      const qTextEl = document.getElementById("q-text");
+      const qDiffBadgeEl = document.getElementById("q-diff-badge");
+      const codeLangLabelEl = document.getElementById("code-lang-label");
+      const qCodeEl = document.getElementById("q-code");
+
+      const wallHintToastEl = document.getElementById("wall-hint-toast");
+      const wallHintToastTextEl = document.getElementById("wall-hint-toast-text");
+
+      const btn5050 = document.getElementById("btn-5050");
+      const btnFriend = document.getElementById("btn-friend");
+      const btnStairs = document.getElementById("btn-stairs");
+      const penaltyPreviewEl = document.getElementById("penalty-preview");
+      const friendHintBoxEl = document.getElementById("friend-hint-box");
+      const friendHintTextEl = document.getElementById("friend-hint-text");
+
+      const selectedElevHintEl = document.getElementById("selected-elev-hint");
+      const elevatorOptionsEl = document.getElementById("elevator-options");
+
+      const verdictBoxEl = document.getElementById("verdict-box");
+      const verdictTitleEl = document.getElementById("verdict-title");
+      const verdictDeltaEl = document.getElementById("verdict-delta");
+      const verdictQuoteEl = document.getElementById("verdict-quote");
+      const verdictExplanationEl = document.getElementById("verdict-explanation");
+
+      const btnFinishEarly = document.getElementById("btn-finish-early");
+      const btnEnterFocused = document.getElementById("btn-enter-focused");
+      const btnNext = document.getElementById("btn-next");
+
+      const towerPeakLabelEl = document.getElementById("tower-peak-label");
+      const towerBustedPillEl = document.getElementById("tower-busted-pill");
+      const towerStackEl = document.getElementById("tower-stack");
+
+      const certsCountPillEl = document.getElementById("certs-count-pill");
+      const certsShelfEl = document.getElementById("certs-shelf");
+      const resCertsCountEl = document.getElementById("res-certs-count");
+      const resCertsShelfEl = document.getElementById("res-certs-shelf");
+
+      const certModalEl = document.getElementById("cert-modal");
+      const certModalKickerEl = document.getElementById("cert-modal-kicker");
+      const certModalSerialEl = document.getElementById("cert-modal-serial");
+      const certOwnerInputEl = document.getElementById("cert-owner-input");
+      const certModalTitleEl = document.getElementById("cert-modal-title");
+      const certModalDescEl = document.getElementById("cert-modal-desc");
+      const certModalFloorEl = document.getElementById("cert-modal-floor");
+      const certModalDateEl = document.getElementById("cert-modal-date");
+      const btnCertDownload = document.getElementById("btn-cert-download");
+      const btnCertClose = document.getElementById("btn-cert-close");
+
+      const resKickerEl = document.getElementById("res-kicker");
+      const resGradeTitleEl = document.getElementById("res-grade-title");
+      const resSummaryEl = document.getElementById("res-summary");
+      const resSalaryEl = document.getElementById("res-salary");
+      const resPeakEl = document.getElementById("res-peak");
+      const resBustedEl = document.getElementById("res-busted");
+      const resPercentEl = document.getElementById("res-percent");
+      const diffBreakdownEl = document.getElementById("diff-breakdown");
+      const btnShare = document.getElementById("btn-share");
+      const btnRestart = document.getElementById("btn-restart");
+      const shareStatusEl = document.getElementById("share-status");
+      const reviewCountEl = document.getElementById("review-count");
+      const reviewListEl = document.getElementById("review-list");
+
+      function getFloorMeta(floorNum) {
+        return FLOOR_META[Math.max(0, Math.min(FLOOR_META.length - 1, floorNum - 1))];
+      }
+
+      function currentSalary(floorNum) {
+        const f = floorNum || currentFloor;
+        return getFloorMeta(f).salary + gradeBoostLevel * GRADE_BOOST_SALARY;
+      }
+
+      function shuffleQuestionOptions(rawQ, prevCorrect) {
+        let perm = shuffle([0, 1, 2, 3]);
+        if (perm.indexOf(rawQ.correct) === prevCorrect) {
+          perm = shuffle([0, 1, 2, 3]);
+        }
+        const newOptions = perm.map(function (origIdx) { return rawQ.options[origIdx]; });
+        const newCorrect = perm.indexOf(rawQ.correct);
+        return {
+          id: rawQ.id,
+          difficulty: rawQ.difficulty,
+          short: rawQ.short,
+          lang: rawQ.lang,
+          wallHint: rawQ.wallHint,
+          text: rawQ.text,
+          code: rawQ.code,
+          options: newOptions,
+          correct: newCorrect,
+          friendHint: rawQ.friendHint,
+          explanation: rawQ.explanation
+        };
+      }
+
+      function nextQuestionFromDeck() {
+        if (deckPos >= deck.length) {
+          deck = buildMixedDeck();
+          deckPos = 0;
+        }
+        return deck[deckPos++];
+      }
+
+      // --- Theme helpers ---
+      function cssVar(name, fallback) {
+        const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return v || fallback;
+      }
+
+      function gradeColor(gradeName) {
+        const meta = GRADE_MAP[gradeName];
+        return meta ? cssVar(meta.varName, cssVar("--primary", "#3b82f6")) : cssVar("--primary", "#3b82f6");
+      }
+
+      function diffColor(diff) {
+        const dm = DIFF_META[diff] || DIFF_META.medium;
+        return cssVar(dm.varName, cssVar("--primary", "#3b82f6"));
+      }
+
+      function resizeCanvas() {
+        const parentW = canvas.parentElement ? canvas.parentElement.clientWidth : LOGICAL_W;
+        const cssW = Math.max(280, Math.min(LOGICAL_W, parentW));
+        const cssH = Math.round(cssW * (LOGICAL_H / LOGICAL_W));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.style.width = "100%";
+        canvas.style.height = cssH + "px";
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        ctx.setTransform(dpr * (cssW / LOGICAL_W), 0, 0, dpr * (cssH / LOGICAL_H), 0, 0);
+        drawScene();
+      }
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function elevatorCenterNorm(idx) {
+        const startX = 196;
+        const gap = 16;
+        const w = 112;
+        return (startX + idx * (w + gap) + w / 2) / LOGICAL_W;
+      }
+
+      function triggerShake() {
+        sceneCardEl.classList.remove("shake-scene");
+        void sceneCardEl.offsetWidth;
+        sceneCardEl.classList.add("shake-scene");
+      }
+
+      function initAbyssSparks() {
+        abyssSparks = [];
+        for (let i = 0; i < 12; i++) {
+          abyssSparks.push({
+            x: 40 + Math.random() * (LOGICAL_W - 80),
+            y: FLOOR_BOTTOM + Math.random() * 190,
+            speed: 18 + Math.random() * 28,
+            word: ABYSS_WORDS[i % ABYSS_WORDS.length],
+            alpha: 0.25 + Math.random() * 0.45
+          });
+        }
+        wealthSparkles = [];
+        for (let j = 0; j < 18; j++) {
+          wealthSparkles.push({
+            x: 24 + Math.random() * (LOGICAL_W - 48),
+            y: 78 + Math.random() * 220,
+            phase: Math.random() * Math.PI * 2,
+            glyph: j % 3 === 0 ? "₽" : "★"
+          });
+        }
+      }
+
+      function drawFloorWealth(floorNum, card, bg, border, primary, success, warn, err, fg, muted) {
+        ctx.save();
+
+        // 1–4: Basement / humble office progressively improving
+        if (floorNum <= 2) {
+          // Cracks on wall
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(42, 130); ctx.lineTo(54, 152); ctx.lineTo(48, 174);
+          ctx.moveTo(156, 128); ctx.lineTo(148, 146); ctx.lineTo(160, 162);
+          ctx.stroke();
+          // Hanging bare bulb
+          ctx.strokeStyle = fg; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(99, 68); ctx.lineTo(99, 82); ctx.stroke();
+          ctx.fillStyle = warn; ctx.globalAlpha = 0.65;
+          ctx.beginPath(); ctx.arc(99, 86, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        if (floorNum === 1) {
+          // Cup of Doshirak on floor corner
+          ctx.fillStyle = err; ctx.strokeStyle = warn; ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(18, 294); ctx.lineTo(38, 294); ctx.lineTo(34, 312); ctx.lineTo(22, 312);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = fg; ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("ДОШ", 28, 303);
+        }
+        if (floorNum >= 2 && floorNum < 9) {
+          // Water cooler / office props on far left wall
+          ctx.fillStyle = card; ctx.strokeStyle = primary; ctx.lineWidth = 1.2;
+          roundRect(14, 186, 22, 40, 3); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = primary; ctx.globalAlpha = 0.45;
+          roundRect(17, 168, 16, 18, 5); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        if (floorNum >= 3 && floorNum < 9) {
+          // Simple whiteboard
+          ctx.fillStyle = bg; ctx.strokeStyle = border; ctx.lineWidth = 1.2;
+          roundRect(138, 150, 44, 28, 3); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = primary; ctx.beginPath();
+          ctx.moveTo(144, 160); ctx.lineTo(172, 160);
+          ctx.moveTo(144, 168); ctx.lineTo(164, 168);
+          ctx.stroke();
+        }
+        if (floorNum >= 4 && floorNum < 9) {
+          // Small warm poster
+          ctx.fillStyle = card; ctx.strokeStyle = warn; ctx.lineWidth = 1.2;
+          roundRect(14, 146, 26, 22, 3); ctx.fill(); ctx.stroke();
+        }
+
+        // 5–8: Coffee machine, ficus, spotlights, painting
+        if (floorNum >= 5 && floorNum < 13) {
+          // Wall wainscot paneling
+          ctx.fillStyle = warn;
+          ctx.globalAlpha = 0.06;
+          ctx.fillRect(0, 178, LOGICAL_W, WALL_BOTTOM - 178);
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = warn;
+          ctx.globalAlpha = 0.35;
+          ctx.beginPath(); ctx.moveTo(0, 178); ctx.lineTo(LOGICAL_W, 178); ctx.stroke();
+          ctx.globalAlpha = 1;
+          // Coffee machine on left floor edge
+          ctx.fillStyle = card; ctx.strokeStyle = fg; ctx.lineWidth = 1.2;
+          roundRect(14, 258, 28, 30, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = warn; ctx.fillRect(20, 272, 16, 10);
+          // Rising steam
+          ctx.strokeStyle = muted; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.2;
+          const sw = Math.sin(elapsed * 4) * 3;
+          ctx.beginPath(); ctx.moveTo(24, 256); ctx.lineTo(24 + sw, 246);
+          ctx.moveTo(32, 256); ctx.lineTo(32 - sw, 244); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        if (floorNum >= 6 && floorNum < 17) {
+          // Ficus plant in pot
+          ctx.fillStyle = warn;
+          ctx.beginPath(); ctx.moveTo(156, 228); ctx.lineTo(176, 228); ctx.lineTo(172, 244); ctx.lineTo(160, 244); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = success;
+          ctx.beginPath(); ctx.arc(166, 214, 12, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(158, 221, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(174, 221, 8, 0, Math.PI * 2); ctx.fill();
+        }
+        if (floorNum >= 7) {
+          // Recessed ceiling spotlights
+          for (let lx = 220; lx <= 660; lx += 140) {
+            ctx.fillStyle = warn;
+            ctx.globalAlpha = floorNum >= 15 ? 0.85 : 0.45;
+            ctx.beginPath(); ctx.ellipse(lx, 70, 12, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = floorNum >= 16 ? 0.12 : 0.05;
+            ctx.beginPath();
+            ctx.moveTo(lx - 10, 72); ctx.lineTo(lx + 10, 72);
+            ctx.lineTo(lx + 42, WALL_BOTTOM); ctx.lineTo(lx - 42, WALL_BOTTOM);
+            ctx.closePath(); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // 9–12: Panoramic skyline window, golden lintel, pilasters, glossy floor
+        if (floorNum >= 9) {
+          ctx.save();
+          ctx.fillStyle = bg;
+          ctx.globalAlpha = 0.55;
+          roundRect(12, 142, 172, 92, 6);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = primary;
+          ctx.lineWidth = 1.2;
+          roundRect(12, 142, 172, 92, 6);
+          ctx.stroke();
+
+          // Skyscraper silhouettes inside window
+          ctx.save();
+          roundRect(12, 142, 172, 92, 6);
+          ctx.clip();
+          const bldgs = [
+            [20, 192, 22, 42], [46, 174, 26, 60], [76, 196, 20, 38],
+            [102, 166, 28, 68], [134, 184, 22, 50], [160, 178, 18, 56]
+          ];
+          bldgs.forEach(function (b) {
+            ctx.fillStyle = card;
+            ctx.fillRect(b[0], b[1], b[2], b[3]);
+            // Tiny lit windows
+            ctx.fillStyle = warn;
+            ctx.globalAlpha = floorNum >= 19 ? 0.85 : 0.5;
+            ctx.fillRect(b[0] + 4, b[1] + 6, 4, 4);
+            ctx.fillRect(b[0] + 12, b[1] + 14, 4, 4);
+            ctx.globalAlpha = 1;
+          });
+          // Stars / clouds at floor 19–20
+          if (floorNum >= 19) {
+            for (let si = 0; si < 8; si++) {
+              ctx.fillStyle = warn;
+              ctx.globalAlpha = 0.4 + 0.5 * Math.abs(Math.sin(elapsed * 2.5 + si));
+              ctx.beginPath();
+              ctx.arc(24 + si * 20, 154 + (si % 3) * 10, 1.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          }
+          ctx.restore();
+          ctx.restore();
+        }
+        if (floorNum >= 10) {
+          // Warm golden glowing trim along ceiling & elevator top
+          ctx.strokeStyle = warn;
+          ctx.globalAlpha = Math.min(0.95, 0.35 + (floorNum - 10) * 0.06);
+          ctx.lineWidth = floorNum >= 17 ? 3 : 2;
+          ctx.beginPath(); ctx.moveTo(192, 74); ctx.lineTo(702, 74); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        if (floorNum >= 11) {
+          // Decorative pilasters between elevators
+          const pxList = [188, 314, 442, 570, 696];
+          pxList.forEach(function (px) {
+            ctx.fillStyle = floorNum >= 13 ? fg : border;
+            ctx.globalAlpha = floorNum >= 13 ? 0.22 : 0.35;
+            ctx.fillRect(px - 3, 74, 6, WALL_BOTTOM - 74);
+            if (floorNum >= 16) {
+              ctx.fillStyle = warn;
+              ctx.globalAlpha = 0.85;
+              ctx.fillRect(px - 5, 74, 10, 8);
+              ctx.fillRect(px - 5, WALL_BOTTOM - 8, 10, 8);
+            }
+          });
+          ctx.globalAlpha = 1;
+        }
+        if (floorNum >= 12) {
+          // Subtle glossy marble floor sheen
+          ctx.fillStyle = floorNum >= 17 ? warn : primary;
+          ctx.globalAlpha = floorNum >= 17 ? 0.09 : 0.06;
+          ctx.fillRect(0, WALL_BOTTOM, LOGICAL_W, FLOOR_BOTTOM - WALL_BOTTOM);
+          ctx.globalAlpha = 1;
+        }
+
+        // 13–16: Marble trim, VIP red carpet, crystal chandelier
+        if (floorNum >= 13) {
+          // Gold wall moldings
+          ctx.strokeStyle = warn;
+          ctx.globalAlpha = 0.4;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(4, 72, LOGICAL_W - 8, WALL_BOTTOM - 76);
+          ctx.globalAlpha = 1;
+        }
+        if (floorNum >= 14) {
+          // Red VIP carpet running across the floor in front of elevators
+          ctx.fillStyle = err;
+          ctx.globalAlpha = 0.48;
+          ctx.fillRect(0, WALL_BOTTOM, LOGICAL_W, 10);
+          ctx.fillRect(0, FLOOR_BOTTOM - 8, LOGICAL_W, 8);
+          ctx.globalAlpha = 0.85;
+          ctx.strokeStyle = warn;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(0, WALL_BOTTOM + 10); ctx.lineTo(LOGICAL_W, WALL_BOTTOM + 10);
+          ctx.moveTo(0, FLOOR_BOTTOM - 8); ctx.lineTo(LOGICAL_W, FLOOR_BOTTOM - 8);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        if (floorNum >= 15) {
+          // Hanging crystal chandelier
+          const chX = 446, chY = 74;
+          ctx.strokeStyle = warn; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(chX, 68); ctx.lineTo(chX, chY + 4); ctx.stroke();
+          ctx.fillStyle = warn;
+          ctx.beginPath();
+          ctx.arc(chX - 24, chY + 6, 3.5, 0, Math.PI * 2);
+          ctx.arc(chX, chY + 9, 4.5, 0, Math.PI * 2);
+          ctx.arc(chX + 24, chY + 6, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = fg; ctx.globalAlpha = 0.65; ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(chX - 24, chY + 6); ctx.lineTo(chX, chY + 2); ctx.lineTo(chX + 24, chY + 6);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        // 18–20: Gold ingots / money stacks, crown emblem & sparkle shower
+        if (floorNum >= 18) {
+          // Gold bars on bottom-left corner
+          ctx.fillStyle = warn;
+          ctx.strokeStyle = bg;
+          ctx.lineWidth = 1.2;
+          [[14, 300], [32, 300], [23, 288]].forEach(function (g) {
+            roundRect(g[0], g[1], 20, 11, 2);
+            ctx.fill(); ctx.stroke();
+          });
+          ctx.fillStyle = bg;
+          ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("₽", 33, 294);
+        }
+        if (floorNum >= 20) {
+          // CTO Crown emblem over the center of the elevator bank
+          ctx.fillStyle = warn;
+          ctx.beginPath();
+          ctx.moveTo(430, 74); ctx.lineTo(436, 62); ctx.lineTo(446, 70);
+          ctx.lineTo(456, 62); ctx.lineTo(462, 74); ctx.closePath();
+          ctx.fill();
+        }
+        if (floorNum >= 12) {
+          const visibleCount = Math.min(wealthSparkles.length, (floorNum - 11) * 2);
+          for (let i = 0; i < visibleCount; i++) {
+            const sp = wealthSparkles[i];
+            ctx.globalAlpha = 0.18 + 0.52 * Math.abs(Math.sin(elapsed * 2.6 + sp.phase));
+            ctx.fillStyle = warn;
+            ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(sp.glyph, sp.x, sp.y);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.restore();
+      }
+
+      function spawnMemeCreature() {
+        if (memes.length >= 2) return;
+        const def = MEME_POOL[Math.floor(Math.random() * MEME_POOL.length)];
+        const phrase = def.phrases[Math.floor(Math.random() * def.phrases.length)];
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        memes.push({
+          kind: def.kind,
+          phrase: phrase,
+          dir: dir,
+          x: dir === 1 ? -46 : LOGICAL_W + 46,
+          y: WALL_BOTTOM - 8,
+          speed: 58 + Math.random() * 34,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // --- Drawing sections ---
+      function drawUpperShaft(bg, card, border, primary, fg, muted) {
+        ctx.save();
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, -100, LOGICAL_W, 168);
+
+        // Perspective ceiling beams going up
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, 68); ctx.lineTo(200, -80);
+        ctx.moveTo(LOGICAL_W, 68); ctx.lineTo(LOGICAL_W - 200, -80);
+        ctx.stroke();
+
+        // Hanging cables for the 4 shafts
+        for (let i = 0; i < 4; i++) {
+          const cx = elevatorCenterNorm(i) * LOGICAL_W;
+          ctx.strokeStyle = border;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - 14, -80); ctx.lineTo(cx - 14, 68);
+          ctx.moveTo(cx + 14, -80); ctx.lineTo(cx + 14, 68);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // Upper floors preview bars
+        const fUp1 = Math.min(20, currentFloor + 1);
+        const fUp2 = Math.min(20, currentFloor + 2);
+        const rows = [
+          { y: 42, w: 560, label: currentFloor >= 20 ? "КРЫША БАШНИ · ОФФЕР ДОСТИГНУТ" : "▲ ЭТ." + fUp1 + " · " + formatShortRub(currentSalary(fUp1)), alpha: 0.72 },
+          { y: 12, w: 410, label: currentFloor >= 19 ? "★ ВЕРШИНА: 550к ₽+" : "▲ ЭТ." + fUp2 + " · " + formatShortRub(currentSalary(fUp2)), alpha: 0.45 },
+          { y: -18, w: 290, label: "▲ КРЫША: " + formatShortRub(currentSalary(20)), alpha: 0.35 }
+        ];
+        rows.forEach(function (r) {
+          ctx.globalAlpha = r.alpha;
+          ctx.strokeStyle = primary;
+          ctx.lineWidth = 1;
+          roundRect((LOGICAL_W - r.w) / 2, r.y - 11, r.w, 22, 5);
+          ctx.stroke();
+          ctx.fillStyle = r.alpha > 0.5 ? fg : muted;
+          ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(r.label, LOGICAL_W / 2, r.y);
+        });
+        ctx.globalAlpha = 1;
+
+        // Ceiling edge lip
+        ctx.fillStyle = card;
+        ctx.fillRect(0, 62, LOGICAL_W, 8);
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, 68); ctx.lineTo(LOGICAL_W, 68); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawAbyssBelow(bg, card, border, err, fg, muted) {
+        ctx.save();
+        // Dark deep drop background
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, FLOOR_BOTTOM, LOGICAL_W, 260);
+
+        // Edge lip under floor
+        ctx.fillStyle = card;
+        ctx.fillRect(0, FLOOR_BOTTOM, LOGICAL_W, 8);
+        ctx.strokeStyle = err;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, FLOOR_BOTTOM); ctx.lineTo(LOGICAL_W, FLOOR_BOTTOM); ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Perspective chasm converging into darkness
+        const depthFactor = Math.min(1, (currentFloor - 1) / 15);
+        ctx.fillStyle = err;
+        ctx.globalAlpha = 0.05 + depthFactor * 0.12;
+        ctx.beginPath();
+        ctx.moveTo(0, FLOOR_BOTTOM + 8);
+        ctx.lineTo(LOGICAL_W, FLOOR_BOTTOM + 8);
+        ctx.lineTo(LOGICAL_W / 2 + 95, FLOOR_BOTTOM + 220);
+        ctx.lineTo(LOGICAL_W / 2 - 95, FLOOR_BOTTOM + 220);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Side converging walls
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(10, FLOOR_BOTTOM + 8); ctx.lineTo(220, FLOOR_BOTTOM + 220);
+        ctx.moveTo(LOGICAL_W - 10, FLOOR_BOTTOM + 8); ctx.lineTo(LOGICAL_W - 220, FLOOR_BOTTOM + 220);
+        ctx.stroke();
+
+        // Lower floor ledges receding downward
+        for (let d = 1; d <= 3; d++) {
+          const ly = FLOOR_BOTTOM + 24 + d * 28;
+          const lw = 560 - d * 105;
+          const lowerF = currentFloor - d;
+          ctx.globalAlpha = Math.max(0.18, 0.72 - d * 0.18);
+          ctx.strokeStyle = lowerF >= 1 ? border : err;
+          ctx.strokeRect((LOGICAL_W - lw) / 2, ly - 10, lw, 20);
+          ctx.fillStyle = lowerF >= 1 ? muted : err;
+          ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const txt = lowerF >= 1
+            ? "▼ ЭТ." + lowerF + " · " + formatShortRub(currentSalary(lowerF))
+            : "✖ ДНО ШАХТЫ (80к ₽)";
+          ctx.fillText(txt, LOGICAL_W / 2, ly);
+        }
+        ctx.globalAlpha = 1;
+
+        // Floating scary error words rising from abyss
+        abyssSparks.forEach(function (sp) {
+          ctx.globalAlpha = sp.alpha * (0.45 + depthFactor * 0.55);
+          ctx.fillStyle = err;
+          ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(sp.word, sp.x, sp.y);
+        });
+        ctx.globalAlpha = 1;
+
+        // Scary depth warning label
+        const dropFloors = currentFloor - 1;
+        const lossRub = currentSalary(currentFloor) - currentSalary(1);
+        const abyssTxt = dropFloors > 0
+          ? "▼ БЕЗДНА: " + dropFloors + " ЭТ. ВНИЗ (−" + formatShortRub(lossRub) + ")"
+          : "▼ 1 ЭТАЖ · НИЖЕ ПАДАТЬ НЕКУДА";
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = err;
+        ctx.globalAlpha = 0.88;
+        roundRect(LOGICAL_W / 2 - 165, FLOOR_BOTTOM + 12, 330, 22, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = dropFloors > 0 ? err : muted;
+        ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(abyssTxt, LOGICAL_W / 2, FLOOR_BOTTOM + 23);
+        ctx.restore();
+      }
+
+      function drawWallSticker(q, card, fg, warn) {
+        wallStickerHitbox = null;
+        if (!showWallSticker || !q.wallHint) return;
+        const sx = 12, sy = 108, sw = 172, sh = 26;
+        wallStickerHitbox = { x: sx, y: sy, w: sw, h: sh };
+
+        ctx.save();
+        ctx.translate(sx + sw / 2, sy + sh / 2);
+        ctx.rotate(-0.035);
+        ctx.fillStyle = card;
+        ctx.strokeStyle = warn;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 2]);
+        roundRect(-sw / 2, -sh / 2, sw, sh, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = warn;
+        ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const clipped = q.wallHint.length > 21 ? q.wallHint.slice(0, 20) + "…" : q.wallHint;
+        ctx.fillText("✎ " + clipped, 0, 1);
+        ctx.restore();
+      }
+
+      function drawBoss(x, y, fMeta, t) {
+        const gMeta = GRADE_MAP[fMeta.grade] || GRADES[0];
+        const accent = gradeColor(fMeta.grade);
+        const fg = cssVar("--foreground", "#e5e7eb");
+        const card = cssVar("--card", "#1f2937");
+        const border = cssVar("--border", "#374151");
+        const success = cssVar("--success", "#22c55e");
+        const err = cssVar("--error", "#ef4444");
+        const warn = cssVar("--warning", "#f59e0b");
+
+        const bob = Math.sin(t * 2.8) * 2.5;
+        const by = y + bob;
+
+        ctx.save();
+        ctx.fillStyle = border;
+        ctx.globalAlpha = 0.5;
+        ctx.beginPath();
+        ctx.ellipse(x, y + 48, 28, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = card;
+        ctx.strokeStyle = phase === "resolved" ? (animIsCorrect ? success : err) : accent;
+        ctx.lineWidth = 2.2;
+        roundRect(x - 21, by + 10, 42, 36, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.moveTo(x - 5, by + 12);
+        ctx.lineTo(x + 5, by + 12);
+        ctx.lineTo(x + 2, by + 32);
+        ctx.lineTo(x, by + 37);
+        ctx.lineTo(x - 2, by + 32);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = card;
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x, by - 9, 19, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (phase === "resolved" && animIsCorrect) {
+          ctx.strokeStyle = success;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(x - 6, by - 11, 3.5, Math.PI, 0); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x + 6, by - 11, 3.5, Math.PI, 0); ctx.stroke();
+        } else if (phase === "resolved" && !animIsCorrect) {
+          ctx.strokeStyle = err;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x - 9, by - 14); ctx.lineTo(x - 3, by - 8);
+          ctx.moveTo(x - 3, by - 14); ctx.lineTo(x - 9, by - 8);
+          ctx.moveTo(x + 3, by - 14); ctx.lineTo(x + 9, by - 8);
+          ctx.moveTo(x + 9, by - 14); ctx.lineTo(x + 3, by - 8);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(x - 6, by - 11, 2.8, 0, Math.PI * 2);
+          ctx.arc(x + 6, by - 11, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = phase === "resolved" ? (animIsCorrect ? success : err) : fg;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (phase === "resolved" && animIsCorrect) {
+          ctx.arc(x, by - 4, 6, 0, Math.PI);
+        } else if (phase === "resolved" && !animIsCorrect) {
+          ctx.arc(x, by + 3, 5, Math.PI, 0);
+        } else {
+          ctx.moveTo(x - 5, by - 1); ctx.lineTo(x + 5, by - 1);
+        }
+        ctx.stroke();
+
+        if (gMeta.style === "glasses") {
+          ctx.strokeStyle = accent; ctx.lineWidth = 1.8;
+          ctx.strokeRect(x - 13, by - 16, 10, 8);
+          ctx.strokeRect(x + 3, by - 16, 10, 8);
+          ctx.beginPath(); ctx.moveTo(x - 3, by - 12); ctx.lineTo(x + 3, by - 12); ctx.stroke();
+        } else if (gMeta.style === "visor") {
+          ctx.fillStyle = accent; ctx.globalAlpha = 0.82;
+          roundRect(x - 15, by - 16, 30, 8, 3); ctx.fill(); ctx.globalAlpha = 1;
+        } else if (gMeta.style === "helmet") {
+          ctx.fillStyle = accent;
+          ctx.beginPath(); ctx.arc(x, by - 15, 20, Math.PI, 0); ctx.fill();
+        } else if (gMeta.style === "crown") {
+          ctx.fillStyle = warn;
+          ctx.beginPath();
+          ctx.moveTo(x - 15, by - 25); ctx.lineTo(x - 12, by - 37);
+          ctx.lineTo(x - 4, by - 28); ctx.lineTo(x, by - 41);
+          ctx.lineTo(x + 4, by - 28); ctx.lineTo(x + 12, by - 37);
+          ctx.lineTo(x + 15, by - 25); ctx.closePath(); ctx.fill();
+        }
+
+        // Boss nameplate
+        ctx.fillStyle = card;
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.2;
+        roundRect(x - 76, by - 64, 152, 22, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = fg;
+        ctx.font = "600 12px ui-sans-serif, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const shortName = fMeta.boss.name.length > 20 ? fMeta.boss.name.slice(0, 19) + "…" : fMeta.boss.name;
+        ctx.fillText(shortName, x, by - 53);
+        ctx.restore();
+      }
+
+      function drawMemeCreature(m, card, bg, fg, warn, err, primary) {
+        ctx.save();
+        const hop = Math.abs(Math.sin(elapsed * 12 + m.phase)) * 6;
+        const mx = m.x;
+        const my = m.y - hop;
+
+        // Shadow
+        ctx.fillStyle = fg;
+        ctx.globalAlpha = 0.16;
+        ctx.beginPath(); ctx.ellipse(mx, m.y + 4, 15, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+
+        if (m.kind === "cat") {
+          ctx.fillStyle = warn;
+          ctx.strokeStyle = fg;
+          ctx.lineWidth = 1.5;
+          // Body & head
+          ctx.beginPath(); ctx.arc(mx, my - 12, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // Ears
+          ctx.beginPath();
+          ctx.moveTo(mx - 10, my - 21); ctx.lineTo(mx - 13, my - 32); ctx.lineTo(mx - 3, my - 24); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(mx + 10, my - 21); ctx.lineTo(mx + 13, my - 32); ctx.lineTo(mx + 3, my - 24); ctx.closePath(); ctx.fill(); ctx.stroke();
+          // Eyes
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.arc(mx - 4, my - 14, 2, 0, Math.PI * 2); ctx.arc(mx + 4, my - 14, 2, 0, Math.PI * 2); ctx.fill();
+          // "1C" collar tag
+          ctx.fillStyle = bg;
+          ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("1С", mx, my - 5);
+        } else if (m.kind === "devil") {
+          ctx.fillStyle = err;
+          ctx.strokeStyle = fg;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(mx, my - 14, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // Horns
+          ctx.beginPath();
+          ctx.moveTo(mx - 9, my - 23); ctx.lineTo(mx - 14, my - 34); ctx.lineTo(mx - 4, my - 26); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(mx + 9, my - 23); ctx.lineTo(mx + 14, my - 34); ctx.lineTo(mx + 4, my - 26); ctx.closePath(); ctx.fill(); ctx.stroke();
+          // Pitchfork
+          ctx.strokeStyle = warn;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(mx + 15 * m.dir, my + 2); ctx.lineTo(mx + 15 * m.dir, my - 30); ctx.stroke();
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.arc(mx - 4, my - 15, 2, 0, Math.PI * 2); ctx.arc(mx + 4, my - 15, 2, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // Iconic yellow 1C box on legs
+          ctx.fillStyle = warn;
+          ctx.strokeStyle = err;
+          ctx.lineWidth = 2;
+          roundRect(mx - 15, my - 26, 30, 26, 4);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = err;
+          ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("1С", mx, my - 13);
+        }
+
+        // Speech bubble above meme
+        const tw = Math.max(96, m.phrase.length * 7.2 + 16);
+        const bx = Math.max(6, Math.min(LOGICAL_W - tw - 6, mx - tw / 2));
+        const by = my - 58;
+        ctx.fillStyle = card;
+        ctx.strokeStyle = m.kind === "devil" ? err : warn;
+        ctx.lineWidth = 1.2;
+        roundRect(bx, by, tw, 22, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = fg;
+        ctx.font = "600 12px ui-sans-serif, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(m.phrase, bx + tw / 2, by + 11);
+        ctx.restore();
+      }
+
+      function drawPlayerWithSinking(x, groundY, walking) {
+        if (!playerVisible) return;
+        const primary = cssVar("--primary", "#3b82f6");
+        const pfg = cssVar("--primary-foreground", "#ffffff");
+        const fg = cssVar("--foreground", "#e5e7eb");
+        const bg = cssVar("--background", "#111827");
+        const err = cssVar("--error", "#ef4444");
+        const warn = cssVar("--warning", "#f59e0b");
+
+        const isSinking = sinkProgress > 0.01 && phase === "choosing";
+        const jitterX = isSinking && sinkProgress > 0.5 ? Math.sin(elapsed * 42) * 2.5 : 0;
+        const sinkPx = isSinking ? sinkProgress * 44 : 0;
+        const fallPx = animStage === "sinkfall" ? sinkFallOffset : 0;
+        const pyBase = groundY - 34 + playerYOffset + sinkPx + fallPx;
+        const px = x + jitterX;
+
+        // Cracks / bug sinkhole on the floor around player feet
+        if ((isSinking || floorBroken) && playerYOffset >= -2) {
+          ctx.save();
+          const holeR = floorBroken ? 32 : (10 + sinkProgress * 22);
+          ctx.fillStyle = bg;
+          ctx.strokeStyle = sinkProgress > 0.6 || floorBroken ? err : warn;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(x, groundY + 2, holeR, holeR * 0.3, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Jagged floor cracks
+          ctx.lineWidth = 1.4;
+          for (let i = 0; i < 6; i++) {
+            const ang = (i / 6) * Math.PI * 2 + 0.3;
+            const rOut = holeR + 8 + (sinkProgress * 10);
+            ctx.beginPath();
+            ctx.moveTo(x + Math.cos(ang) * holeR * 0.7, groundY + 2 + Math.sin(ang) * holeR * 0.25);
+            ctx.lineTo(x + Math.cos(ang) * rOut, groundY + 2 + Math.sin(ang) * rOut * 0.32);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Clip player body at floor hole when sinking
+        ctx.save();
+        if (isSinking && !floorBroken) {
+          ctx.beginPath();
+          ctx.rect(0, 0, LOGICAL_W, groundY + 4);
+          ctx.clip();
+        }
+
+        const stride = walking ? Math.sin(elapsed * 20) * 5 : 0;
+        const bob = walking ? Math.abs(Math.sin(elapsed * 20)) * 3 : 0;
+        const py = pyBase - bob;
+
+        // Legs
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(px - 5, py + 18); ctx.lineTo(px - 5 - stride, py + 34);
+        ctx.moveTo(px + 5, py + 18); ctx.lineTo(px + 5 + stride, py + 34);
+        ctx.stroke();
+
+        // Panic arms raised when sinking!
+        if (isSinking && sinkProgress > 0.3) {
+          ctx.strokeStyle = primary;
+          ctx.lineWidth = 3.5;
+          const wave = Math.sin(elapsed * 18) * 5;
+          ctx.beginPath();
+          ctx.moveTo(px - 12, py + 2); ctx.lineTo(px - 22, py - 14 + wave);
+          ctx.moveTo(px + 12, py + 2); ctx.lineTo(px + 22, py - 14 - wave);
+          ctx.stroke();
+        }
+
+        // Hoodie
+        ctx.fillStyle = isSinking && sinkProgress > 0.65 ? err : primary;
+        roundRect(px - 13, py - 4, 26, 25, 8);
+        ctx.fill();
+
+        ctx.fillStyle = pfg;
+        ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("1С", px, py + 9);
+
+        // Head
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = isSinking && sinkProgress > 0.65 ? err : primary;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(px, py - 15, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isSinking && sinkProgress > 0.65 ? err : primary;
+        ctx.beginPath();
+        ctx.arc(px + 3, py - 16, 2, 0, Math.PI * 2);
+        ctx.arc(px - 3, py - 16, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Panic speech bubble
+        if (isSinking && sinkProgress > 0.28) {
+          ctx.save();
+          const bTxt = sinkProgress > 0.7 ? "ТОНУ!!" : "Пол трещит!";
+          const bx = Math.max(8, Math.min(LOGICAL_W - 102, px - 47));
+          const by = pyBase - 54;
+          ctx.fillStyle = bg;
+          ctx.strokeStyle = sinkProgress > 0.7 ? err : warn;
+          ctx.lineWidth = 1.5;
+          roundRect(bx, by, 94, 22, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = sinkProgress > 0.7 ? err : warn;
+          ctx.font = "bold 12px ui-sans-serif, system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(bTxt, bx + 47, by + 11);
+          ctx.restore();
+        }
+      }
+
+      function drawScene() {
+        const fMeta = getFloorMeta(currentFloor);
+        const q = currentQuestion || QUESTIONS_BANK[0];
+        const bg = cssVar("--background", "#111827");
+        const card = cssVar("--card", "#1f2937");
+        const border = cssVar("--border", "#374151");
+        const cardBorder = cssVar("--card-border", "#374151");
+        const fg = cssVar("--foreground", "#e5e7eb");
+        const muted = cssVar("--muted-foreground", "#9ca3af");
+        const primary = cssVar("--primary", "#3b82f6");
+        const success = cssVar("--success", "#22c55e");
+        const err = cssVar("--error", "#ef4444");
+        const warn = cssVar("--warning", "#f59e0b");
+        const codeFg = cssVar("--code-foreground", "#93c5fd");
+        const dColor = diffColor(q.difficulty);
+
+        ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+        // Apply camera look offset (+up / 0 / -down)
+        ctx.save();
+        ctx.translate(0, cameraOffsetY);
+
+        // 1. Upper shaft (look up)
+        drawUpperShaft(bg, card, border, primary, fg, muted);
+
+        // 2. Abyss below floor (look down)
+        drawAbyssBelow(bg, card, border, err, fg, muted);
+
+        // 3. Current floor wall
+        ctx.fillStyle = card;
+        ctx.fillRect(0, 68, LOGICAL_W, WALL_BOTTOM - 68);
+        ctx.strokeStyle = cardBorder;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, WALL_BOTTOM); ctx.lineTo(LOGICAL_W, WALL_BOTTOM);
+        ctx.stroke();
+
+        // Floor plane
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, WALL_BOTTOM, LOGICAL_W, FLOOR_BOTTOM - WALL_BOTTOM);
+        ctx.strokeStyle = cardBorder;
+        for (let i = 0; i <= 8; i++) {
+          const tx = i * (LOGICAL_W / 8);
+          const bx = (i - 4) * (LOGICAL_W / 5.5) + LOGICAL_W / 2;
+          ctx.beginPath();
+          ctx.moveTo(tx, WALL_BOTTOM); ctx.lineTo(bx, FLOOR_BOTTOM);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.moveTo(0, 274); ctx.lineTo(LOGICAL_W, 274);
+        ctx.moveTo(0, 300); ctx.lineTo(LOGICAL_W, 300);
+        ctx.stroke();
+
+        // Progressive wealth decor for current floor (1 -> 20)
+        drawFloorWealth(fMeta.floor, card, bg, border, primary, success, warn, err, fg, muted);
+
+        // Floor & salary banner
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = primary;
+        ctx.lineWidth = 1.5;
+        roundRect(12, 76, 174, 26, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = primary;
+        ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("ЭТ." + fMeta.floor + " · " + formatShortRub(currentSalary()), 99, 89);
+
+        // Wall hint sticker
+        drawWallSticker(q, card, fg, warn);
+
+        // 4 Elevators
+        const startX = 196;
+        const gap = 16;
+        const elevW = 112;
+        const elevH = 136;
+        const elevY = 108;
+        elevatorHitboxes = [];
+
+        for (let i = 0; i < 4; i++) {
+          const ex = startX + i * (elevW + gap);
+          const isElim = eliminated.indexOf(i) !== -1;
+          const state = isElim ? "eliminated" : elevatorState[i];
+          const isFocused = (i === focusedElevator) && phase === "choosing" && !isElim;
+          const stColor = state === "win" ? success : (state === "lose" ? err : (state === "eliminated" ? border : (isFocused ? primary : border)));
+
+          elevatorHitboxes.push({ x: ex, y: elevY - 30, w: elevW, h: elevH + 34 });
+
+          // Top indicator
+          ctx.fillStyle = bg;
+          ctx.strokeStyle = stColor;
+          ctx.lineWidth = isFocused || state === "win" || state === "lose" ? 2 : 1;
+          roundRect(ex + 8, elevY - 28, elevW - 16, 22, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = state === "win" ? success : (state === "lose" ? err : (state === "eliminated" ? muted : (isFocused ? primary : fg)));
+          ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const indText = state === "win" ? "▲ +" : (state === "lose" ? "▼ −" : (state === "eliminated" ? "ЗАКРЫТО" : "ЛИФТ " + (i + 1)));
+          ctx.fillText(indText, ex + elevW / 2, elevY - 17);
+
+          // Shaft
+          ctx.save();
+          roundRect(ex, elevY, elevW, elevH, 8);
+          ctx.clip();
+
+          ctx.fillStyle = bg;
+          ctx.fillRect(ex, elevY, elevW, elevH);
+
+          const cy = elevY + cabinOffsetY[i];
+          ctx.fillStyle = state === "win" ? success : (state === "lose" ? err : primary);
+          ctx.globalAlpha = state === "idle" ? 0.14 : 0.26;
+          ctx.fillRect(ex + 6, cy + 6, elevW - 12, elevH - 12);
+          ctx.globalAlpha = 1;
+
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(ex + elevW / 2, elevY); ctx.lineTo(ex + elevW / 2, elevY + elevH); ctx.stroke();
+
+          if (animStage === "ride" && i === animChosen) {
+            ctx.fillStyle = state === "win" ? success : err;
+            ctx.beginPath(); ctx.arc(ex + elevW / 2, cy + 62, 10, 0, Math.PI * 2); ctx.fill();
+            roundRect(ex + elevW / 2 - 12, cy + 74, 24, 34, 6); ctx.fill();
+          }
+
+          const openPx = (elevW / 2 - 6) * doorOpen[i];
+          const halfW = elevW / 2;
+          ctx.fillStyle = card;
+          ctx.globalAlpha = state === "eliminated" ? 0.55 : 1;
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(ex - openPx, elevY, halfW, elevH);
+          ctx.strokeRect(ex - openPx, elevY, halfW, elevH);
+          ctx.fillRect(ex + halfW + openPx, elevY, halfW, elevH);
+          ctx.strokeRect(ex + halfW + openPx, elevY, halfW, elevH);
+          if (fMeta.floor >= 17 && state !== "eliminated") {
+            ctx.fillStyle = warn;
+            ctx.globalAlpha = 0.22 + 0.14 * Math.sin(elapsed * 2.4 + i);
+            ctx.fillRect(ex - openPx, elevY, halfW, elevH);
+            ctx.fillRect(ex + halfW + openPx, elevY, halfW, elevH);
+            ctx.strokeStyle = warn;
+            ctx.globalAlpha = 0.7;
+            ctx.strokeRect(ex - openPx + 4, elevY + 4, halfW - 8, elevH - 8);
+            ctx.strokeRect(ex + halfW + openPx + 4, elevY + 4, halfW - 8, elevH - 8);
+          }
+          ctx.globalAlpha = 1;
+
+          if (state === "eliminated") {
+            ctx.strokeStyle = err; ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(ex + 24, elevY + 38); ctx.lineTo(ex + elevW - 24, elevY + elevH - 38);
+            ctx.moveTo(ex + elevW - 24, elevY + 38); ctx.lineTo(ex + 24, elevY + elevH - 38);
+            ctx.stroke();
+          } else if (doorOpen[i] < 0.35) {
+            ctx.globalAlpha = 1 - doorOpen[i] * 2.5;
+            ctx.fillStyle = state === "win" ? success : (state === "lose" ? err : (isFocused ? primary : muted));
+            ctx.font = "bold 26px ui-monospace, SFMono-Regular, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(String(i + 1), ex + elevW / 2, elevY + elevH / 2);
+            ctx.globalAlpha = 1;
+          }
+          ctx.restore();
+
+          ctx.strokeStyle = stColor;
+          ctx.lineWidth = isFocused || state === "win" || state === "lose" ? 2.5 : 1.5;
+          roundRect(ex, elevY, elevW, elevH, 8);
+          ctx.stroke();
+
+          if (isFocused) {
+            ctx.fillStyle = primary;
+            ctx.globalAlpha = 0.22;
+            ctx.beginPath();
+            ctx.moveTo(ex + 6, WALL_BOTTOM + 1);
+            ctx.lineTo(ex + elevW - 6, WALL_BOTTOM + 1);
+            ctx.lineTo(ex + elevW + 8, WALL_BOTTOM + 12);
+            ctx.lineTo(ex - 8, WALL_BOTTOM + 12);
+            ctx.closePath();
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        // Boss standing on left
+        drawBoss(96, 198, fMeta, elapsed);
+
+        // Running 1C memes (cats, devils, yellow box)
+        memes.forEach(function (m) {
+          drawMemeCreature(m, card, bg, fg, warn, err, primary);
+        });
+
+        // Slowly scrolling code plate on the floor
+        const allLines = q.code.split("\n");
+        ctx.save();
+        ctx.fillStyle = card;
+        ctx.strokeStyle = dColor;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(212, 252);
+        ctx.lineTo(684, 252);
+        ctx.lineTo(704, 318);
+        ctx.lineTo(192, 318);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Clip inside plate for smooth scrolling code
+        ctx.clip();
+        ctx.fillStyle = dColor;
+        ctx.font = "bold 12px ui-monospace, SFMono-Regular, monospace";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        const dm = DIFF_META[q.difficulty] || DIFF_META.medium;
+        ctx.fillText("КОД НА ПОЛУ · " + dm.tag, 218, 265);
+
+        ctx.beginPath();
+        ctx.rect(198, 274, 502, 42);
+        ctx.clip();
+
+        ctx.fillStyle = codeFg;
+        ctx.font = "12px ui-monospace, SFMono-Regular, monospace";
+        const lineH = 16;
+        allLines.forEach(function (line, li) {
+          const ly = 283 + li * lineH - codeScrollY;
+          if (ly > 264 && ly < 328) {
+            const clean = line.trim();
+            const clipped = clean.length > 54 ? clean.slice(0, 53) + "…" : clean;
+            ctx.fillText(clipped, 214, ly);
+          }
+        });
+        ctx.restore();
+
+        // Player with sinking-into-floor effect
+        const walking = animStage === "walk" || (phase === "choosing" && Math.abs(playerTargetXNorm - playerXNorm) > 0.008);
+        drawPlayerWithSinking(playerXNorm * LOGICAL_W, 286, walking);
+
+        // BUSTED overlay
+        if (phase === "resolved" && lastOutcomeBusted) {
+          ctx.save();
+          ctx.fillStyle = bg;
+          ctx.globalAlpha = 0.72;
+          roundRect(196, 134, 500, 76, 12);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = err;
+          ctx.lineWidth = 2.5;
+          roundRect(196, 134, 500, 76, 12);
+          ctx.stroke();
+          ctx.fillStyle = err;
+          ctx.font = "bold 19px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const bustedTargetTxt = nextFloorAfterVerdict <= 1
+            ? "НА ДНО (ЭТ. 1)"
+            : "НА РУБЕЖ ЭТ. " + nextFloorAfterVerdict;
+          ctx.fillText((lastOutcomeTimeout ? "УТОНУЛ! ▼ " : "СПАЛИЛСЯ! ▼ ") + bustedTargetTxt, 446, 162);
+          ctx.fillStyle = fg;
+          ctx.font = "13px ui-sans-serif, system-ui, sans-serif";
+          ctx.fillText("Ошибка на лёгком — сброс до рубежа", 446, 188);
+          ctx.restore();
+        }
+
+        // Floating popups
+        floatingPopups.forEach(function (p) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.font = "bold 17px ui-monospace, SFMono-Regular, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = bg;
+          ctx.strokeText(p.text, p.x, p.y);
+          ctx.fillStyle = p.color;
+          ctx.fillText(p.text, p.x, p.y);
+          ctx.restore();
+        });
+
+        ctx.restore(); // end camera translate
+
+        // Nervous red pulsing vignette on last 25% of timer
+        if (phase === "choosing" && maxTime > 0) {
+          const pctLeft = timeLeft / maxTime;
+          if (pctLeft < 0.25) {
+            const pulse = 0.08 + 0.14 * (0.5 + 0.5 * Math.sin(elapsed * 10));
+            ctx.save();
+            ctx.strokeStyle = err;
+            ctx.globalAlpha = pulse * 2.2;
+            ctx.lineWidth = 14;
+            ctx.strokeRect(0, 0, LOGICAL_W, LOGICAL_H);
+            ctx.restore();
+          }
+        }
+      }
+
+      function animate(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        elapsed += dt;
+
+        // Smooth camera
+        cameraOffsetY += (cameraTargetOffsetY - cameraOffsetY) * Math.min(1, dt * 8);
+
+        // Abyss floating words rising
+        abyssSparks.forEach(function (sp) {
+          sp.y -= sp.speed * dt;
+          if (sp.y < FLOOR_BOTTOM + 8) {
+            sp.y = FLOOR_BOTTOM + 195;
+            sp.x = 40 + Math.random() * (LOGICAL_W - 80);
+          }
+        });
+
+        // Slow vertical code scroll on the floor
+        if (currentQuestion) {
+          const lineCount = currentQuestion.code.split("\n").length;
+          const maxScroll = Math.max(0, (lineCount - 2) * 16);
+          if (maxScroll > 0) {
+            if (codeScrollPause > 0) {
+              codeScrollPause -= dt;
+            } else {
+              codeScrollY += 14 * dt;
+              if (codeScrollY >= maxScroll + 12) {
+                codeScrollY = 0;
+                codeScrollPause = 1.6;
+              }
+            }
+          }
+        }
+
+        // Running memes spawner & update
+        nextMemeIn -= dt;
+        if (nextMemeIn <= 0 && !gameViewEl.classList.contains("hidden")) {
+          spawnMemeCreature();
+          nextMemeIn = 4.5 + Math.random() * 4.0;
+        }
+        memes = memes.filter(function (m) {
+          m.x += m.dir * m.speed * dt;
+          return m.x > -90 && m.x < LOGICAL_W + 90;
+        });
+
+        // Nervous timer & sinking during choosing (paused while cert modal is open)
+        if (phase === "choosing" && !certModalOpen && !gameViewEl.classList.contains("hidden")) {
+          timeLeft -= dt;
+          const pctLeft = Math.max(0, timeLeft / maxTime);
+          sinkProgress = pctLeft < 0.45 ? Math.min(1, (0.45 - pctLeft) / 0.45) : 0;
+
+          const secInt = Math.ceil(timeLeft);
+          if (secInt <= 8 && secInt >= 1 && secInt < lastTickSec) {
+            playTone("tick");
+          }
+          lastTickSec = secInt;
+
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            sinkProgress = 1;
+            updateTimerUI();
+            triggerTimeoutFall();
+          } else {
+            updateTimerUI();
+          }
+        }
+
+        // Smooth player walk
+        const walkSpeed = animStage === "walk" ? 5.2 : 7.5;
+        const diff = playerTargetXNorm - playerXNorm;
+        playerXNorm += diff * Math.min(1, dt * walkSpeed);
+
+        if (phase === "animating") {
+          animTimer += dt;
+          if (animStage === "walk") {
+            if (Math.abs(diff) < 0.012 || animTimer > 0.40) {
+              playerXNorm = playerTargetXNorm;
+              animStage = "enter";
+              animTimer = 0;
+              playTone("door");
+            }
+          } else if (animStage === "enter") {
+            doorOpen[animChosen] = Math.min(1, animTimer / 0.22);
+            playerYOffset = -44 * Math.min(1, animTimer / 0.34);
+            if (animTimer >= 0.38) {
+              playerVisible = false;
+              animStage = "ride";
+              animTimer = 0;
+              elevatorState[animChosen] = animIsCorrect ? "win" : "lose";
+            }
+          } else if (animStage === "ride") {
+            doorOpen[animChosen] = Math.max(0, 1 - animTimer / 0.20);
+            const rideP = Math.min(1, animTimer / 0.55);
+            cabinOffsetY[animChosen] = animIsCorrect ? (-150 * rideP) : (150 * rideP);
+            if (animTimer >= 0.58) {
+              animStage = "done";
+              finalizeAnswerUI();
+            }
+          } else if (animStage === "sinkfall") {
+            sinkFallOffset += 380 * dt;
+            cameraTargetOffsetY = -58;
+            if (animTimer >= 0.72) {
+              animStage = "done";
+              finalizeAnswerUI();
+            }
+          }
+        }
+
+        if (floatingPopups.length > 0) {
+          floatingPopups = floatingPopups.filter(function (p) {
+            p.y -= dt * 36;
+            p.alpha -= dt * 0.72;
+            return p.alpha > 0.02;
+          });
+        }
+
+        if (!gameViewEl.classList.contains("hidden")) {
+          drawScene();
+        }
+        rafId = requestAnimationFrame(animate);
+      }
+
+      // --- UI helpers ---
+      function setCameraMode(mode) {
+        cameraMode = mode;
+        cameraTargetOffsetY = mode === "up" ? 56 : (mode === "down" ? -64 : 0);
+        const activeCls = "bg-[var(--primary)] text-[var(--primary-foreground)]";
+        const idleCls = "bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+        camUpBtn.className = "px-2 py-1 rounded text-xs font-medium cursor-pointer transition-colors " + (mode === "up" ? activeCls : idleCls);
+        camMidBtn.className = "px-2 py-1 rounded text-xs font-medium cursor-pointer transition-colors " + (mode === "mid" ? activeCls : idleCls);
+        camDownBtn.className = "px-2 py-1 rounded text-xs font-medium cursor-pointer transition-colors " + (mode === "down" ? activeCls : idleCls);
+      }
+
+      function updateTimerUI() {
+        const pct = Math.max(0, Math.min(100, (timeLeft / maxTime) * 100));
+        timerBarEl.style.width = pct + "%";
+
+        const isUrgent = timeLeft <= 10 && phase === "choosing";
+        timerReadoutEl.textContent = formatTimer(timeLeft);
+        timerReadoutEl.classList.toggle("timer-urgent", isUrgent && timeLeft > 0);
+
+        if (pct > 45) {
+          timerBarEl.className = "h-full bg-[var(--success)] transition-all duration-100";
+          timerReadoutEl.className = "font-mono font-bold text-sm tabular-nums text-[var(--success)]";
+          timerStatusTextEl.textContent = "Пол твёрдый — спокойно читай код и выбирай лифт";
+        } else if (pct > 22) {
+          timerBarEl.className = "h-full bg-[var(--warning)] transition-all duration-100";
+          timerReadoutEl.className = "font-mono font-bold text-sm tabular-nums text-[var(--warning)]";
+          timerStatusTextEl.textContent = "⚠ Пол трещит — начинаешь тонуть!";
+        } else {
+          timerBarEl.className = "h-full bg-[var(--error)] transition-all duration-100";
+          timerReadoutEl.className = "font-mono font-bold text-sm tabular-nums text-[var(--error)]" + (isUrgent && timeLeft > 0 ? " timer-urgent" : "");
+          timerStatusTextEl.textContent = "✖ ПРОВАЛИВАЕШЬСЯ СКВОЗЬ ПОЛ!";
+        }
+      }
+
+      // --- Game actions ---
+      function startGame() {
+        currentFloor = 1;
+        peakFloor = 1;
+        gradeBoostLevel = 0;
+        fiftyLeft = INITIAL_FIFTY;
+        friendLeft = INITIAL_FRIEND;
+        stairsLeft = INITIAL_STAIRS;
+        lastCorrectIndex = -1;
+        earnedCerts = [];
+        activeModalCert = null;
+        certModalOpen = false;
+        certModalEl.classList.add("hidden");
+        eliminated = [];
+        fiftyUsedThisQ = false;
+        friendUsedThisQ = false;
+
+        deck = buildMixedDeck();
+        deckPos = 0;
+        floorStatuses = {};
+        results = [];
+
+        score = 0;
+        plusCount = 0;
+        minusCount = 0;
+        combo = 0;
+        bustedCount = 0;
+        gameWon = false;
+        lastOutcomeBusted = false;
+        lastOutcomeTimeout = false;
+        floatingPopups = [];
+        memes = [];
+        nextMemeIn = 1.6;
+        initAbyssSparks();
+
+        gameViewEl.classList.remove("hidden");
+        resultsViewEl.classList.add("hidden");
+
+        loadNextFloorQuestion();
+        resizeCanvas();
+      }
+
+      function loadNextFloorQuestion() {
+        currentQuestion = shuffleQuestionOptions(nextQuestionFromDeck(), lastCorrectIndex);
+        lastCorrectIndex = currentQuestion.correct;
+        const dm = DIFF_META[currentQuestion.difficulty] || DIFF_META.medium;
+        maxTime = dm.time;
+        timeLeft = maxTime;
+        lastTickSec = Math.ceil(maxTime) + 1;
+        sinkProgress = 0;
+        floorBroken = false;
+        sinkFallOffset = 0;
+
+        codeScrollY = 0;
+        codeScrollPause = 1.8;
+
+        // 60% chance of wall hint sticker (always on floor 1 so player discovers it)
+        showWallSticker = currentFloor === 1 || Math.random() < 0.6;
+        wallHintToastEl.classList.add("hidden");
+
+        eliminated = [];
+        fiftyUsedThisQ = false;
+        friendUsedThisQ = false;
+        focusedElevator = 0;
+        lastOutcomeBusted = false;
+        lastOutcomeTimeout = false;
+
+        phase = "choosing";
+        animStage = "none";
+        animTimer = 0;
+        animChosen = -1;
+        playerVisible = true;
+        playerYOffset = 0;
+        playerTargetXNorm = elevatorCenterNorm(0);
+        playerXNorm = playerTargetXNorm;
+        doorOpen = [0, 0, 0, 0];
+        cabinOffsetY = [0, 0, 0, 0];
+        elevatorState = ["idle", "idle", "idle", "idle"];
+
+        setCameraMode("mid");
+        renderFloor();
+        renderTowerStack();
+        renderCertShelves();
+        updateStats();
+        updateTimerUI();
+      }
+
+      function updateStats() {
+        const fMeta = getFloorMeta(currentFloor);
+        const sal = currentSalary();
+        statFloorEl.textContent = currentFloor + " / 20";
+        statSalaryEl.textContent = formatRub(sal);
+        statScoreEl.textContent = (score > 0 ? "+" : "") + score;
+        statScoreEl.className = "text-lg font-semibold tabular-nums " + (
+          score > 0 ? "text-[var(--success)]" : (score < 0 ? "text-[var(--error)]" : "text-[var(--foreground)]")
+        );
+        statPmEl.textContent = "+" + plusCount + " / −" + minusCount;
+        const mult = Math.min(4, 1 + Math.floor(combo / 2));
+        statComboEl.textContent = combo + " (x" + mult + ")";
+
+        headerGradeBadge.textContent = fMeta.grade;
+        if (gradeBoostLevel > 0) {
+          headerBoostBadge.classList.remove("hidden");
+          headerBoostBadge.textContent = "+" + (gradeBoostLevel * 25) + "к грейд (ур." + gradeBoostLevel + ")";
+        } else {
+          headerBoostBadge.classList.add("hidden");
+        }
+
+        btnUpgradeGrade.disabled = !(phase === "choosing" && score >= GRADE_BOOST_COST);
+        btnUpgradeGrade.textContent = currentFloor < 20
+          ? "⚡ Прокачать грейд (−" + GRADE_BOOST_COST + ")"
+          : "⚡ Премия +25к (−" + GRADE_BOOST_COST + ")";
+
+        btn5050.textContent = "50/50 (" + fiftyLeft + ")";
+        btn5050.disabled = !(phase === "choosing" && fiftyLeft > 0 && !fiftyUsedThisQ);
+
+        btnFriend.textContent = "Помощь друга (" + friendLeft + ")";
+        btnFriend.disabled = !(phase === "choosing" && friendLeft > 0 && !friendUsedThisQ);
+
+        btnStairs.textContent = "🪜 По лестнице (" + stairsLeft + ")";
+        btnStairs.disabled = !(phase === "choosing" && stairsLeft > 0);
+      }
+
+      function renderCertShelves() {
+        const countText = earnedCerts.length + " / " + CERTIFICATES.length;
+        certsCountPillEl.textContent = countText;
+        resCertsCountEl.textContent = countText;
+
+        function fillShelf(container, compact) {
+          container.innerHTML = "";
+          CERTIFICATES.forEach(function (cert) {
+            const unlocked = earnedCerts.indexOf(cert.id) !== -1;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.disabled = !unlocked;
+            btn.className = "w-full text-left flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-xs transition-colors " + (
+              unlocked
+                ? "border-[var(--warning)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 cursor-pointer"
+                : "border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] opacity-50 cursor-not-allowed"
+            );
+
+            const left = document.createElement("span");
+            left.className = "truncate font-medium";
+            left.textContent = (unlocked ? "🏆 " : "🔒 ") + (compact ? cert.shortTitle : cert.title);
+
+            const right = document.createElement("span");
+            right.className = "font-mono shrink-0 " + (unlocked ? "text-[var(--warning)] font-semibold" : "");
+            right.textContent = unlocked ? "PNG" : cert.badge;
+
+            btn.appendChild(left);
+            btn.appendChild(right);
+            if (unlocked) {
+              btn.addEventListener("click", function () { openCertModal(cert, false); });
+            }
+            container.appendChild(btn);
+          });
+        }
+
+        fillShelf(certsShelfEl, true);
+        fillShelf(resCertsShelfEl, false);
+      }
+
+      function checkAndAwardCertificate(reachedLevel) {
+        let newlyAwarded = null;
+        CERTIFICATES.forEach(function (cert) {
+          if (reachedLevel >= cert.unlockFloor && earnedCerts.indexOf(cert.id) === -1) {
+            earnedCerts.push(cert.id);
+            newlyAwarded = cert;
+          }
+        });
+        if (newlyAwarded) {
+          playTone("cert");
+          floatingPopups.push({
+            text: "🏆 СЕРТИФИКАТ: " + newlyAwarded.shortTitle + "!",
+            x: LOGICAL_W / 2,
+            y: 120,
+            alpha: 1,
+            color: cssVar("--warning", "#f59e0b")
+          });
+          renderCertShelves();
+          openCertModal(newlyAwarded, true);
+        }
+      }
+
+      function openCertModal(cert, isNew) {
+        activeModalCert = cert;
+        certModalOpen = true;
+        certModalKickerEl.textContent = isNew ? "🎉 Поздравляем! Выдан новый сертификат 1С!" : "Архив сертификата 1С";
+        certModalSerialEl.textContent = cert.serial;
+        certOwnerInputEl.value = playerCertName;
+        certModalTitleEl.textContent = cert.title;
+        certModalDescEl.textContent = cert.desc;
+        const fl = cert.unlockFloor > 20 ? 20 : cert.unlockFloor;
+        certModalFloorEl.textContent = (cert.unlockFloor > 20 ? "Финал: Этаж 20" : "Рубеж: Этаж " + fl) + " · " + formatRub(currentSalary(fl));
+        const now = new Date();
+        certModalDateEl.textContent = now.toLocaleDateString("ru-RU");
+        certModalEl.classList.remove("hidden");
+      }
+
+      function closeCertModal() {
+        playerCertName = certOwnerInputEl.value.trim() || "Разработчик 1С";
+        certModalOpen = false;
+        certModalEl.classList.add("hidden");
+      }
+
+      function downloadCertPng(cert) {
+        if (!cert) return;
+        const owner = certOwnerInputEl.value.trim() || playerCertName || "Разработчик 1С";
+        playerCertName = owner;
+
+        const c = document.createElement("canvas");
+        c.width = 800;
+        c.height = 520;
+        const g = c.getContext("2d");
+
+        // Classic 1C Yellow & Red Certificate design
+        g.fillStyle = "#fff8dc";
+        g.fillRect(0, 0, 800, 520);
+
+        // Outer red border & inner gold frame
+        g.strokeStyle = "#b91c1c";
+        g.lineWidth = 14;
+        g.strokeRect(16, 16, 768, 488);
+        g.strokeStyle = "#d97706";
+        g.lineWidth = 3;
+        g.strokeRect(32, 32, 736, 456);
+
+        // Top yellow-gold header ribbon
+        g.fillStyle = "#facc15";
+        g.fillRect(40, 40, 720, 72);
+        g.fillStyle = "#b91c1c";
+        g.font = "bold 28px ui-sans-serif, system-ui, sans-serif";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText("СЕРТИФИКАТ «1С:ПРЕДПРИЯТИЕ 8»", 400, 77);
+
+        // Serial number
+        g.fillStyle = "#7c2d12";
+        g.font = "bold 14px ui-monospace, SFMono-Regular, monospace";
+        g.textAlign = "right";
+        g.fillText("Серия: " + cert.serial, 740, 140);
+
+        // Subtitle
+        g.fillStyle = "#57534e";
+        g.font = "16px ui-sans-serif, system-ui, sans-serif";
+        g.textAlign = "center";
+        g.fillText("Настоящим удостоверяется, что", 400, 178);
+
+        // Owner name
+        g.fillStyle = "#1c1917";
+        g.font = "bold 34px ui-sans-serif, system-ui, sans-serif";
+        g.fillText(owner, 400, 224);
+        g.strokeStyle = "#d97706";
+        g.lineWidth = 2;
+        g.beginPath(); g.moveTo(150, 246); g.lineTo(650, 246); g.stroke();
+
+        // Qualification
+        g.fillStyle = "#57534e";
+        g.font = "16px ui-sans-serif, system-ui, sans-serif";
+        g.fillText("успешно покорил(а) карьерный рубеж в «Башне 1С» и получил(а) статус:", 400, 282);
+
+        g.fillStyle = "#b91c1c";
+        g.font = "bold 28px ui-sans-serif, system-ui, sans-serif";
+        g.fillText(cert.title, 400, 326);
+
+        // Description (wrapped cleanly)
+        g.fillStyle = "#44403c";
+        g.font = "15px ui-sans-serif, system-ui, sans-serif";
+        const words = cert.desc.split(" ");
+        let line = "";
+        let ly = 368;
+        words.forEach(function (w) {
+          const test = line ? line + " " + w : w;
+          if (test.length > 62) {
+            g.fillText(line, 400, ly);
+            line = w;
+            ly += 22;
+          } else {
+            line = test;
+          }
+        });
+        if (line) g.fillText(line, 400, ly);
+
+        // Footer date & floor
+        const fl = cert.unlockFloor > 20 ? 20 : cert.unlockFloor;
+        g.fillStyle = "#57534e";
+        g.font = "14px ui-monospace, SFMono-Regular, monospace";
+        g.textAlign = "left";
+        g.fillText("Дата: " + new Date().toLocaleDateString("ru-RU"), 64, 444);
+        g.fillText("Оффер: " + formatRub(currentSalary(fl)), 64, 466);
+
+        // Stamp circle
+        g.save();
+        g.translate(650, 434);
+        g.rotate(-0.18);
+        g.strokeStyle = "#b91c1c";
+        g.lineWidth = 3;
+        g.beginPath(); g.arc(0, 0, 44, 0, Math.PI * 2); g.stroke();
+        g.lineWidth = 1.5;
+        g.beginPath(); g.arc(0, 0, 36, 0, Math.PI * 2); g.stroke();
+        g.fillStyle = "#b91c1c";
+        g.font = "bold 18px ui-monospace, SFMono-Regular, monospace";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText("1С:ОК!", 0, -6);
+        g.font = "bold 12px ui-sans-serif, system-ui, sans-serif";
+        g.fillText("ШУТОЧНЫЙ", 0, 14);
+        g.restore();
+
+        const link = document.createElement("a");
+        link.download = "1c_cert_" + cert.id + ".png";
+        link.href = c.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function upgradeGrade() {
+        if (phase !== "choosing" || score < GRADE_BOOST_COST) return;
+        score -= GRADE_BOOST_COST;
+        gradeBoostLevel++;
+        playTone("win");
+        if (currentFloor < 20) {
+          floorStatuses[currentFloor] = "ok";
+          currentFloor++;
+          if (currentFloor > peakFloor) peakFloor = currentFloor;
+          floatingPopups.push({
+            text: "ГРЕЙД +25к ▲ ЭТ." + currentFloor,
+            x: LOGICAL_W / 2,
+            y: 138,
+            alpha: 1,
+            color: cssVar("--success", "#22c55e")
+          });
+          loadNextFloorQuestion();
+          checkAndAwardCertificate(currentFloor);
+        } else {
+          floatingPopups.push({
+            text: "ПРЕМИЯ +25 000 ₽!",
+            x: LOGICAL_W / 2,
+            y: 138,
+            alpha: 1,
+            color: cssVar("--success", "#22c55e")
+          });
+          updateStats();
+          renderTowerStack();
+        }
+      }
+
+      function useFiftyFifty() {
+        if (phase !== "choosing" || fiftyLeft <= 0 || fiftyUsedThisQ || !currentQuestion) return;
+        fiftyLeft--;
+        fiftyUsedThisQ = true;
+        playTone("door");
+
+        const wrongIndices = [0, 1, 2, 3].filter(function (i) { return i !== currentQuestion.correct; });
+        eliminated = shuffle(wrongIndices).slice(0, 2);
+
+        if (eliminated.indexOf(focusedElevator) !== -1) {
+          for (let i = 0; i < 4; i++) {
+            if (eliminated.indexOf(i) === -1) {
+              setFocusElevator(i);
+              break;
+            }
+          }
+        }
+        floatingPopups.push({
+          text: "50/50 · 2 ЛИФТА ЗАКРЫТЫ",
+          x: 446,
+          y: 150,
+          alpha: 1,
+          color: cssVar("--warning", "#f59e0b")
+        });
+        updateOptionCards();
+        updateStats();
+        drawScene();
+      }
+
+      function useStairsSkip() {
+        if (phase !== "choosing" || stairsLeft <= 0 || !currentQuestion) return;
+        ensureAudio();
+        stairsLeft--;
+        combo = 0;
+        const fromFloor = currentFloor;
+        const toFloor = Math.max(1, currentFloor - 1);
+        const fMeta = getFloorMeta(fromFloor);
+
+        playTone("door");
+        floatingPopups.push({
+          text: toFloor < fromFloor ? "🪜 ПО ЛЕСТНИЦЕ (−1 ЭТ.)" : "🪜 СМЕНА ВОПРОСА",
+          x: LOGICAL_W / 2,
+          y: 145,
+          alpha: 1,
+          color: cssVar("--warning", "#f59e0b")
+        });
+
+        results.push({
+          fromFloor: fromFloor,
+          toFloor: toFloor,
+          bossName: fMeta.boss.name,
+          question: currentQuestion,
+          chosen: null,
+          isCorrect: false,
+          isTimeout: false,
+          skippedByStairs: true,
+          busted: false,
+          delta: 0
+        });
+
+        currentFloor = toFloor;
+        loadNextFloorQuestion();
+      }
+
+      function useFriendHelp() {
+        if (phase !== "choosing" || friendLeft <= 0 || friendUsedThisQ || !currentQuestion) return;
+        friendLeft--;
+        friendUsedThisQ = true;
+        playTone("door");
+
+        const liftName = "Лифт " + (currentQuestion.correct + 1);
+        friendHintBoxEl.classList.remove("hidden");
+        friendHintTextEl.textContent = currentQuestion.friendHint.replace("{LIFT}", liftName);
+
+        floatingPopups.push({
+          text: "ЗВОНОК ДРУГУ!",
+          x: 446,
+          y: 150,
+          alpha: 1,
+          color: cssVar("--primary", "#3b82f6")
+        });
+        updateStats();
+      }
+
+      function setFocusElevator(idx) {
+        if (phase !== "choosing") return;
+        const clamped = Math.max(0, Math.min(3, idx));
+        if (eliminated.indexOf(clamped) !== -1) return;
+        focusedElevator = clamped;
+        playerTargetXNorm = elevatorCenterNorm(clamped);
+        selectedElevHintEl.textContent = "Фокус: Лифт " + (clamped + 1);
+        btnEnterFocused.textContent = "Войти в лифт " + (clamped + 1);
+        updateOptionCards();
+      }
+
+      function stepFocus(dir) {
+        if (phase !== "choosing") return;
+        let idx = focusedElevator;
+        for (let tries = 0; tries < 4; tries++) {
+          idx = (idx + dir + 4) % 4;
+          if (eliminated.indexOf(idx) === -1) {
+            setFocusElevator(idx);
+            return;
+          }
+        }
+      }
+
+      function updateOptionCards() {
+        const btns = elevatorOptionsEl.querySelectorAll("button");
+        btns.forEach(function (btn, idx) {
+          const isElim = eliminated.indexOf(idx) !== -1;
+          const badge = btn.querySelector("span");
+          if (phase === "choosing") {
+            if (isElim) {
+              btn.disabled = true;
+              btn.className = "elevator-btn w-full text-left flex items-start gap-3 p-3.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] opacity-45 line-through cursor-not-allowed";
+              badge.textContent = "✕";
+            } else {
+              btn.disabled = false;
+              const isF = idx === focusedElevator;
+              btn.className = "elevator-btn w-full text-left flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer " + (
+                isF
+                  ? "border-[var(--primary)] bg-[var(--secondary)] text-[var(--foreground)]"
+                  : "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]"
+              );
+              badge.textContent = "Лифт " + (idx + 1);
+            }
+          }
+        });
+      }
+
+      function renderFloor() {
+        const fMeta = getFloorMeta(currentFloor);
+        const q = currentQuestion;
+        const dm = DIFF_META[q.difficulty] || DIFF_META.medium;
+
+        sceneBossTagEl.textContent = "Этаж " + fMeta.floor + " · " + fMeta.boss.name;
+        sceneDecorTagEl.textContent = fMeta.decor;
+        sceneDiffTagEl.textContent = dm.tag;
+        sceneDiffTagEl.style.borderColor = diffColor(q.difficulty);
+        sceneDiffTagEl.style.color = diffColor(q.difficulty);
+        sceneTopicTagEl.textContent = q.short;
+
+        bossNameLabelEl.textContent = fMeta.boss.name;
+        bossRoleLabelEl.textContent = fMeta.boss.role + " · «" + fMeta.boss.taunt + "»";
+        qTextEl.textContent = q.text;
+        qDiffBadgeEl.textContent = dm.label + " · " + formatTimer(dm.time) + " (+" + dm.points + ")";
+        qDiffBadgeEl.style.borderColor = diffColor(q.difficulty);
+        qDiffBadgeEl.style.color = diffColor(q.difficulty);
+        codeLangLabelEl.textContent = q.lang;
+        qCodeEl.textContent = q.code;
+
+        penaltyPreviewEl.innerHTML = "";
+        penaltyPreviewEl.appendChild(document.createTextNode("При ошибке/таймауте: "));
+        const dropTarget = getDropTargetFloor(currentFloor);
+        const st = document.createElement("strong");
+        st.className = "text-[var(--error)]";
+        const dropLabel = dropTarget <= 1
+          ? "на дно — Эт. 1 (" + formatShortRub(currentSalary(1)) + ")"
+          : "сброс на рубеж Эт. " + dropTarget + " (" + formatShortRub(currentSalary(dropTarget)) + ")";
+        st.textContent = dropLabel + (q.difficulty === "easy" ? " · спалился −100" : " · −50");
+        penaltyPreviewEl.appendChild(st);
+
+        friendHintBoxEl.classList.add("hidden");
+        friendHintTextEl.textContent = "";
+
+        elevatorOptionsEl.innerHTML = "";
+        q.options.forEach(function (optText, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "elevator-btn w-full text-left flex items-start gap-3 p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer";
+
+          const badge = document.createElement("span");
+          badge.className = "inline-flex items-center justify-center px-2 h-6 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-mono font-semibold shrink-0 mt-0.5";
+          badge.textContent = "Лифт " + (idx + 1);
+
+          const label = document.createElement("span");
+          label.className = "text-sm leading-relaxed";
+          label.textContent = optText;
+
+          btn.appendChild(badge);
+          btn.appendChild(label);
+
+          btn.addEventListener("mouseenter", function () {
+            if (phase === "choosing" && eliminated.indexOf(idx) === -1) setFocusElevator(idx);
+          });
+          btn.addEventListener("click", function () {
+            chooseElevator(idx);
+          });
+          elevatorOptionsEl.appendChild(btn);
+        });
+
+        setFocusElevator(0);
+        verdictBoxEl.classList.add("hidden");
+        btnEnterFocused.disabled = false;
+        btnEnterFocused.classList.remove("hidden");
+        btnNext.disabled = true;
+        btnNext.textContent = "Далее";
+      }
+
+      function applyPenalty(q, fMeta, isTimeout) {
+        const dm = DIFF_META[q.difficulty] || DIFF_META.medium;
+        combo = 0;
+        minusCount++;
+        const delta = dm.penaltyScore;
+        score += delta;
+        floorStatuses[currentFloor] = "fail";
+        lastOutcomeTimeout = Boolean(isTimeout);
+        triggerShake();
+        playTone(isTimeout ? "fall" : "lose");
+
+        nextFloorAfterVerdict = getDropTargetFloor(currentFloor);
+        const targetLabel = nextFloorAfterVerdict <= 1 ? "ДНО (ЭТ.1)" : "РУБЕЖ ЭТ." + nextFloorAfterVerdict;
+
+        if (q.difficulty === "easy") {
+          lastOutcomeBusted = true;
+          bustedCount++;
+          floatingPopups.push({
+            text: (isTimeout ? "УТОНУЛ! ▼ " : "СПАЛИЛСЯ! ▼ ") + targetLabel,
+            x: LOGICAL_W / 2,
+            y: 160,
+            alpha: 1,
+            color: cssVar("--error", "#ef4444")
+          });
+        } else {
+          lastOutcomeBusted = false;
+          floatingPopups.push({
+            text: delta + " ▼ " + targetLabel,
+            x: LOGICAL_W / 2,
+            y: 160,
+            alpha: 1,
+            color: cssVar("--error", "#ef4444")
+          });
+        }
+        return delta;
+      }
+
+      function triggerTimeoutFall() {
+        if (phase !== "choosing") return;
+        const fMeta = getFloorMeta(currentFloor);
+        const q = currentQuestion;
+        const fromFloor = currentFloor;
+
+        floorBroken = true;
+        animIsCorrect = false;
+        animChosen = -1;
+        phase = "animating";
+        animStage = "sinkfall";
+        animTimer = 0;
+
+        btnEnterFocused.disabled = true;
+        btn5050.disabled = true;
+        btnFriend.disabled = true;
+        btnStairs.disabled = true;
+        btnUpgradeGrade.disabled = true;
+        elevatorOptionsEl.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+
+        const delta = applyPenalty(q, fMeta, true);
+        results.push({
+          fromFloor: fromFloor,
+          toFloor: nextFloorAfterVerdict,
+          bossName: fMeta.boss.name,
+          question: q,
+          chosen: null,
+          isCorrect: false,
+          isTimeout: true,
+          busted: lastOutcomeBusted,
+          delta: delta
+        });
+
+        updateStats();
+        renderTowerStack();
+      }
+
+      function chooseElevator(idx) {
+        if (phase !== "choosing" || eliminated.indexOf(idx) !== -1) return;
+        ensureAudio();
+        const fMeta = getFloorMeta(currentFloor);
+        const q = currentQuestion;
+        const dm = DIFF_META[q.difficulty] || DIFF_META.medium;
+        const fromFloor = currentFloor;
+
+        focusedElevator = idx;
+        animChosen = idx;
+        animIsCorrect = idx === q.correct;
+        phase = "animating";
+        animStage = "walk";
+        animTimer = 0;
+        sinkProgress = 0;
+        lastOutcomeTimeout = false;
+        playerTargetXNorm = elevatorCenterNorm(idx);
+
+        btnEnterFocused.disabled = true;
+        btn5050.disabled = true;
+        btnFriend.disabled = true;
+        btnStairs.disabled = true;
+        btnUpgradeGrade.disabled = true;
+        elevatorOptionsEl.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+
+        let delta = 0;
+        if (animIsCorrect) {
+          combo++;
+          plusCount++;
+          const mult = Math.min(4, 1 + Math.floor((combo - 1) / 2));
+          delta = dm.points * mult;
+          score += delta;
+          floorStatuses[currentFloor] = "ok";
+          lastOutcomeBusted = false;
+          playTone("win");
+
+          if (currentFloor >= 20) {
+            gameWon = true;
+            nextFloorAfterVerdict = 20;
+          } else {
+            nextFloorAfterVerdict = currentFloor + 1;
+            if (nextFloorAfterVerdict > peakFloor) peakFloor = nextFloorAfterVerdict;
+          }
+          floatingPopups.push({
+            text: "+" + delta + " ▲",
+            x: elevatorCenterNorm(idx) * LOGICAL_W,
+            y: 150,
+            alpha: 1,
+            color: cssVar("--success", "#22c55e")
+          });
+        } else {
+          delta = applyPenalty(q, fMeta, false);
+        }
+
+        results.push({
+          fromFloor: fromFloor,
+          toFloor: nextFloorAfterVerdict,
+          bossName: fMeta.boss.name,
+          question: q,
+          chosen: idx,
+          isCorrect: animIsCorrect,
+          isTimeout: false,
+          busted: lastOutcomeBusted,
+          delta: delta
+        });
+
+        updateStats();
+        renderTowerStack();
+      }
+
+      function finalizeAnswerUI() {
+        phase = "resolved";
+        const fMeta = getFloorMeta(currentFloor);
+        const q = currentQuestion;
+        const last = results[results.length - 1];
+
+        elevatorState[q.correct] = "win";
+        if (!animIsCorrect && animChosen >= 0) elevatorState[animChosen] = "lose";
+
+        const btns = elevatorOptionsEl.querySelectorAll("button");
+        btns.forEach(function (btn, idx) {
+          const badge = btn.querySelector("span");
+          if (idx === q.correct) {
+            btn.className = "elevator-btn w-full text-left flex items-start gap-3 p-3.5 rounded-xl border border-[var(--success)] bg-[var(--background)] text-[var(--foreground)] cursor-default";
+            badge.className = "inline-flex items-center justify-center px-2 h-6 rounded-md border border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-mono font-semibold shrink-0 mt-0.5";
+            badge.textContent = "▲ +";
+          } else if (idx === animChosen && !animIsCorrect) {
+            btn.className = "elevator-btn w-full text-left flex items-start gap-3 p-3.5 rounded-xl border border-[var(--error)] bg-[var(--background)] text-[var(--foreground)] cursor-default";
+            badge.className = "inline-flex items-center justify-center px-2 h-6 rounded-md border border-[var(--error)] bg-[var(--error)] text-[var(--primary-foreground)] text-xs font-mono font-semibold shrink-0 mt-0.5";
+            badge.textContent = "▼ −";
+          } else {
+            btn.className = "elevator-btn w-full text-left flex items-start gap-3 p-3.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] opacity-55 cursor-default";
+          }
+        });
+
+        verdictBoxEl.classList.remove("hidden");
+        verdictBoxEl.className = "rounded-xl border p-4 space-y-2 bg-[var(--background)] " + (
+          animIsCorrect ? "border-[var(--success)]" : "border-[var(--error)]"
+        );
+        verdictTitleEl.className = "text-sm font-semibold " + (
+          animIsCorrect ? "text-[var(--success)]" : "text-[var(--error)]"
+        );
+
+        if (animIsCorrect) {
+          verdictTitleEl.textContent = gameWon
+            ? "ВЕРШИНА ПОКОРЕНА! Финальный оффер: " + formatRub(currentSalary(20))
+            : "Лифт " + (animChosen + 1) + " едет на Этаж " + nextFloorAfterVerdict + " (ЗП: " + formatRub(currentSalary(nextFloorAfterVerdict)) + ")";
+          verdictQuoteEl.textContent = fMeta.boss.name + ": «" + fMeta.boss.winQuote + "»";
+        } else if (lastOutcomeBusted) {
+          const dstTxt = nextFloorAfterVerdict <= 1
+            ? "Падение на дно — Этаж 1"
+            : "Сброс на рубеж — Этаж " + nextFloorAfterVerdict;
+          verdictTitleEl.textContent = (lastOutcomeTimeout ? "УТОНУЛ СКВОЗЬ ПОЛ! " : "СПАЛИЛСЯ НА ЛЁГКОМ! ") + dstTxt + " (ЗП: " + formatRub(currentSalary(nextFloorAfterVerdict)) + ")";
+          verdictQuoteEl.textContent = fMeta.boss.name + ": «" + fMeta.boss.bustedQuote + "»";
+        } else {
+          const dstTxt = nextFloorAfterVerdict <= 1
+            ? "Падение на дно — Этаж 1"
+            : "Сброс на рубеж — Этаж " + nextFloorAfterVerdict;
+          verdictTitleEl.textContent = (lastOutcomeTimeout ? "Время вышло! " : "Ошибка! ") + "Нужен Лифт " + (q.correct + 1) + " · " + dstTxt + " (ЗП: " + formatRub(currentSalary(nextFloorAfterVerdict)) + ")";
+          verdictQuoteEl.textContent = fMeta.boss.name + ": «" + fMeta.boss.loseQuote + "»";
+        }
+
+        verdictDeltaEl.className = "text-xs font-mono font-semibold tabular-nums " + (
+          animIsCorrect ? "text-[var(--success)]" : "text-[var(--error)]"
+        );
+        verdictDeltaEl.textContent = (last.delta > 0 ? "+" : "") + last.delta + " очков";
+        verdictExplanationEl.textContent = q.explanation;
+
+        btnEnterFocused.classList.add("hidden");
+        btnNext.disabled = false;
+        timerReadoutEl.classList.remove("timer-urgent");
+        if (gameWon) {
+          btnNext.textContent = "Забрать оффер на крыше!";
+          checkAndAwardCertificate(21);
+        } else if (!animIsCorrect && nextFloorAfterVerdict <= 1) {
+          btnNext.textContent = "На дно (Этаж 1)";
+        } else if (!animIsCorrect) {
+          btnNext.textContent = "Упасть на рубеж (Эт. " + nextFloorAfterVerdict + ")";
+        } else {
+          btnNext.textContent = "На Этаж " + nextFloorAfterVerdict;
+        }
+      }
+
+      function goNext() {
+        if (phase !== "resolved" || certModalOpen) return;
+        if (gameWon) {
+          showResults();
+          return;
+        }
+        const wasCorrect = results.length > 0 && results[results.length - 1].isCorrect;
+        currentFloor = nextFloorAfterVerdict;
+        loadNextFloorQuestion();
+        if (wasCorrect) {
+          checkAndAwardCertificate(currentFloor);
+        }
+      }
+
+      function renderTowerStack() {
+        towerPeakLabelEl.textContent = "Пик: Этаж " + peakFloor + " (" + formatRub(currentSalary(peakFloor)) + ")";
+        towerBustedPillEl.textContent = "Спалился: " + bustedCount;
+        towerBustedPillEl.className = "px-2 py-0.5 rounded-md text-xs font-mono border tabular-nums shrink-0 " + (
+          bustedCount > 0 ? "border-[var(--error)] text-[var(--error)] bg-[var(--background)]" : "border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--background)]"
+        );
+
+        towerStackEl.innerHTML = "";
+        FLOOR_META.slice().reverse().forEach(function (fMeta) {
+          const milestone = MILESTONES[fMeta.floor];
+          if (milestone) {
+            const sep = document.createElement("div");
+            sep.className = "text-xs font-medium text-[var(--muted-foreground)] pt-1 flex items-center justify-between gap-2";
+            const sLeft = document.createElement("span");
+            sLeft.textContent = milestone;
+            sep.appendChild(sLeft);
+            const sLine = document.createElement("span");
+            sLine.className = "h-px flex-1 bg-[var(--card-border)]";
+            sep.appendChild(sLine);
+            towerStackEl.appendChild(sep);
+          }
+
+          const status = floorStatuses[fMeta.floor];
+          const isCurrent = fMeta.floor === currentFloor;
+          const row = document.createElement("div");
+
+          let cls = "flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-xs transition-colors ";
+          if (isCurrent) {
+            cls += "border-[var(--primary)] bg-[var(--secondary)] text-[var(--foreground)]";
+          } else if (status === "ok") {
+            cls += "border-[var(--success)] bg-[var(--background)] text-[var(--foreground)]";
+          } else if (status === "fail") {
+            cls += "border-[var(--error)] bg-[var(--background)] text-[var(--foreground)]";
+          } else {
+            cls += "border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] opacity-75";
+          }
+          row.className = cls;
+
+          const left = document.createElement("div");
+          left.className = "flex items-center gap-2 min-w-0";
+
+          const num = document.createElement("span");
+          num.className = "inline-flex items-center justify-center w-6 h-5 rounded font-mono font-semibold shrink-0 " + (
+            isCurrent
+              ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+              : (status === "ok"
+                  ? "bg-[var(--success)] text-[var(--primary-foreground)]"
+                  : (status === "fail"
+                      ? "bg-[var(--error)] text-[var(--primary-foreground)]"
+                      : "bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]"))
+          );
+          num.textContent = String(fMeta.floor);
+
+          const nm = document.createElement("span");
+          nm.className = "truncate";
+          nm.textContent = fMeta.boss.name;
+
+          left.appendChild(num);
+          left.appendChild(nm);
+
+          const right = document.createElement("span");
+          right.className = "font-mono tabular-nums shrink-0 font-semibold " + (
+            isCurrent ? "text-[var(--primary)]" : (status === "ok" ? "text-[var(--success)]" : (status === "fail" ? "text-[var(--error)]" : ""))
+          );
+          const salTxt = formatShortRub(fMeta.salary + gradeBoostLevel * GRADE_BOOST_SALARY);
+          right.textContent = isCurrent ? "● " + salTxt : (status === "ok" ? "+ " + salTxt : (status === "fail" ? "− " + salTxt : salTxt));
+
+          row.appendChild(left);
+          row.appendChild(right);
+          towerStackEl.appendChild(row);
+        });
+      }
+
+      function showResults() {
+        gameViewEl.classList.add("hidden");
+        resultsViewEl.classList.remove("hidden");
+        shareStatusEl.classList.add("hidden");
+
+        const answered = results.filter(function (r) { return !r.skippedByStairs; });
+        const total = answered.length;
+        const ok = answered.filter(function (r) { return r.isCorrect; }).length;
+        const pct = total ? Math.round((ok / total) * 100) : 0;
+        const finalSal = currentSalary(currentFloor);
+        const fMeta = getFloorMeta(currentFloor);
+
+        resKickerEl.textContent = gameWon ? "Башня покорена!" : "Зафиксирован оффер на этаже " + currentFloor;
+        resGradeTitleEl.textContent = fMeta.grade + " · " + formatRub(finalSal);
+        resSummaryEl.textContent = gameWon
+          ? "Вы дошли до крыши 20 этажа и забрали максимальный оффер" + (gradeBoostLevel > 0 ? " (+ прокачка грейда +" + (gradeBoostLevel * 25) + "к ₽)." : ".")
+          : "Итоговый счёт: " + (score > 0 ? "+" : "") + score + " (плюсов: +" + plusCount + ", минусов: −" + minusCount + ", прокачек грейда: " + gradeBoostLevel + ").";
+
+        resSalaryEl.textContent = formatShortRub(finalSal);
+        resPeakEl.textContent = "Эт. " + peakFloor;
+        resBustedEl.textContent = String(bustedCount);
+        resPercentEl.textContent = pct + "%";
+
+        diffBreakdownEl.innerHTML = "";
+        ["easy", "medium", "senior"].forEach(function (d) {
+          const dm = DIFF_META[d];
+          const slice = results.filter(function (r) { return !r.skippedByStairs && r.question.difficulty === d; });
+          const dOk = slice.filter(function (r) { return r.isCorrect; }).length;
+          const dTotal = slice.length;
+          const dPct = dTotal ? Math.round((dOk / dTotal) * 100) : 0;
+
+          const card = document.createElement("div");
+          card.className = "rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5";
+
+          const top = document.createElement("div");
+          top.className = "flex items-center justify-between gap-2 text-xs";
+
+          const nm = document.createElement("span");
+          nm.className = "font-medium text-[var(--foreground)]";
+          nm.textContent = dm.label;
+
+          const vl = document.createElement("span");
+          vl.className = "font-mono font-semibold tabular-nums";
+          vl.style.color = dTotal ? diffColor(d) : cssVar("--muted-foreground", "#9ca3af");
+          vl.textContent = dTotal ? (dOk + "/" + dTotal + " (" + dPct + "%)") : "—";
+
+          top.appendChild(nm);
+          top.appendChild(vl);
+
+          const barBg = document.createElement("div");
+          barBg.className = "w-full h-1.5 rounded-full bg-[var(--card)] overflow-hidden";
+          const barFill = document.createElement("div");
+          barFill.className = "h-full";
+          barFill.style.backgroundColor = diffColor(d);
+          barFill.style.width = dPct + "%";
+          barBg.appendChild(barFill);
+
+          card.appendChild(top);
+          card.appendChild(barBg);
+          diffBreakdownEl.appendChild(card);
+        });
+
+        reviewCountEl.textContent = total + " ответов";
+        reviewListEl.innerHTML = "";
+        results.slice().reverse().forEach(function (r) {
+          const dm = DIFF_META[r.question.difficulty];
+          const item = document.createElement("div");
+          item.className = "rounded-xl border bg-[var(--background)] p-4 space-y-2 " + (
+            r.skippedByStairs ? "border-[var(--warning)]" : (r.isCorrect ? "border-[var(--border)]" : "border-[var(--error)]")
+          );
+
+          const head = document.createElement("div");
+          head.className = "flex flex-wrap items-center justify-between gap-2 text-xs";
+
+          const meta = document.createElement("span");
+          meta.className = "text-[var(--muted-foreground)]";
+          meta.textContent = "Эт. " + r.fromFloor + " → " + r.toFloor + " · " + dm.label + " · " + r.bossName;
+
+          const badge = document.createElement("span");
+          badge.className = "font-mono font-semibold " + (r.isCorrect ? "text-[var(--success)]" : (r.skippedByStairs ? "text-[var(--warning)]" : "text-[var(--error)]"));
+          badge.textContent = r.skippedByStairs
+            ? "🪜 ЛЕСТНИЦА 0"
+            : (r.isCorrect ? "▲ +" + r.delta : (r.busted ? (r.isTimeout ? "УТОНУЛ " : "СПАЛИЛСЯ ") + r.delta : (r.isTimeout ? "ТАЙМАУТ " : "▼ ") + r.delta));
+
+          head.appendChild(meta);
+          head.appendChild(badge);
+
+          const title = document.createElement("div");
+          title.className = "text-sm font-medium text-[var(--foreground)]";
+          title.textContent = r.question.text;
+
+          const expl = document.createElement("p");
+          expl.className = "text-xs leading-relaxed text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]";
+          expl.textContent = "Верный Лифт " + (r.question.correct + 1) + ": " + r.question.explanation;
+
+          item.appendChild(head);
+          item.appendChild(title);
+          item.appendChild(expl);
+          reviewListEl.appendChild(item);
+        });
+      }
+
+      // --- Canvas pointer ---
+      function canvasPointToLogical(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / rect.width) * LOGICAL_W,
+          y: ((clientY - rect.top) / rect.height) * LOGICAL_H - cameraOffsetY
+        };
+      }
+
+      canvas.addEventListener("mousemove", function (e) {
+        if (phase !== "choosing") return;
+        const pt = canvasPointToLogical(e.clientX, e.clientY);
+        for (let i = 0; i < elevatorHitboxes.length; i++) {
+          const b = elevatorHitboxes[i];
+          if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) {
+            if (eliminated.indexOf(i) === -1 && focusedElevator !== i) setFocusElevator(i);
+            return;
+          }
+        }
+      });
+
+      canvas.addEventListener("click", function (e) {
+        ensureAudio();
+        const pt = canvasPointToLogical(e.clientX, e.clientY);
+        // Check wall hint sticker click
+        if (wallStickerHitbox && currentQuestion &&
+            pt.x >= wallStickerHitbox.x && pt.x <= wallStickerHitbox.x + wallStickerHitbox.w &&
+            pt.y >= wallStickerHitbox.y && pt.y <= wallStickerHitbox.y + wallStickerHitbox.h) {
+          wallHintToastEl.classList.remove("hidden");
+          wallHintToastTextEl.textContent = "Подсказка на стене: «" + currentQuestion.wallHint + "»";
+          playTone("door");
+          return;
+        }
+        if (phase !== "choosing") return;
+        for (let i = 0; i < elevatorHitboxes.length; i++) {
+          const b = elevatorHitboxes[i];
+          if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) {
+            if (eliminated.indexOf(i) === -1) chooseElevator(i);
+            return;
+          }
+        }
+      });
+
+      // --- Bindings ---
+      btnSound.addEventListener("click", function () {
+        soundEnabled = !soundEnabled;
+        btnSound.textContent = soundEnabled ? "🔊 Звук: вкл" : "🔇 Звук: выкл";
+        if (soundEnabled) {
+          ensureAudio();
+          playTone("door");
+        }
+      });
+
+      camUpBtn.addEventListener("click", function () { setCameraMode("up"); });
+      camMidBtn.addEventListener("click", function () { setCameraMode("mid"); });
+      camDownBtn.addEventListener("click", function () { setCameraMode("down"); });
+
+      btnUpgradeGrade.addEventListener("click", upgradeGrade);
+      btn5050.addEventListener("click", useFiftyFifty);
+      btnFriend.addEventListener("click", useFriendHelp);
+      btnStairs.addEventListener("click", useStairsSkip);
+      function shareResult() {
+        const answered = results.filter(function (r) { return !r.skippedByStairs; });
+        const total = answered.length;
+        const ok = answered.filter(function (r) { return r.isCorrect; }).length;
+        const pct = total ? Math.round((ok / total) * 100) : 0;
+        const fMeta = getFloorMeta(currentFloor);
+        const finalSal = currentSalary(currentFloor);
+        const certTitles = earnedCerts.map(function (id) {
+          const found = CERTIFICATES.find(function (c) { return c.id === id; });
+          return found ? found.shortTitle : id;
+        });
+        const text = [
+          "Я прошёл «Башню 1С: Карьерная лестница»!",
+          "Этаж: " + currentFloor + " / 20 («" + fMeta.decor + "»)",
+          "Грейд и оффер: " + fMeta.grade + " · " + formatRub(finalSal),
+          "Сертификаты 1С: " + (certTitles.length ? certTitles.join(", ") + " (" + certTitles.length + "/5)" : "пока без корочек (0/5)"),
+          "Пик: этаж " + peakFloor + " (" + formatRub(currentSalary(peakFloor)) + ")",
+          "Спалился на лёгком: " + bustedCount + " раз | Точность: " + pct + "% (" + ok + "/" + total + ")",
+          "Проверим, на каком этаже упадёшь ты?",
+          "Играть: https://antoshik86.github.io/1c-tower-quiz/"
+        ].join("\n");
+
+        function markCopied() {
+          shareStatusEl.classList.remove("hidden");
+          shareStatusEl.textContent = "Скопировано! Вставь в чат Telegram";
+          setTimeout(function () { shareStatusEl.classList.add("hidden"); }, 3500);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (cb) cb();
+        } catch (e) {
+          shareStatusEl.classList.remove("hidden");
+          shareStatusEl.textContent = "Не удалось скопировать автоматически";
+        }
+      }
+
+      btnCertDownload.addEventListener("click", function () { downloadCertPng(activeModalCert); });
+      btnCertClose.addEventListener("click", closeCertModal);
+      certOwnerInputEl.addEventListener("input", function () {
+        playerCertName = certOwnerInputEl.value;
+      });
+      certModalEl.addEventListener("click", function (e) {
+        if (e.target === certModalEl) closeCertModal();
+      });
+
+      btnShare.addEventListener("click", shareResult);
+      btnReset.addEventListener("click", startGame);
+      btnRestart.addEventListener("click", startGame);
+      btnFinishEarly.addEventListener("click", showResults);
+      btnEnterFocused.addEventListener("click", function () { chooseElevator(focusedElevator); });
+      btnNext.addEventListener("click", goNext);
+
+      document.addEventListener("keydown", function (e) {
+        if (certModalOpen) {
+          if (e.key === "Escape") closeCertModal();
+          return;
+        }
+        if (gameViewEl.classList.contains("hidden")) return;
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (phase === "choosing") {
+          if (e.key >= "1" && e.key <= "4") {
+            const idx = Number(e.key) - 1;
+            if (eliminated.indexOf(idx) === -1) chooseElevator(idx);
+          } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A" || e.key === "ф" || e.key === "Ф") {
+            e.preventDefault();
+            stepFocus(-1);
+          } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D" || e.key === "в" || e.key === "В") {
+            e.preventDefault();
+            stepFocus(1);
+          } else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === "ц" || e.key === "Ц" || e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            chooseElevator(focusedElevator);
+          }
+        } else if (phase === "resolved") {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            goNext();
+          }
+        }
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("themechange", drawScene);
+
+      // Boot
+      startGame();
+      rafId = requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

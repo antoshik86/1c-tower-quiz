@@ -1,0 +1,76 @@
+name: "🧩 Предложить вопрос с кодом 1С"
+description: "Добавить новый вопрос (лёгкий, средний или сеньорский) с примером кода на полу"
+title: "[Вопрос] "
+labels: ["new-question"]
+body:
+  - type: markdown
+    attributes:
+      value: "Спасибо за идею! Заполните поля ниже — лучшие вопросы попадут в **Башню 1С**."
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: "Сложность вопроса"
+      options:
+        - "Лёгкий (1:00)"
+        - "Средний (1:15)"
+        - "Сеньорский (1:30)"
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Тема"
+      options:
+        - "КЛС — Клиент-сервер и контекст"
+        - "БЛК — Блокировки, транзакции и СУБД"
+        - "ЗПР — Запросы, индексы и оптимизация"
+        - "ПРВ — Объектная модель и проведение"
+        - "СКД — СКД, RLS и администрирование"
+        - "ИНТ — Интеграции, 1С:Шина и кластер"
+        - "Другое (указать ниже)"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: "Текст вопроса"
+      placeholder: "Что произойдёт при выполнении кода ниже?"
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: "Пример кода на полу (BSL / Запрос / СКД / ТЖ)"
+      render: bsl
+      placeholder: |
+        НачатьТранзакцию();
+        ...
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: "4 варианта ответа (укажите, какой верный)"
+      placeholder: |
+        1) Вариант 1
+        2) Вариант 2 (верный)
+        3) Вариант 3
+        4) Вариант 4
+    validations:
+      required: true
+  - type: input
+    id: wall_hint
+    attributes:
+      label: "Короткая подсказка на стене (2–4 слова, необязательно)"
+      placeholder: "Например: Нет SAVEPOINT"
+  - type: textarea
+    id: friend_hint
+    attributes:
+      label: "Совет друга-сеньора (необязательно)"
+      placeholder: "Используйте {LIFT} вместо номера лифта"
+  - type: textarea
+    id: explanation
+    attributes:
+      label: "Краткое объяснение верного ответа"
+    validations:
+      required: true

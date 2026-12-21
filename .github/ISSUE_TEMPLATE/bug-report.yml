@@ -1,0 +1,22 @@
+name: "🐛 Сообщить о баге или неточности"
+description: "Если что-то сломалось в игре или нашли ошибку в вопросе/объяснении"
+title: "[Баг] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: "Что произошло?"
+      placeholder: "Опишите проблему (номер этажа, текст вопроса или поведение интерфейса)"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Где открывали игру?"
+      placeholder: "Например: Telegram Android, Chrome ПК, Safari iOS"
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Как должно быть?"
+      placeholder: "Опишите ожидаемое поведение или верную формулировку"

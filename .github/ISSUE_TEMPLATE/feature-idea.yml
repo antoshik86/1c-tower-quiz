@@ -1,0 +1,26 @@
+name: "💡 Идея, фича, новый босс или 1С-мем"
+description: "Предложить улучшение механики, дизайна, интерьера этажей, босса, сертификата или мема"
+title: "[Идея] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Что хотите усилить?"
+      options:
+        - "Игровая механика / баланс"
+        - "Новый босс или реплики"
+        - "Новый 1С-мем / фраза"
+        - "Интерьер этажей / визуал"
+        - "Сертификаты 1С"
+        - "Telegram Mini App / мобильная версия"
+        - "Другое"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Описание идеи"
+      placeholder: "Расскажите подробно, что добавить и почему это будет весело/полезно коллегам"
+    validations:
+      required: true
